@@ -25,7 +25,7 @@ private theorem matrix_single_smul_vec {k : Type*} [Field k] {d : ℕ}
     (j i : Fin d) (c : k) (v : Fin d → k) :
     (Matrix.single j i c • v) = fun l => if l = j then c * v i else 0 := by
   ext l
-  simp only [smul_apply, Matrix.single_apply, smul_eq_mul]
+  simp only [Matrix.Module.smul_apply, Matrix.single_apply, smul_eq_mul]
   by_cases hjl : j = l
   · subst hjl
     simp only [true_and, ite_mul, zero_mul]
@@ -62,7 +62,7 @@ private theorem isSimpleModule_matrix_vecModule (k : Type*) [Field k]
         rw [this]
         exact sum_mem fun j _ => s.smul_mem _ (basis_mem j)
       ext l
-      simp only [sum_apply, matrix_single_smul_vec, Pi.single_apply, ite_true, mul_one]
+      simp only [Finset.sum_apply, matrix_single_smul_vec, Pi.single_apply, ite_true, mul_one]
       rw [sum_ite_eq univ l]; simp
 
 /-- The standard representation `k^d` is the unique irreducible representation of `Mat_d(k)`:

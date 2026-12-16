@@ -279,7 +279,7 @@ private lemma glTensorRep_diagUnit_tBasis (N n : ℕ) (i : Fin N) (t : kˣ)
     (fun j => (Function.update (1 : Fin N → k) i (t : k)) (f j))
     (fun j => Pi.basisFun k (Fin N) (f j))]
   congr 1
-  simp only [Function.update_apply, Pi.one_apply]
+  simp only [Function.update_apply, Pi.one_apply, RingHom.id_apply]
   rw [Finset.prod_ite, Finset.prod_const_one, mul_one, Finset.prod_const]
 
 omit [IsAlgClosed k] in

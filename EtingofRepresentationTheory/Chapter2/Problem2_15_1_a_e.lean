@@ -55,9 +55,9 @@ private theorem h_sub_pow_e_apply (lambda : ℂ) (k : ℕ) (v : M) :
   induction k with
   | zero => simp
   | succ k ih =>
-      rw [pow_succ', Module.End.mul_apply, ih, h_sub_mul_e_apply]
+      rw [pow_succ', mul_apply_eq_comp, ih, h_sub_mul_e_apply]
       congr 1
-      rw [← Module.End.mul_apply, ← pow_succ']
+      rw [← mul_apply_eq_comp, ← pow_succ']
 
 /-- **Problem 2.15.1(a), generalized-eigenspace form.**
 If `lambda + 2` is not an eigenvalue of `H`, then the raising operator `E` vanishes on the
@@ -101,7 +101,7 @@ noncomputable def eIter (n : ℕ) (w : M) : M :=
 /-- One further raising iteration applies `sl2_e` before the preceding iterations. -/
 theorem eIter_succ (n : ℕ) (w : M) :
     eIter (n + 1) w = eIter n ⁅sl2_e, w⁆ := by
-  simp only [eIter, pow_succ, Module.End.mul_apply, LieModule.toEnd_apply_apply]
+  simp only [eIter, pow_succ, mul_apply_eq_comp, LieModule.toEnd_apply_apply]
 
 /-- The polynomial in Problem 2.15.1(b):
 `P_0 = 1`, `P_{k+1}(X) = (k+1) P_k(X) (X-k)`.
@@ -191,7 +191,7 @@ theorem lie_sl2_h_fIter_general (k : ℕ) (w : M) :
 private theorem h_shift_fIter_apply (lambda : ℂ) (n : ℕ) (w : M) :
     ((LieModule.toEnd ℂ sl2 M sl2_h - (lambda - 2 * n) • 1) (fIter n w)) =
       fIter n ((LieModule.toEnd ℂ sl2 M sl2_h - lambda • 1) w) := by
-  simp only [LinearMap.sub_apply, LinearMap.smul_apply, Module.End.one_apply,
+  simp only [LinearMap.sub_apply, LinearMap.smul_apply, one_apply_eq_self,
     LieModule.toEnd_apply_apply]
   rw [lie_sl2_h_fIter_general]
   simp only [fIter_eq_toEnd_pow, map_sub, map_smul]
@@ -205,9 +205,9 @@ private theorem h_shift_pow_fIter_apply (lambda : ℂ) (n k : ℕ) (w : M) :
   induction k with
   | zero => simp
   | succ k ih =>
-      rw [pow_succ', Module.End.mul_apply, ih, h_shift_fIter_apply]
+      rw [pow_succ', mul_apply_eq_comp, ih, h_shift_fIter_apply]
       congr 1
-      rw [← Module.End.mul_apply, ← pow_succ']
+      rw [← mul_apply_eq_comp, ← pow_succ']
 
 /-- Applying `F^n` sends the generalized `lambda`-weight space into the generalized
 `lambda-2n`-weight space. -/
@@ -275,7 +275,7 @@ private theorem exists_uniform_fIter_eq_zero_on_maxGenEigenspace [FiniteDimensio
   have hbzero (i : Fin (Module.finrank ℂ W)) : fIter N ((b i : W) : M) = 0 := by
     have hni := hnle i
     rw [fIter_eq_toEnd_pow, show N = (N - n i) + n i by omega, pow_add,
-      Module.End.mul_apply,
+      mul_apply_eq_comp,
       ← fIter_eq_toEnd_pow (M := M) (n i) (((b i : W) : M)), hnzero i, map_zero]
   let T : W →ₗ[ℂ] M :=
     ((LieModule.toEnd ℂ sl2 M sl2_f) ^ N).comp W.subtype
@@ -346,7 +346,7 @@ theorem eIter_fIter_eq_aeval_highestWeightPolynomial (k : ℕ) (w : M)
               algebraMap ℂ (Module.End ℂ M) (k : ℂ) := by
           rw [map_sub, Polynomial.aeval_X, Polynomial.aeval_C]
         rw [heval]
-        simp only [Module.End.mul_apply, Module.algebraMap_end_apply,
+        simp only [mul_apply_eq_comp, Module.algebraMap_end_apply,
           LinearMap.sub_apply,
           map_sub, map_smul, LieModule.toEnd_apply_apply]
         module
@@ -386,7 +386,7 @@ theorem maxGenEigenspace_eq_eigenspace_of_no_higher_weight [FiniteDimensional �
     induction n with
     | zero => simp
     | succ n ih =>
-        rw [pow_succ', pow_succ', Module.End.mul_apply, Module.End.mul_apply]
+        rw [pow_succ', pow_succ', mul_apply_eq_comp, mul_apply_eq_comp]
         change H (((HW ^ n) w : W) : M) = H ((H ^ n) (w : M))
         rw [ih]
   have haeval_restrict (p : Polynomial ℂ) (w : W) :
@@ -397,7 +397,7 @@ theorem maxGenEigenspace_eq_eigenspace_of_no_higher_weight [FiniteDimensional �
         rw [hp, hq]
     | monomial n a =>
         rw [Polynomial.aeval_monomial, Polynomial.aeval_monomial,
-          Module.End.mul_apply, Module.End.mul_apply]
+          mul_apply_eq_comp, mul_apply_eq_comp]
         change a • (((HW ^ n) w : W) : M) = a • (H ^ n) (w : M)
         rw [hpow]
   have haeval : Polynomial.aeval HW (highestWeightPolynomial N) = 0 := by

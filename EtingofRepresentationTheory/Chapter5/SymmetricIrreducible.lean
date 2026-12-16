@@ -63,12 +63,13 @@ private lemma factorization_prod_prime_eq_card_filter (r : Fin n → Fin d) (j :
   have hinj : Function.Injective (Nat.nth Nat.Prime) :=
     Nat.nth_injective Nat.infinite_setOfPred_prime
   rw [Nat.factorization_prod (fun m _ => (Nat.prime_nth_prime (r m)).ne_zero),
-    Finsupp.finsetSum_apply]
+    sum_apply]
   have hterm : ∀ m, (Nat.nth Nat.Prime (r m)).factorization (Nat.nth Nat.Prime j)
       = if r m = j then 1 else 0 := by
     intro m
     rw [(Nat.prime_nth_prime (r m)).factorization]
     simp only [Finsupp.single_apply, hinj.eq_iff, Fin.val_inj]
+    exact if_congr eq_comm rfl rfl
   rw [Finset.sum_congr rfl (fun m _ => hterm m), Finset.sum_boole, Nat.cast_id]
 
 /-- Equal prime-products imply the two tuples give permutation-equivalent lists (same monomial). -/
@@ -129,6 +130,7 @@ lemma symmetricPowerMap_monomialBasis_diag (bV : Basis (Fin d) k V) (t : Fin d �
     symmetricPowerMap_mk, PiTensorProduct.map_tprod]
   simp only [hg]
   rw [MultilinearMap.map_smul_univ, map_smul]
+  simp only [RingHom.id_apply]
 
 end Diagonal
 

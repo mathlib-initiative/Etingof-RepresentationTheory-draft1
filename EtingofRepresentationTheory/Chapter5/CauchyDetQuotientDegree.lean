@@ -487,7 +487,7 @@ private noncomputable def allOnes (N : ℕ) : Fin N →₀ ℕ :=
 private theorem allOnes_apply (N : ℕ) (i : Fin N) : allOnes N i = 1 := by
   classical
   simp only [allOnes, Finsupp.finsetSum_apply, Finsupp.single_apply,
-    Finset.sum_ite_eq', Finset.mem_univ, ite_true]
+    Finset.sum_ite_eq, Finset.mem_univ, ite_true]
 
 private theorem prod_X_eq_monomial_allOnes (N : ℕ) :
     (∏ i : Fin N, (MvPolynomial.X i : MvPolynomial (Fin N) ℚ))

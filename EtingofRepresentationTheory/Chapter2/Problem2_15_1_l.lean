@@ -89,10 +89,10 @@ theorem jordanShift_pow_apply (n m : ℕ) (v : Fin n → ℂ) (k : Fin n) :
       = if h : (k : ℕ) + m < n then v ⟨(k : ℕ) + m, h⟩ else 0 := by
   induction m generalizing k with
   | zero =>
-    simp only [pow_zero, Module.End.one_apply, Nat.add_zero]
+    simp only [pow_zero, one_apply_eq_self, Nat.add_zero]
     rw [dite_eq_left k.isLt]
   | succ m ih =>
-    rw [pow_succ', Module.End.mul_apply, jordanShift_apply]
+    rw [pow_succ', mul_apply_eq_comp, jordanShift_apply]
     by_cases hk1 : (k : ℕ) + 1 < n
     · rw [dite_eq_left hk1, ih ⟨(k : ℕ) + 1, hk1⟩]
       by_cases hkm : (k : ℕ) + 1 + m < n
@@ -255,7 +255,7 @@ theorem sl2RepOfBlock_e (n : ℕ) : sl2RepOfBlock n sl2_e = jordanShift n := by
     rw [← lie_eq_rhoLieHom]
     exact h
   rw [sl2RepOfBlock_apply, LinearEquiv.conjAlgEquiv_apply]
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe]
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
   rw [factScale_symm_e_basis, map_smul, he]
   simp only [map_smul, factScale_e_basis]
   rw [jordanShift_e_basis]
@@ -318,7 +318,7 @@ noncomputable def sl2Pi {ι : Type*} {W : ι → Type*}
     apply LinearMap.ext; intro v; funext j
     simp only [LinearMap.coe_piMap, Pi.map_apply, LieHom.map_lie,
       LieRing.of_associative_ring_bracket, LinearMap.sub_apply, Pi.sub_apply,
-      Module.End.mul_apply]
+      mul_apply_eq_comp]
 
 /-- The product representation acts componentwise. -/
 @[simp]
@@ -437,7 +437,8 @@ theorem blockPolyOf_apply (e : ℕ) (v : Fin e → ℂ) :
 theorem blockPolyOf_coeff (e : ℕ) (v : Fin e → ℂ) (d : ℕ) :
     (blockPolyOf e v).coeff d = ∑ j : Fin e, (if e - 1 - (j : ℕ) = d then v j else 0) := by
   rw [blockPolyOf_apply, Polynomial.finsetSum_coeff]
-  exact Finset.sum_congr rfl fun j _ => Polynomial.coeff_monomial
+  exact Finset.sum_congr rfl fun j _ => by
+    rw [Polynomial.coeff_monomial, Finsupp.single_apply]; exact if_congr eq_comm rfl rfl
 
 /-- The inverse block map as a `ℂ`-linear map `(Fin e → ℂ) → ℂ[X] ⧸ (Xᵉ)`. -/
 noncomputable def blockBackward (e : ℕ) :

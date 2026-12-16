@@ -44,6 +44,10 @@ there too; see the module docstring of `Problem8_2_7_TorFG.lean`. The `Ext` half
   decompositions.
 -/
 
+-- Under Mathlib v4.37 the project-wide `respectTransparency false` makes the `k[X]` PID
+-- instance search time out; this file elaborates with it on.
+set_option backward.isDefEq.respectTransparency true
+
 namespace Etingof
 
 open CategoryTheory Limits Polynomial

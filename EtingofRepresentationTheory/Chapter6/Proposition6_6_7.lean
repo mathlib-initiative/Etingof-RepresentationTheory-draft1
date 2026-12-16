@@ -293,7 +293,7 @@ theorem Etingof.Proposition6_6_7_sink
             simp only [LinearEquiv.symm_apply_apply]
             exact hW₁ ê _ hw
           refine Submodule.mem_map.mpr ⟨_, hmem, ?_⟩
-          rw [LinearEquiv.coe_coe,
+          rw [LinearEquiv.coe_toLinearMap,
             Etingof.reflFunctorPlus_mapLinear_ne_ne hi ρ ha' hb' ê _,
             LinearEquiv.symm_apply_apply, hêorig]
           rfl
@@ -327,7 +327,7 @@ theorem Etingof.Proposition6_6_7_sink
             simp only [LinearEquiv.symm_apply_apply]
             exact hW₂ ê _ hw
           refine Submodule.mem_map.mpr ⟨_, hmem, ?_⟩
-          rw [LinearEquiv.coe_coe,
+          rw [LinearEquiv.coe_toLinearMap,
             Etingof.reflFunctorPlus_mapLinear_ne_ne hi ρ ha' hb' ê _,
             LinearEquiv.symm_apply_apply, hêorig]
           rfl
@@ -825,7 +825,7 @@ theorem Etingof.Proposition6_6_7_source
             simp only [LinearEquiv.symm_apply_apply]
             exact hW₁ ê _ hw
           refine Submodule.mem_map.mpr ⟨_, hmem, ?_⟩
-          rw [LinearEquiv.coe_coe,
+          rw [LinearEquiv.coe_toLinearMap,
             Etingof.reflFunctorMinus_mapLinear_ne_ne hi ρ ha' hb' ê _,
             LinearEquiv.symm_apply_apply, hêorig]
           rfl
@@ -851,7 +851,7 @@ theorem Etingof.Proposition6_6_7_source
             simp only [LinearEquiv.symm_apply_apply]
             exact hW₂ ê _ hw
           refine Submodule.mem_map.mpr ⟨_, hmem, ?_⟩
-          rw [LinearEquiv.coe_coe,
+          rw [LinearEquiv.coe_toLinearMap,
             Etingof.reflFunctorMinus_mapLinear_ne_ne hi ρ ha' hb' ê _,
             LinearEquiv.symm_apply_apply, hêorig]
           rfl

@@ -110,7 +110,7 @@ theorem verma_lie_h_e (lam : k) :
   intro v
   funext i
   simp only [LieRing.of_associative_ring_bracket, LinearMap.sub_apply,
-    Module.End.mul_apply, LinearMap.smul_apply, Pi.sub_apply, Pi.smul_apply,
+    mul_apply_eq_comp, LinearMap.smul_apply, Pi.sub_apply, Pi.smul_apply,
     smul_eq_mul, vermaH, vermaE, LinearMap.coe_mk, AddHom.coe_mk]
   by_cases hi : (i : ℕ) + 1 < d
   · simp only [hi, dite_true]
@@ -125,7 +125,7 @@ theorem verma_lie_h_f (lam β : k) (boundary : (d : k) * β = 0) :
   intro v
   funext i
   simp only [LieRing.of_associative_ring_bracket, LinearMap.sub_apply,
-    Module.End.mul_apply, LinearMap.smul_apply, LinearMap.neg_apply,
+    mul_apply_eq_comp, LinearMap.smul_apply, LinearMap.neg_apply,
     Pi.sub_apply, Pi.smul_apply, Pi.neg_apply, smul_eq_mul,
     vermaH, vermaF, LinearMap.coe_mk, AddHom.coe_mk]
   by_cases hi : 0 < (i : ℕ)
@@ -149,7 +149,7 @@ theorem verma_lie_e_f (lam β : k) (boundary : (d : k) * (lam - (d - 1 : ℕ)) =
   intro v
   funext i
   simp only [LieRing.of_associative_ring_bracket, LinearMap.sub_apply,
-    Module.End.mul_apply, Pi.sub_apply, vermaH, vermaE, vermaF,
+    mul_apply_eq_comp, Pi.sub_apply, vermaH, vermaE, vermaF,
     LinearMap.coe_mk, AddHom.coe_mk]
   have hfin : ∀ (h : (i : ℕ) < d), (⟨(i : ℕ), h⟩ : Fin d) = i :=
     fun _ => Fin.ext rfl
@@ -238,7 +238,7 @@ theorem cyclic_lie_h_e (α lam : k) :
   intro v
   funext i
   simp only [LieRing.of_associative_ring_bracket, LinearMap.sub_apply,
-    Module.End.mul_apply, LinearMap.smul_apply, Pi.sub_apply, Pi.smul_apply,
+    mul_apply_eq_comp, LinearMap.smul_apply, Pi.sub_apply, Pi.smul_apply,
     smul_eq_mul, cyclicH, cyclicE, LinearMap.coe_mk, AddHom.coe_mk]
   by_cases hi : 0 < (i : ℕ)
   · simp only [hi, dite_true, Nat.cast_sub (show 1 ≤ (i : ℕ) by omega)]
@@ -259,7 +259,7 @@ theorem cyclic_lie_h_f (α lam q : k) :
   intro v
   funext i
   simp only [LieRing.of_associative_ring_bracket, LinearMap.sub_apply,
-    Module.End.mul_apply, LinearMap.smul_apply, LinearMap.neg_apply,
+    mul_apply_eq_comp, LinearMap.smul_apply, LinearMap.neg_apply,
     Pi.sub_apply, Pi.smul_apply, Pi.neg_apply, smul_eq_mul,
     cyclicH, cyclicF, LinearMap.coe_mk, AddHom.coe_mk]
   by_cases hi : (i : ℕ) + 1 < p
@@ -280,7 +280,7 @@ theorem cyclic_lie_e_f (α lam q : k) (hp : 2 < p) :
   intro v
   funext i
   simp only [LieRing.of_associative_ring_bracket, LinearMap.sub_apply,
-    Module.End.mul_apply, Pi.sub_apply, cyclicH, cyclicE, cyclicF,
+    mul_apply_eq_comp, Pi.sub_apply, cyclicH, cyclicE, cyclicF,
     cyclicCoeff, LinearMap.coe_mk, AddHom.coe_mk]
   have hfin : ∀ (h : (i : ℕ) < p), (⟨(i : ℕ), h⟩ : Fin p) = i :=
     fun _ => Fin.ext rfl
@@ -613,7 +613,7 @@ private theorem exists_basis_mem_of_diagonal {d : ℕ} (weight : Fin d → k)
       by_cases hone : (Finset.univ.filter fun i => v i ≠ 0).card ≤ 1
       · have hcard := Finset.card_le_one.mp hone
         have hsupport : (Finset.univ.filter fun i => v i ≠ 0).Nonempty := by
-          rw [Finset.nonempty_iff_ne_empty]
+          rw [← Finset.ne_empty_iff_nonempty]
           intro hempty
           apply hv0
           ext i
@@ -1321,7 +1321,7 @@ private theorem exists_normalForm (p : ℕ) [Fact p.Prime] [CharP k p] (hp : 2 <
       rw [Ne, LinearMap.ker_eq_bot]
       intro hEinj
       have hEpinj : Function.Injective (E ^ p) := by
-        rw [Module.End.coe_pow]; exact hEinj.iterate p
+        rw [FunLike.coe_pow_eq_iterate]; exact hEinj.iterate p
       rw [hEnil] at hEpinj
       obtain ⟨a, b, hab⟩ := exists_pair_ne M
       exact hab (hEpinj (by simp))
@@ -1332,7 +1332,7 @@ private theorem exists_normalForm (p : ℕ) [Fact p.Prime] [CharP k p] (hp : 2 <
       have hEH : E * H = H * E - (2 : k) • E := by rw [hHE]; abel
       have hEHv : E (H v) = (E * H) v := rfl
       rw [hEHv, hEH]
-      simp only [LinearMap.sub_apply, LinearMap.smul_apply, Module.End.mul_apply, hv]
+      simp only [LinearMap.sub_apply, LinearMap.smul_apply, mul_apply_eq_comp, hv]
       simp
     -- Highest weight vector: an `H`-eigenvector inside `ker E`.
     have : Nontrivial (LinearMap.ker E) := (Submodule.nontrivial_iff_ne_bot).mpr hKne
@@ -1356,13 +1356,13 @@ private theorem exists_normalForm (p : ℕ) [Fact p.Prime] [CharP k p] (hp : 2 <
       refine fun w hw => span_closed_of_gens F _ ?_ hw
       rintro s ⟨i, rfl⟩
       have hFg : F (g (i : ℕ)) = g ((i : ℕ) + 1) := by
-        simp only [hgdef]; rw [← Module.End.mul_apply, ← pow_succ']
+        simp only [hgdef]; rw [← mul_apply_eq_comp, ← pow_succ']
       rw [hFg]
       by_cases hip : (i : ℕ) + 1 < p
       · exact hmemgen _ hip
       · have hip1 : (i : ℕ) + 1 = p := by omega
         have hval : g ((i : ℕ) + 1) = β • v0 := by
-          simp only [hgdef, hip1, hβ, LinearMap.smul_apply, Module.End.one_apply]
+          simp only [hgdef, hip1, hβ, LinearMap.smul_apply, one_apply_eq_self]
         rw [hval]
         exact W.smul_mem β (hg0 ▸ hmemgen 0 (by omega))
     have hgW : ∀ j, g j ∈ W := by
@@ -1371,7 +1371,7 @@ private theorem exists_normalForm (p : ℕ) [Fact p.Prime] [CharP k p] (hp : 2 <
       | zero => exact hg0 ▸ hmemgen 0 (by omega)
       | succ j ih =>
         have hFg : g (j + 1) = F (g j) := by
-          simp only [hgdef]; rw [← Module.End.mul_apply, ← pow_succ']
+          simp only [hgdef]; rw [← mul_apply_eq_comp, ← pow_succ']
         rw [hFg]; exact hFW _ ih
     -- `H`-closure.
     have hHW : ∀ w ∈ W, H w ∈ W := by
@@ -1379,8 +1379,8 @@ private theorem exists_normalForm (p : ℕ) [Fact p.Prime] [CharP k p] (hp : 2 <
       rintro s ⟨i, rfl⟩
       have hval : H (g (i : ℕ)) = lam • g (i : ℕ) - ((2 * (i : ℕ) : ℕ) : k) • g (i : ℕ) := by
         simp only [hgdef]
-        rw [← Module.End.mul_apply, hHFpow (i : ℕ)]
-        simp only [LinearMap.sub_apply, LinearMap.smul_apply, Module.End.mul_apply, hHv0, map_smul]
+        rw [← mul_apply_eq_comp, hHFpow (i : ℕ)]
+        simp only [LinearMap.sub_apply, LinearMap.smul_apply, mul_apply_eq_comp, hHv0, map_smul]
       rw [hval]
       exact W.sub_mem (W.smul_mem _ (hmemgen _ i.isLt)) (W.smul_mem _ (hmemgen _ i.isLt))
     -- `E`-closure.
@@ -1395,9 +1395,9 @@ private theorem exists_normalForm (p : ℕ) [Fact p.Prime] [CharP k p] (hp : 2 <
           have hEF' : E * F = F * E + H := by rw [← hEF]; abel
           have hstep : E (g (j + 1)) = F (E (g j)) + H (g j) := by
             have hFg : g (j + 1) = F (g j) := by
-              simp only [hgdef]; rw [← Module.End.mul_apply, ← pow_succ']
-            rw [hFg, ← Module.End.mul_apply, hEF']
-            simp only [LinearMap.add_apply, Module.End.mul_apply]
+              simp only [hgdef]; rw [← mul_apply_eq_comp, ← pow_succ']
+            rw [hFg, ← mul_apply_eq_comp, hEF']
+            simp only [LinearMap.add_apply, mul_apply_eq_comp]
           rw [hstep]
           exact W.add_mem (hFW _ ih) (hHW _ (hgW j))
       refine fun w hw => span_closed_of_gens E _ ?_ hw
@@ -1418,12 +1418,12 @@ private theorem exists_normalForm (p : ℕ) [Fact p.Prime] [CharP k p] (hp : 2 <
       have hEpinj : Function.Injective (E ^ p) := by
         rw [hα]
         intro a b hab
-        simp only [LinearMap.smul_apply, Module.End.one_apply] at hab
+        simp only [LinearMap.smul_apply, one_apply_eq_self] at hab
         exact smul_right_injective M hα0 hab
       intro a b hab
       apply hEpinj
       have hsplit : E ^ p = E ^ (p - 1) * E := by rw [← pow_succ]; congr 1; omega
-      rw [hsplit, Module.End.mul_apply, Module.End.mul_apply, hab]
+      rw [hsplit, mul_apply_eq_comp, mul_apply_eq_comp, hab]
     obtain ⟨lam, hlam⟩ := Module.End.exists_eigenvalue H
     -- `F·E` commutes with `H`, so preserves the `lam`-eigenspace of `H`.
     have hFEmaps : ∀ v ∈ H.eigenspace lam, (F * E) v ∈ H.eigenspace lam := by
@@ -1464,7 +1464,7 @@ private theorem exists_normalForm (p : ℕ) [Fact p.Prime] [CharP k p] (hp : 2 <
       rw [hEFv0, map_smul, map_smul]
       have hEp : E ((E ^ (p - 1)) v0) = α • v0 := by
         have hmul : E * E ^ (p - 1) = E ^ p := by rw [← pow_succ']; congr 1; omega
-        rw [← Module.End.mul_apply, hmul, hα, LinearMap.smul_apply, Module.End.one_apply]
+        rw [← mul_apply_eq_comp, hmul, hα, LinearMap.smul_apply, one_apply_eq_self]
       rw [hEp, smul_smul α⁻¹ α v0, inv_mul_cancel₀ hα0, one_smul]
     -- The `E`-orbit of `v0` spans `W`.
     set g : ℕ → M := fun j => (E ^ j) v0 with hgdef
@@ -1477,13 +1477,13 @@ private theorem exists_normalForm (p : ℕ) [Fact p.Prime] [CharP k p] (hp : 2 <
       refine fun w hw => span_closed_of_gens E _ ?_ hw
       rintro s ⟨i, rfl⟩
       have hEg : E (g (i : ℕ)) = g ((i : ℕ) + 1) := by
-        simp only [hgdef]; rw [← Module.End.mul_apply, ← pow_succ']
+        simp only [hgdef]; rw [← mul_apply_eq_comp, ← pow_succ']
       rw [hEg]
       by_cases hip : (i : ℕ) + 1 < p
       · exact hmemgen _ hip
       · have hip1 : (i : ℕ) + 1 = p := by omega
         have hval : g ((i : ℕ) + 1) = α • v0 := by
-          simp only [hgdef, hip1, hα, LinearMap.smul_apply, Module.End.one_apply]
+          simp only [hgdef, hip1, hα, LinearMap.smul_apply, one_apply_eq_self]
         rw [hval]
         exact W.smul_mem α (hg0 ▸ hmemgen 0 (by omega))
     have hgW : ∀ j, g j ∈ W := by
@@ -1492,7 +1492,7 @@ private theorem exists_normalForm (p : ℕ) [Fact p.Prime] [CharP k p] (hp : 2 <
       | zero => exact hg0 ▸ hmemgen 0 (by omega)
       | succ j ih =>
         have hEg : g (j + 1) = E (g j) := by
-          simp only [hgdef]; rw [← Module.End.mul_apply, ← pow_succ']
+          simp only [hgdef]; rw [← mul_apply_eq_comp, ← pow_succ']
         rw [hEg]; exact hEW _ ih
     -- `H`-closure.
     have hHW : ∀ w ∈ W, H w ∈ W := by
@@ -1500,8 +1500,8 @@ private theorem exists_normalForm (p : ℕ) [Fact p.Prime] [CharP k p] (hp : 2 <
       rintro s ⟨i, rfl⟩
       have hval : H (g (i : ℕ)) = lam • g (i : ℕ) + ((2 * (i : ℕ) : ℕ) : k) • g (i : ℕ) := by
         simp only [hgdef]
-        rw [← Module.End.mul_apply, hHEpow (i : ℕ)]
-        simp only [LinearMap.add_apply, LinearMap.smul_apply, Module.End.mul_apply, hHv0, map_smul]
+        rw [← mul_apply_eq_comp, hHEpow (i : ℕ)]
+        simp only [LinearMap.add_apply, LinearMap.smul_apply, mul_apply_eq_comp, hHv0, map_smul]
       rw [hval]
       exact W.add_mem (W.smul_mem _ (hmemgen _ i.isLt)) (W.smul_mem _ (hmemgen _ i.isLt))
     -- `F`-closure.
@@ -1518,9 +1518,9 @@ private theorem exists_normalForm (p : ℕ) [Fact p.Prime] [CharP k p] (hp : 2 <
           have hFE' : F * E = E * F - H := by rw [← hEF]; abel
           have hstep : F (g (j + 1)) = E (F (g j)) - H (g j) := by
             have hEg : g (j + 1) = E (g j) := by
-              simp only [hgdef]; rw [← Module.End.mul_apply, ← pow_succ']
-            rw [hEg, ← Module.End.mul_apply, hFE']
-            simp only [LinearMap.sub_apply, Module.End.mul_apply]
+              simp only [hgdef]; rw [← mul_apply_eq_comp, ← pow_succ']
+            rw [hEg, ← mul_apply_eq_comp, hFE']
+            simp only [LinearMap.sub_apply, mul_apply_eq_comp]
           rw [hstep]
           exact W.sub_mem (hEW _ ih) (hHW _ (hgW j))
       refine fun w hw => span_closed_of_gens F _ ?_ hw
@@ -1576,8 +1576,8 @@ private theorem h_f_pow (_E F H : Module.End k M)
   induction n with
   | zero => simpa using hv
   | succ n ih =>
-      rw [pow_succ', Module.End.mul_apply, ← Module.End.mul_apply, hHF,
-        LinearMap.sub_apply, Module.End.mul_apply, LinearMap.smul_apply, ih, map_smul]
+      rw [pow_succ', mul_apply_eq_comp, ← mul_apply_eq_comp, hHF,
+        LinearMap.sub_apply, mul_apply_eq_comp, LinearMap.smul_apply, ih, map_smul]
       push_cast
       module
 
@@ -1591,16 +1591,16 @@ private theorem e_f_pow_succ (E F H : Module.End k M)
   induction n with
   | zero =>
       have hEF' : E * F = F * E + H := by rw [← hEF]; abel
-      rw [zero_add, pow_one, ← Module.End.mul_apply, hEF', LinearMap.add_apply,
-        Module.End.mul_apply, hEv, hHv]
+      rw [zero_add, pow_one, ← mul_apply_eq_comp, hEF', LinearMap.add_apply,
+        mul_apply_eq_comp, hEv, hHv]
       simp
   | succ n ih =>
       have hEF' : E * F = F * E + H := by rw [← hEF]; abel
       rw [show n + 1 + 1 = (n + 1) + 1 by omega, pow_succ',
-        Module.End.mul_apply, ← Module.End.mul_apply, hEF', LinearMap.add_apply,
-        Module.End.mul_apply, ih, map_smul, h_f_pow k E F H hHF lam v hHv (n + 1)]
+        mul_apply_eq_comp, ← mul_apply_eq_comp, hEF', LinearMap.add_apply,
+        mul_apply_eq_comp, ih, map_smul, h_f_pow k E F H hHF lam v hHv (n + 1)]
       push_cast
-      rw [← Module.End.mul_apply, ← pow_succ']
+      rw [← mul_apply_eq_comp, ← pow_succ']
       module
 
 omit [IsAlgClosed k] in
@@ -1612,8 +1612,8 @@ private theorem h_e_pow (E _F H : Module.End k M)
   induction n with
   | zero => simpa using hv
   | succ n ih =>
-      rw [pow_succ', Module.End.mul_apply, ← Module.End.mul_apply, hHE,
-        LinearMap.add_apply, Module.End.mul_apply, LinearMap.smul_apply, ih, map_smul]
+      rw [pow_succ', mul_apply_eq_comp, ← mul_apply_eq_comp, hHE,
+        LinearMap.add_apply, mul_apply_eq_comp, LinearMap.smul_apply, ih, map_smul]
       push_cast
       module
 
@@ -1627,21 +1627,21 @@ private theorem f_e_pow_succ (E F H : Module.End k M) (p : ℕ)
   intro n
   induction n with
   | zero =>
-      rw [zero_add, pow_one, ← Module.End.mul_apply, hFE, LinearMap.sub_apply,
-        Module.End.mul_apply, hFv, map_smul, hHv]
+      rw [zero_add, pow_one, ← mul_apply_eq_comp, hFE, LinearMap.sub_apply,
+        mul_apply_eq_comp, hFv, map_smul, hHv]
       have hmul : E * E ^ (p - 1) = E ^ p := by
         rw [← pow_succ']
         congr 1
         omega
-      rw [← Module.End.mul_apply, hmul, hEp, LinearMap.smul_apply, Module.End.one_apply]
+      rw [← mul_apply_eq_comp, hmul, hEp, LinearMap.smul_apply, one_apply_eq_self]
       simp [cyclicCoeff, smul_smul, mul_comm, sub_smul]
   | succ n ih =>
       rw [show n + 1 + 1 = (n + 1) + 1 by omega, pow_succ',
-        Module.End.mul_apply, ← Module.End.mul_apply, hFE, LinearMap.sub_apply,
-        Module.End.mul_apply, ih, map_smul, h_e_pow k E F H hHE lam v hHv (n + 1)]
+        mul_apply_eq_comp, ← mul_apply_eq_comp, hFE, LinearMap.sub_apply,
+        mul_apply_eq_comp, ih, map_smul, h_e_pow k E F H hHE lam v hHv (n + 1)]
       simp only [cyclicCoeff]
       push_cast
-      rw [← Module.End.mul_apply, ← pow_succ']
+      rw [← mul_apply_eq_comp, ← pow_succ']
       module
 
 end NormalForm
@@ -1816,15 +1816,15 @@ private theorem highestNormalForm_equiv
       · rw [vermaF_basis_succ k data.beta (i : ℕ) hi,
           coordinateMap_basis, coordinateMap_basis]
         change (F ^ ((i : ℕ) + 1)) data.v0 = F ((F ^ (i : ℕ)) data.v0)
-        rw [pow_succ', Module.End.mul_apply]
+        rw [pow_succ', mul_apply_eq_comp]
       · have hitop : (i : ℕ) = p - 1 := by omega
         have hieq : i = ⟨p - 1, by omega⟩ := Fin.ext hitop
         rw [hieq]
         rw [vermaF_basis_last k data.beta, map_smul,
           coordinateMap_basis, coordinateMap_basis]
         change data.beta • data.v0 = F ((F ^ (p - 1)) data.v0)
-        rw [← Module.End.mul_apply, ← pow_succ', show p - 1 + 1 = p by omega,
-          data.f_pow, LinearMap.smul_apply, Module.End.one_apply]
+        rw [← mul_apply_eq_comp, ← pow_succ', show p - 1 + 1 = p by omega,
+          data.f_pow, LinearMap.smul_apply, one_apply_eq_self]
     exact LinearMap.congr_fun hop v
   have hH : ∀ v, φ (vermaH (d := p) k data.lam v) = H (φ v) := by
     intro v
@@ -1899,14 +1899,14 @@ private theorem cyclicNormalForm_equiv
       · rw [cyclicE_basis_succ k data.alpha (i : ℕ) hi,
           coordinateMap_basis, coordinateMap_basis]
         change (E ^ ((i : ℕ) + 1)) data.v0 = E ((E ^ (i : ℕ)) data.v0)
-        rw [pow_succ', Module.End.mul_apply]
+        rw [pow_succ', mul_apply_eq_comp]
       · have hitop : (i : ℕ) = p - 1 := by omega
         have hieq : i = ⟨p - 1, by omega⟩ := Fin.ext hitop
         rw [hieq, cyclicE_basis_last k data.alpha hp, map_smul,
           coordinateMap_basis, coordinateMap_basis]
         change data.alpha • data.v0 = E ((E ^ (p - 1)) data.v0)
-        rw [← Module.End.mul_apply, ← pow_succ', show p - 1 + 1 = p by omega,
-          data.e_pow, LinearMap.smul_apply, Module.End.one_apply]
+        rw [← mul_apply_eq_comp, ← pow_succ', show p - 1 + 1 = p by omega,
+          data.e_pow, LinearMap.smul_apply, one_apply_eq_self]
     exact LinearMap.congr_fun hop v
   have hF : ∀ v, φ (cyclicF (p := p) k data.alpha data.lam data.q v) = F (φ v) := by
     intro v
@@ -2054,10 +2054,10 @@ private theorem restricted_tail_zero
       refine ⟨⟨(j : ℕ) + 1, by dsimp [r] at hr ⊢; omega⟩, ?_⟩
       simp only [tail, orbit]
       change (F ^ (r + 1)) data.v0 = F ((F ^ r) data.v0)
-      rw [pow_succ', Module.End.mul_apply]
+      rw [pow_succ', mul_apply_eq_comp]
     · have hrp : r + 1 = p := by dsimp [r] at hr ⊢; omega
       change F ((F ^ r) data.v0) ∈ W
-      rw [← Module.End.mul_apply, ← pow_succ', hrp, data.f_pow, hbeta,
+      rw [← mul_apply_eq_comp, ← pow_succ', hrp, data.f_pow, hbeta,
         zero_smul]
       exact W.zero_mem
   have hHW : ∀ v ∈ W, H v ∈ W := by
@@ -2136,7 +2136,7 @@ private theorem restrictedNormalForm_equiv
       exact ⟨⟨i, hi⟩, rfl⟩
     · have hieq : (i : ℕ) = ((i : ℕ) - d) + d := by omega
       have hzero : (F ^ (i : ℕ)) data.v0 = 0 := by
-        rw [hieq, pow_add, Module.End.mul_apply, htail, map_zero]
+        rw [hieq, pow_add, mul_apply_eq_comp, htail, map_zero]
       rw [hzero]
       exact Submodule.zero_mem _
   let φ := coordinateMap k orbit
@@ -2194,13 +2194,13 @@ private theorem restrictedNormalForm_equiv
       · rw [vermaF_basis_succ k 0 (i : ℕ) hi,
           coordinateMap_basis, coordinateMap_basis]
         change (F ^ ((i : ℕ) + 1)) data.v0 = F ((F ^ (i : ℕ)) data.v0)
-        rw [pow_succ', Module.End.mul_apply]
+        rw [pow_succ', mul_apply_eq_comp]
       · have hitop : (i : ℕ) = d - 1 := by omega
         have hieq : i = ⟨d - 1, by omega⟩ := Fin.ext hitop
         rw [hieq, vermaF_basis_last k (0 : k), zero_smul, map_zero,
           coordinateMap_basis]
         change 0 = F ((F ^ (d - 1)) data.v0)
-        rw [← Module.End.mul_apply, ← pow_succ', show d - 1 + 1 = d by omega,
+        rw [← mul_apply_eq_comp, ← pow_succ', show d - 1 + 1 = d by omega,
           htail]
     exact LinearMap.congr_fun hop v
   have hH : ∀ v, φ (vermaH (d := d) k (n : k) v) = H (φ v) := by
@@ -2333,16 +2333,16 @@ private theorem vermaF_pow_dimension {d : ℕ} [NeZero d] (beta : k) :
     intro i r h
     induction r with
     | zero =>
-        simp only [pow_zero, Module.End.one_apply, Nat.add_zero]
+        simp only [pow_zero, one_apply_eq_self, Nat.add_zero]
     | succ r ih =>
-        rw [pow_succ', Module.End.mul_apply, ih (by omega)]
+        rw [pow_succ', mul_apply_eq_comp, ih (by omega)]
         exact vermaF_basis_succ k beta (i + r) (by omega)
   apply Module.Basis.ext (Pi.basisFun k (Fin d))
   intro i
   rw [show (Pi.basisFun k (Fin d)) i = basis k d i by
     ext j
     simp [basis, Pi.single_apply, eq_comm]]
-  simp only [LinearMap.smul_apply, Module.End.one_apply]
+  simp only [LinearMap.smul_apply, one_apply_eq_self]
   by_cases hi0 : (i : ℕ) = 0
   · have hieq : i = ⟨0, NeZero.pos d⟩ := Fin.ext hi0
     rw [hieq]
@@ -2350,7 +2350,7 @@ private theorem vermaF_pow_dimension {d : ℕ} [NeZero d] (beta : k) :
       rw [← pow_succ']
       congr 1
       omega
-    rw [show vermaF (d := d) k beta = F from rfl, hpow, Module.End.mul_apply,
+    rw [show vermaF (d := d) k beta = F from rfl, hpow, mul_apply_eq_comp,
       hpath 0 (d - 1) (by omega)]
     have hlast : (⟨0 + (d - 1), by omega⟩ : Fin d) = ⟨d - 1, by omega⟩ := by
       apply Fin.ext
@@ -2363,7 +2363,7 @@ private theorem vermaF_pow_dimension {d : ℕ} [NeZero d] (beta : k) :
         rw [← pow_succ']
         congr 1
         omega
-      rw [hpow, Module.End.mul_apply,
+      rw [hpow, mul_apply_eq_comp,
         hpath (i : ℕ) (d - (i : ℕ) - 1) (by omega)]
       have hlast : (⟨(i : ℕ) + (d - (i : ℕ) - 1), by omega⟩ : Fin d) =
           ⟨d - 1, by omega⟩ := by
@@ -2376,7 +2376,7 @@ private theorem vermaF_pow_dimension {d : ℕ} [NeZero d] (beta : k) :
       congr 1
       omega
     rw [show vermaF (d := d) k beta = F from rfl, hpow,
-      Module.End.mul_apply, hwrap, map_smul, hpath 0 (i : ℕ) (by omega)]
+      mul_apply_eq_comp, hwrap, map_smul, hpath 0 (i : ℕ) (by omega)]
     congr 2
     apply Fin.ext
     simp
@@ -2391,16 +2391,16 @@ private theorem cyclicE_pow_char (alpha : k) :
       (E ^ r) (basis k p ⟨i, by omega⟩) = basis k p ⟨i + r, h⟩ := by
     intro i r h
     induction r with
-    | zero => simp only [pow_zero, Module.End.one_apply, Nat.add_zero]
+    | zero => simp only [pow_zero, one_apply_eq_self, Nat.add_zero]
     | succ r ih =>
-        rw [pow_succ', Module.End.mul_apply, ih (by omega)]
+        rw [pow_succ', mul_apply_eq_comp, ih (by omega)]
         exact cyclicE_basis_succ k alpha (i + r) (by omega)
   apply Module.Basis.ext (Pi.basisFun k (Fin p))
   intro i
   rw [show (Pi.basisFun k (Fin p)) i = basis k p i by
     ext j
     simp [basis, Pi.single_apply, eq_comm]]
-  simp only [LinearMap.smul_apply, Module.End.one_apply]
+  simp only [LinearMap.smul_apply, one_apply_eq_self]
   by_cases hi0 : (i : ℕ) = 0
   · have hieq : i = ⟨0, by have hp : 2 < p := Fact.out; omega⟩ := Fin.ext hi0
     rw [hieq]
@@ -2409,7 +2409,7 @@ private theorem cyclicE_pow_char (alpha : k) :
       congr 1
       have hp : 2 < p := Fact.out
       omega
-    rw [show cyclicE (p := p) k alpha = E from rfl, hpow, Module.End.mul_apply,
+    rw [show cyclicE (p := p) k alpha = E from rfl, hpow, mul_apply_eq_comp,
       hpath 0 (p - 1) (by have hp : 2 < p := Fact.out; omega)]
     have hlast : (⟨0 + (p - 1), by have hp : 2 < p := Fact.out; omega⟩ : Fin p) =
         ⟨p - 1, by have hp : 2 < p := Fact.out; omega⟩ := by
@@ -2423,7 +2423,7 @@ private theorem cyclicE_pow_char (alpha : k) :
         rw [← pow_succ']
         congr 1
         omega
-      rw [hpow, Module.End.mul_apply,
+      rw [hpow, mul_apply_eq_comp,
         hpath (i : ℕ) (p - (i : ℕ) - 1) (by omega)]
       have hlast : (⟨(i : ℕ) + (p - (i : ℕ) - 1), by omega⟩ : Fin p) =
           ⟨p - 1, by omega⟩ := by
@@ -2436,7 +2436,7 @@ private theorem cyclicE_pow_char (alpha : k) :
       congr 1
       omega
     rw [show cyclicE (p := p) k alpha = E from rfl, hpow,
-      Module.End.mul_apply, hwrap, map_smul, hpath 0 (i : ℕ) (by omega)]
+      mul_apply_eq_comp, hwrap, map_smul, hpath 0 (i : ℕ) (by omega)]
     congr 2
     apply Fin.ext
     simp
@@ -2465,7 +2465,7 @@ private theorem vermaE_pow_dimension_zero {d : ℕ} [NeZero d] (lam : k) :
     | zero => simpa [E] using hzero
     | succ i ih =>
         have hpow : E ^ (i + 1 + 1) = E ^ (i + 1) * E := by rw [pow_succ]
-        rw [hpow, Module.End.mul_apply,
+        rw [hpow, mul_apply_eq_comp,
           vermaE_basis_pred k lam (i + 1) (by omega) hi, map_smul]
         have heq : (⟨i + 1 - 1, by omega⟩ : Fin d) = ⟨i, by omega⟩ := by
           apply Fin.ext
@@ -2481,7 +2481,7 @@ private theorem vermaE_pow_dimension_zero {d : ℕ} [NeZero d] (lam : k) :
     rw [← pow_add]
     congr 1
     omega
-  rw [show vermaE (d := d) k lam = E from rfl, hpow, Module.End.mul_apply,
+  rw [show vermaE (d := d) k lam = E from rfl, hpow, mul_apply_eq_comp,
     hv (i : ℕ) i.isLt, map_zero]
 
 private theorem parameter_e_pow (a : Parameter k p) :
@@ -2560,12 +2560,12 @@ private theorem vermaF_orbit_top (beta : k) (j : Fin p)
     · apply Submodule.subset_span
       refine ⟨⟨(i : ℕ) + 1, hi⟩, ?_⟩
       simp only [orbit]
-      rw [pow_succ', Module.End.mul_apply]
+      rw [pow_succ', mul_apply_eq_comp]
     · have hip : (i : ℕ) + 1 = p := by omega
       change F ((F ^ (i : ℕ)) (basis k p j)) ∈ N
-      rw [← Module.End.mul_apply, ← pow_succ', hip,
+      rw [← mul_apply_eq_comp, ← pow_succ', hip,
         show F = vermaF (d := p) k beta from rfl, vermaF_pow_dimension,
-        LinearMap.smul_apply, Module.End.one_apply]
+        LinearMap.smul_apply, one_apply_eq_self]
       exact N.smul_mem beta hj
   have h0 : basis k p ⟨0, by have hp : 2 < p := Fact.out; omega⟩ ∈ N := by
     rcases hwrap with hj0 | hbeta
@@ -2595,12 +2595,12 @@ private theorem cyclicE_orbit_top (alpha : k) (halpha : alpha ≠ 0) (j : Fin p)
     · apply Submodule.subset_span
       refine ⟨⟨(i : ℕ) + 1, hi⟩, ?_⟩
       simp only [orbit]
-      rw [pow_succ', Module.End.mul_apply]
+      rw [pow_succ', mul_apply_eq_comp]
     · have hip : (i : ℕ) + 1 = p := by omega
       change E ((E ^ (i : ℕ)) (basis k p j)) ∈ N
-      rw [← Module.End.mul_apply, ← pow_succ', hip,
+      rw [← mul_apply_eq_comp, ← pow_succ', hip,
         show E = cyclicE (p := p) k alpha from rfl, cyclicE_pow_char,
-        LinearMap.smul_apply, Module.End.one_apply]
+        LinearMap.smul_apply, one_apply_eq_self]
       exact N.smul_mem alpha hj
   have h0 := zeroBasisOfCyclicE k alpha halpha N hE hj
   have hall : ∀ i, basis k p i ∈ N := by
@@ -2630,7 +2630,7 @@ private theorem cyclicE_pow_pred_basis (alpha : k) (j : Fin p) :
     induction r with
     | zero => simp
     | succ r ih =>
-        rw [pow_succ', Module.End.mul_apply, ih (by omega)]
+        rw [pow_succ', mul_apply_eq_comp, ih (by omega)]
         exact cyclicE_basis_succ k alpha (i + r) (by omega)
   split
   · rename_i hj0
@@ -2645,7 +2645,7 @@ private theorem cyclicE_pow_pred_basis (alpha : k) (j : Fin p) :
         rw [← pow_succ']
         congr 1
         omega
-      rw [hpow, Module.End.mul_apply,
+      rw [hpow, mul_apply_eq_comp,
         hpath (j : ℕ) (p - (j : ℕ) - 1) (by omega)]
       have hlast : (⟨(j : ℕ) + (p - (j : ℕ) - 1), by omega⟩ : Fin p) =
           ⟨p - 1, by omega⟩ := by
@@ -2659,7 +2659,7 @@ private theorem cyclicE_pow_pred_basis (alpha : k) (j : Fin p) :
       congr 1
       omega
     rw [show cyclicE (p := p) k alpha = E from rfl, hpow,
-      Module.End.mul_apply, hwrap, map_smul,
+      mul_apply_eq_comp, hwrap, map_smul,
       hpath 0 ((j : ℕ) - 1) (by omega)]
     congr 2
     apply Fin.ext
@@ -2706,7 +2706,7 @@ private theorem familyEquiv_map_E_pow {a b : Parameter k p} (e : FamilyEquiv k a
   induction r with
   | zero => simp
   | succ r ih =>
-      simp only [pow_succ', Module.End.mul_apply]
+      simp only [pow_succ', mul_apply_eq_comp]
       rw [familyEquiv_map_E k e, ih]
 
 omit [Fact p.Prime] [IsAlgClosed k] in
@@ -2717,7 +2717,7 @@ private theorem familyEquiv_map_F_pow {a b : Parameter k p} (e : FamilyEquiv k a
   induction r with
   | zero => simp
   | succ r ih =>
-      simp only [pow_succ', Module.End.mul_apply]
+      simp only [pow_succ', mul_apply_eq_comp]
       rw [familyEquiv_map_F k e, ih]
 
 omit [Fact p.Prime] [IsAlgClosed k] in
@@ -2738,8 +2738,8 @@ private theorem familyEquiv_eScalar_eq {a b : Parameter k p} (e : FamilyEquiv k 
     simp [v, basis_apply] at this
   have h := familyEquiv_map_E_pow k e p v
   rw [parameter_e_pow k a, parameter_e_pow k b,
-    LinearMap.smul_apply, Module.End.one_apply, LinearMap.smul_apply,
-    Module.End.one_apply, map_smul] at h
+    LinearMap.smul_apply, one_apply_eq_self, LinearMap.smul_apply,
+    one_apply_eq_self, map_smul] at h
   have hev : e v ≠ 0 := by simpa using e.injective.ne hv
   exact smul_left_injective k hev h
 
@@ -2758,8 +2758,8 @@ private theorem familyEquiv_fScalar_eq_of_eScalar_eq_zero
   have h := familyEquiv_map_F_pow k e p v
   rw [parameter_f_pow_of_eScalar_eq_zero k a ha,
     parameter_f_pow_of_eScalar_eq_zero k b hb,
-    LinearMap.smul_apply, Module.End.one_apply, LinearMap.smul_apply,
-    Module.End.one_apply, map_smul] at h
+    LinearMap.smul_apply, one_apply_eq_self, LinearMap.smul_apply,
+    one_apply_eq_self, map_smul] at h
   have hev : e v ≠ 0 := by simpa using e.injective.ne hv
   exact smul_left_injective k hev h
 

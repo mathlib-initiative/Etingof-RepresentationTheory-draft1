@@ -84,9 +84,9 @@ theorem coeff_polyRightRep_diagUnit (i : Fin N) (t : kˣ)
       = (t : k) ^ (∑ l, s (l, i)) * x.coeff s := by
   classical
   conv_lhs => rw [x.as_sum, map_sum]
-  simp_rw [polyRightRep_diagUnit_monomial, coeff_sum, coeff_smul, coeff_monomial,
-    smul_eq_mul, mul_ite, mul_zero]
-  rw [Finset.sum_ite_eq' x.support s (fun s' => (t : k) ^ (∑ l, s' (l, i)) * x.coeff s')]
+  simp_rw [polyRightRep_diagUnit_monomial, coeff_sum, AddMonoidAlgebra.coeff_smul_apply,
+    coeff_monomial, smul_eq_mul, mul_ite, mul_zero]
+  rw [Finset.sum_ite_eq x.support s (fun s' => (t : k) ^ (∑ l, s' (l, i)) * x.coeff s')]
   split_ifs with hs
   · rfl
   · rw [notMem_support_iff.mp hs, mul_zero]
@@ -173,7 +173,7 @@ theorem map_polyOf_glWeightSpace (d : ℕ) (μ : Fin N → ℕ) :
         by_contra hne
         obtain ⟨t, ht⟩ := exists_unit_pow_ne k hne
         have key := congrArg (fun p => p.coeff s) (hw j t)
-        rw [coeff_polyRightRep_diagUnit, coeff_smul, smul_eq_mul] at key
+        rw [coeff_polyRightRep_diagUnit, AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul] at key
         exact ht (mul_right_cancel₀ (MvPolynomial.mem_support_iff.mp hs) key)
     have hsmul : (monomial s ((polyOf d w).coeff s) : MvPolynomial (Fin N × Fin N) k)
         = (polyOf d w).coeff s • monomial s 1 := by

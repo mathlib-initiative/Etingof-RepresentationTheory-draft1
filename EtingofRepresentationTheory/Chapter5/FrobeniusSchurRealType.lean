@@ -76,7 +76,7 @@ theorem nondegenerate_of_invariant_of_simple
     ext w
     simp only [LinearMap.zero_apply]
     have hgg : ρ g (ρ g⁻¹ w) = w := by
-      rw [← Module.End.mul_apply, ← map_mul, mul_inv_cancel, map_one, Module.End.one_apply]
+      rw [← mul_apply_eq_comp, ← map_mul, mul_inv_cancel, map_one, one_apply_eq_self]
     have h1 : B (ρ g x) w = B (ρ g x) (ρ g (ρ g⁻¹ w)) := by rw [hgg]
     rw [h1, hinv g x (ρ g⁻¹ w)]
     rw [hx]
@@ -129,7 +129,7 @@ private lemma trace_comm_comp_map
         = b.repr (A (b i)) j * b.repr (B (b j)) i := by
     intro i j
     rw [Module.Basis.tensorProduct_apply]
-    simp only [LinearMap.comp_apply, TensorProduct.map_tmul, LinearEquiv.coe_coe,
+    simp only [LinearMap.comp_apply, TensorProduct.map_tmul, LinearEquiv.coe_toLinearMap,
       TensorProduct.comm_tmul, Module.Basis.tensorProduct_repr_tmul_apply, smul_eq_mul]
   simp_rw [hLHS]
   -- RHS via matrix product
@@ -139,9 +139,9 @@ private lemma trace_comm_comp_map
     intro i
     rw [LinearMap.comp_apply]
     conv_lhs => rw [← Module.Basis.sum_repr b (B (b i))]
-    rw [map_sum, map_sum, Finset.sum_apply']
+    rw [map_sum, map_sum, sum_apply]
     refine Finset.sum_congr rfl fun j _ => ?_
-    simp only [map_smul, Finsupp.coe_smul, Pi.smul_apply, smul_eq_mul]
+    simp only [map_smul, FunLike.coe_smul, Pi.smul_apply, smul_eq_mul]
     ring
   simp_rw [hRHS]
   rw [Finset.sum_comm]
@@ -214,11 +214,11 @@ theorem exists_nonzero_invariant_symmetric_of_FS_eq_one
       have hL : ((τ ∘ₗ Λ g) ∘ₗ (E : T →ₗ[ℂ] Bil)) (φ ⊗ₜ[ℂ] ψ) v w
           = φ (ρ g⁻¹ w) * ψ (ρ g⁻¹ v) := by
         rw [LinearMap.comp_apply, LinearMap.comp_apply, hτ_apply, hΛapp,
-          LinearEquiv.coe_coe, hEapp, LinearMap.smul_apply, smul_eq_mul]
+          LinearEquiv.coe_toLinearMap, hEapp, LinearMap.smul_apply, smul_eq_mul]
       have hR : ((E : T →ₗ[ℂ] Bil) ∘ₗ Fg) (φ ⊗ₜ[ℂ] ψ) v w
           = ψ (ρ g⁻¹ v) * φ (ρ g⁻¹ w) := by
-        rw [LinearMap.comp_apply, hFg, LinearMap.comp_apply, LinearEquiv.coe_coe,
-          LinearEquiv.coe_coe, TensorProduct.map_tmul, TensorProduct.comm_tmul, hEapp,
+        rw [LinearMap.comp_apply, hFg, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
+          LinearEquiv.coe_toLinearMap, TensorProduct.map_tmul, TensorProduct.comm_tmul, hEapp,
           LinearMap.smul_apply]
         simp only [Representation.dual_apply, Module.Dual.transpose_apply,
           LinearMap.comp_apply, smul_eq_mul]
@@ -277,7 +277,7 @@ theorem exists_nonzero_invariant_symmetric_of_FS_eq_one
     exact Submodule.smul_mem _ _ (Submodule.add_mem _ (hPmem C) (hτinv (P C) (hPmem C)))
   have hPsymidem : IsIdempotentElem Psym := by
     apply LinearMap.ext; intro C
-    rw [Module.End.mul_apply, hPsymapp (Psym C), hPfixPsym C, hτfixPsym C,
+    rw [mul_apply_eq_comp, hPsymapp (Psym C), hPfixPsym C, hτfixPsym C,
       ← two_smul ℂ (Psym C), smul_smul, show (2⁻¹ * 2 : ℂ) = 1 by norm_num, one_smul]
   -- the rank counting: `2 · dim(symmetric invariants) = dim(invariants) + 1`
   have hisproj := (LinearMap.isProj_range_iff_isIdempotentElem Psym).mpr hPsymidem
@@ -399,11 +399,11 @@ theorem frobeniusSchurIndicator_eq_one_of_isRealType
       have hL : ((τ ∘ₗ Λ g) ∘ₗ (E : T →ₗ[ℂ] Bil)) (φ ⊗ₜ[ℂ] ψ) v w
           = φ (ρ g⁻¹ w) * ψ (ρ g⁻¹ v) := by
         rw [LinearMap.comp_apply, LinearMap.comp_apply, hτ_apply, hΛapp,
-          LinearEquiv.coe_coe, hEapp, LinearMap.smul_apply, smul_eq_mul]
+          LinearEquiv.coe_toLinearMap, hEapp, LinearMap.smul_apply, smul_eq_mul]
       have hR : ((E : T →ₗ[ℂ] Bil) ∘ₗ Fg) (φ ⊗ₜ[ℂ] ψ) v w
           = ψ (ρ g⁻¹ v) * φ (ρ g⁻¹ w) := by
-        rw [LinearMap.comp_apply, hFg, LinearMap.comp_apply, LinearEquiv.coe_coe,
-          LinearEquiv.coe_coe, TensorProduct.map_tmul, TensorProduct.comm_tmul, hEapp,
+        rw [LinearMap.comp_apply, hFg, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
+          LinearEquiv.coe_toLinearMap, TensorProduct.map_tmul, TensorProduct.comm_tmul, hEapp,
           LinearMap.smul_apply]
         simp only [Representation.dual_apply, Module.Dual.transpose_apply,
           LinearMap.comp_apply, smul_eq_mul]
@@ -462,7 +462,7 @@ theorem frobeniusSchurIndicator_eq_one_of_isRealType
     exact Submodule.smul_mem _ _ (Submodule.add_mem _ (hPmem C) (hτinv (P C) (hPmem C)))
   have hPsymidem : IsIdempotentElem Psym := by
     apply LinearMap.ext; intro C
-    rw [Module.End.mul_apply, hPsymapp (Psym C), hPfixPsym C, hτfixPsym C,
+    rw [mul_apply_eq_comp, hPsymapp (Psym C), hPfixPsym C, hτfixPsym C,
       ← two_smul ℂ (Psym C), smul_smul, show (2⁻¹ * 2 : ℂ) = 1 by norm_num, one_smul]
   have hisproj := (LinearMap.isProj_range_iff_isIdempotentElem Psym).mpr hPsymidem
   have : Module.Free ℂ ↥(LinearMap.range Psym) :=
@@ -620,7 +620,7 @@ theorem isRealType_of_real_form
   have hone : (∑ i : ι, ((b.coord i (ρ (1 : G) (b i₀))).re) ^ 2) = 1 := by
     have : ∀ i : ι, b.coord i (ρ (1 : G) (b i₀)) = (if i = i₀ then (1 : ℂ) else 0) := by
       intro i
-      rw [map_one, Module.End.one_apply, Module.Basis.coord_apply, Module.Basis.repr_self_apply]
+      rw [map_one, one_apply_eq_self, Module.Basis.coord_apply, Module.Basis.repr_self_apply]
       simp [eq_comm]
     simp only [this]
     rw [Finset.sum_congr rfl (fun i _ => by split <;> simp : ∀ i ∈ Finset.univ,
@@ -729,7 +729,8 @@ private lemma matrix_trace_inv_eq_conj {ι : Type*} [Fintype ι] [DecidableEq ι
   have hroot : ∀ μ ∈ A.charpoly.roots, μ ^ n = 1 := by
     intro μ hμ
     have hev : Module.End.HasEigenvalue (Matrix.toLin' A) μ := by
-      rw [Module.End.hasEigenvalue_iff_isRoot_charpoly, Matrix.charpoly_toLin']
+      rw [Module.End.hasEigenvalue_iff_isRoot_charpoly, Matrix.toLin'_apply',
+        Matrix.charpoly_mulVecLin]
       exact (Polynomial.mem_roots'.mp hμ).2
     obtain ⟨v, hv_mem, hv0⟩ := hev.exists_hasEigenvector
     have hveq : Matrix.toLin' A v = μ • v := Module.End.mem_eigenspace_iff.mp hv_mem
@@ -738,9 +739,10 @@ private lemma matrix_trace_inv_eq_conj {ι : Type*} [Fintype ι] [DecidableEq ι
       induction k with
       | zero => simp
       | succ m ih =>
-        rw [pow_succ, Module.End.mul_apply, hveq, map_smul, ih, smul_smul, ← pow_succ']
+        rw [pow_succ, mul_apply_eq_comp, hveq, map_smul, ih, smul_smul, ← pow_succ']
     have hkey := key n
-    rw [← Matrix.toLin'_pow, hpow, Matrix.toLin'_one, LinearMap.id_apply] at hkey
+    rw [Matrix.toLin'_apply', ← Matrix.mulVecLin_pow, hpow, Matrix.mulVecLin_one,
+      LinearMap.id_apply] at hkey
     have hsmul : (μ ^ n - 1) • v = 0 := by rw [sub_smul, one_smul, ← hkey, sub_self]
     rcases smul_eq_zero.mp hsmul with h | h
     · exact sub_eq_zero.mp h

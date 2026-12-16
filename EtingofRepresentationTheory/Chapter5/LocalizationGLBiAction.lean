@@ -261,7 +261,7 @@ theorem localLeftRep_commute_localRightRep
       = localRightRep k N h * localLeftRep k N g := by
   apply LinearMap.ext
   intro x
-  rw [Module.End.mul_apply, Module.End.mul_apply, localLeftRep_apply,
+  rw [mul_apply_eq_comp, mul_apply_eq_comp, localLeftRep_apply,
     localRightRep_apply, localRightRep_apply, localLeftRep_apply]
   exact AlgHom.congr_fun (localLeftAlgHom_comp_localRightAlgHom g h) x
 

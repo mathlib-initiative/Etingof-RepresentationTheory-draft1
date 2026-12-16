@@ -464,7 +464,7 @@ noncomputable def Etingof.homFMinusEquivReducedEquiv
                       ⟨a, Etingof.reversedArrow_ne_eq ha e⟩
                       (Etingof.reflFunctorMinus_equivAt_ne hi V a ha y)) := by
                 unfold Etingof.reflFunctorMinus_mkQ
-                rw [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply]
+                rw [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply]
               change (liftG r) ((Etingof.reflFunctorMinus_equivAt_eq hi V) _) = _
               rw [hmkQ]
               change (g r) (DirectSum.lof k (Etingof.ArrowsOutOf Q i) (fun a => V.obj a.1)
@@ -485,7 +485,7 @@ noncomputable def Etingof.homFMinusEquivReducedEquiv
       ((Etingof.reflFunctorMinus_equivAt_eq hi V) z)
     exact ⟨w, by
       unfold Etingof.reflFunctorMinus_mkQ
-      rw [LinearMap.comp_apply, LinearEquiv.coe_coe, hw, LinearEquiv.symm_apply_apply]⟩
+      rw [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, hw, LinearEquiv.symm_apply_apply]⟩
   refine ⟨toFun, invFun, ?_, ?_⟩
   · -- left_inv: `invFun (toFun f) = f`
     intro f
@@ -523,7 +523,7 @@ noncomputable def Etingof.homFMinusEquivReducedEquiv
             Submodule.mkQ (LinearMap.range (V.sourceMap i))
               (DirectSum.lof k (Etingof.ArrowsOutOf Q i) (fun a => V.obj a.1) a u) := by
           unfold Etingof.reflFunctorMinus_mkQ
-          rw [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply]
+          rw [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply]
         have hLHS : appAtI (toFun f) (Etingof.reflFunctorMinus_mkQ hi V
               (DirectSum.lof k (Etingof.ArrowsOutOf Q i) (fun a => V.obj a.1) a u)) =
             (@Etingof.QuiverRepresentation.mapLinear k Q _ (Etingof.reversedAtVertex Q i) W
@@ -824,7 +824,7 @@ noncomputable def Etingof.homTransportPlusEquivReducedEquiv
   case compat =>
     intro a b ha hb e x
     -- `h v hv y = τ v hv (g.app v y)`; abbreviate the Q-arrow `e' := reversedArrow_ne_ne ha hb e`.
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe]
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
     set e' := Etingof.reversedArrow_ne_ne ha hb e with he'
     -- RHS: rewrite `g.app b ∘ V.mapLinear e'` by naturality of `g` on the Q-arrow `e'`.
     rw [g.naturality e' x]
@@ -845,7 +845,7 @@ noncomputable def Etingof.homTransportPlusEquivReducedEquiv
     intro x
     have : Fintype (@Etingof.ArrowsInto Q (Etingof.reversedAtVertex Q i) i) :=
       Fintype.ofEquiv _ (Etingof.sourceArrowReindexEquiv hi)
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe]
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
     -- The kernel element `z` underlying `κ (g.app i x)`, and the target `sinkMap z = 0`.
     set z := (κ (g.app i x)).1 with hz
     let acmW : ∀ b : @Etingof.ArrowsInto Q (Etingof.reversedAtVertex Q i) i,

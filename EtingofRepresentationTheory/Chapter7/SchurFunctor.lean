@@ -54,11 +54,11 @@ noncomputable def tensorPowerPermRep :
   toFun σ := (PiTensorProduct.reindex k (fun _ : Fin n => V) σ).toLinearMap
   map_one' := by
     refine piTensor_ext k n V fun v => ?_
-    simp only [LinearEquiv.coe_coe, PiTensorProduct.reindex_tprod, Module.End.one_apply]
+    simp only [LinearEquiv.coe_toLinearMap, PiTensorProduct.reindex_tprod, one_apply_eq_self]
     rfl
   map_mul' σ τ := by
     refine piTensor_ext k n V fun v => ?_
-    simp only [LinearEquiv.coe_coe, PiTensorProduct.reindex_tprod, Module.End.mul_apply]
+    simp only [LinearEquiv.coe_toLinearMap, PiTensorProduct.reindex_tprod, mul_apply_eq_comp]
     rfl
 
 variable {k n V}
@@ -99,10 +99,10 @@ variable {V : Type u} [AddCommGroup V] [Module k V]
   {V' : Type u} [AddCommGroup V'] [Module k V']
 
 private theorem rep_inv_apply (σ : Equiv.Perm (Fin n)) (w : W) : π σ⁻¹ (π σ w) = w := by
-  rw [← Module.End.mul_apply, ← map_mul, inv_mul_cancel, map_one, Module.End.one_apply]
+  rw [← mul_apply_eq_comp, ← map_mul, inv_mul_cancel, map_one, one_apply_eq_self]
 
 private theorem rep_apply_inv (σ : Equiv.Perm (Fin n)) (w : W) : π σ (π σ⁻¹ w) = w := by
-  rw [← Module.End.mul_apply, ← map_mul, mul_inv_cancel, map_one, Module.End.one_apply]
+  rw [← mul_apply_eq_comp, ← map_mul, mul_inv_cancel, map_one, one_apply_eq_self]
 
 /-- Membership in `schurObj` is the usual intertwining identity: `φ` commutes with the two
 `Sₙ`-actions. -/

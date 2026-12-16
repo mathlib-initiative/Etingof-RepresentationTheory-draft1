@@ -46,7 +46,7 @@ variable {k : Type} [Field k]
 private lemma mem_symInvariants_iff (x : TensorPower k V n) :
     x ∈ symInvariants k V n ↔ ∀ σ : Equiv.Perm (Fin n), symGroupAction k V n σ x = x := by
   simp only [symInvariants, Submodule.mem_iInf, LinearMap.mem_ker, LinearMap.sub_apply,
-    LinearEquiv.coe_coe, LinearMap.id_apply, sub_eq_zero]
+    LinearEquiv.coe_toLinearMap, LinearMap.id_apply, sub_eq_zero]
 
 private lemma mk_symGroupAction_eq (σ : Equiv.Perm (Fin n)) (x : TensorPower k V n) :
     SymmetricPower.mk k (Fin n) V (symGroupAction k V n σ x) =
@@ -55,7 +55,7 @@ private lemma mk_symGroupAction_eq (σ : Equiv.Perm (Fin n)) (x : TensorPower k 
       SymmetricPower.mk k (Fin n) V := by
     ext f
     simp only [LinearMap.comp_apply, LinearMap.coe_compMultilinearMap, Function.comp_apply,
-      LinearEquiv.coe_coe, symGroupAction, PiTensorProduct.reindex_tprod]
+      LinearEquiv.coe_toLinearMap, symGroupAction, PiTensorProduct.reindex_tprod]
     show SymmetricPower.mk k (Fin n) V (PiTensorProduct.tprod k fun i => f (σ.symm i)) =
       SymmetricPower.mk k (Fin n) V (PiTensorProduct.tprod k f)
     change (⨂ₛ[k] i, f (σ.symm i)) = ⨂ₛ[k] i, f i
@@ -169,7 +169,7 @@ private lemma mem_symAntisymmetric_iff (x : TensorPower k V n) :
       ∀ σ : Equiv.Perm (Fin n),
         symGroupAction k V n σ x = ((Equiv.Perm.sign σ : ℤ) : k) • x := by
   simp only [symAntisymmetric, Submodule.mem_iInf, LinearMap.mem_ker, LinearMap.sub_apply,
-    LinearEquiv.coe_coe, LinearMap.smul_apply, LinearMap.id_apply, sub_eq_zero]
+    LinearEquiv.coe_toLinearMap, LinearMap.smul_apply, LinearMap.id_apply, sub_eq_zero]
 
 /-- The alternating sum: Σ_σ sign(σ) · σ · x. -/
 private noncomputable def altSum : TensorPower k V n →ₗ[k] TensorPower k V n :=
@@ -357,7 +357,7 @@ lemma symInvariants_map_mem (g : V →ₗ[k] V) {x : TensorPower k V n}
   rw [mem_symInvariants_iff] at hx ⊢
   intro σ
   have hcomm := LinearMap.congr_fun (symGroupAction_comm_diagonalAction k V n σ g) x
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe] at hcomm
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap] at hcomm
   rw [hcomm, hx σ]
 
 /-- The diagonal action `g ⊗ ⋯ ⊗ g` preserves the antisymmetric subspace, because it
@@ -368,7 +368,7 @@ lemma symAntisymmetric_map_mem (g : V →ₗ[k] V) {x : TensorPower k V n}
   rw [mem_symAntisymmetric_iff] at hx ⊢
   intro σ
   have hcomm := LinearMap.congr_fun (symGroupAction_comm_diagonalAction k V n σ g) x
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe] at hcomm
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap] at hcomm
   rw [hcomm, hx σ, map_smul]
 
 omit [Module.Finite k V] in

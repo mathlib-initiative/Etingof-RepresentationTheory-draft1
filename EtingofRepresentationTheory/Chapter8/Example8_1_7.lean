@@ -153,13 +153,13 @@ theorem dual_regular_injective :
             map_smul' := fun b y => by
               ext a
               simp only [LinearMap.coe_comp, Function.comp_apply, LinearMap.mulRight_apply,
-                LinearEquiv.coe_coe, coe_opLinearEquiv, contragredient_smul_apply,
+                LinearEquiv.coe_toLinearMap, coe_opLinearEquiv, contragredient_smul_apply,
                 RingHom.id_apply, smul_eq_mul]
               rw [op_mul, op_unop, ← mul_assoc] }, ?_⟩
   intro x hx
   ext a
   simp only [LinearMap.coe_mk, AddHom.coe_mk, LinearMap.coe_comp, Function.comp_apply,
-    LinearMap.mulRight_apply, LinearEquiv.coe_coe, coe_opLinearEquiv]
+    LinearMap.mulRight_apply, LinearEquiv.coe_toLinearMap, coe_opLinearEquiv]
   -- `op a * x ∈ I` because `I` is a right ideal of `A`, i.e. a left ideal of `Aᵐᵒᵖ`.
   have hmem : op a * x ∈ I := I.smul_mem (op a) hx
   have hext : γ' (op a * x) = g ⟨op a * x, hmem⟩ (1 : A) := by
@@ -327,7 +327,7 @@ theorem dual_injective_projective {k : Type u} [Field k] {A : Type u} [Ring A] [
     have h := (Module.evalEquiv k F).apply_symm_apply
       ((ρ.restrictScalars k).dualMap (Module.evalEquiv k P p))
     rw [hσₖ]
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe]
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
     rw [h, LinearMap.dualMap_apply, LinearMap.coe_restrictScalars]
   -- `σₖ` is `A`-linear.
   have hσ_smul : ∀ (a : A) (p : P), σₖ (a • p) = a • σₖ p := by

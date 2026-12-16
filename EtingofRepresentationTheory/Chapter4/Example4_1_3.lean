@@ -64,18 +64,18 @@ theorem Etingof.Example4_1_3
   -- commutes with `ρ g`.
   have key : ∀ (h : Multiplicative (ZMod p)) (v : V), ρ g (ρ h v) = ρ h (ρ g v) := by
     intro h v
-    rw [← Module.End.mul_apply, ← map_mul, mul_comm, map_mul, Module.End.mul_apply]
+    rw [← mul_apply_eq_comp, ← map_mul, mul_comm, map_mul, mul_apply_eq_comp]
   let f : Representation.IntertwiningMap ρ ρ :=
     LinearMap.intertwiningMap_of_isIntertwiningMap ρ ρ (ρ g - 1) (by
       intro h v
-      simp only [LinearMap.sub_apply, Module.End.one_apply, map_sub, key h v])
+      simp only [LinearMap.sub_apply, one_apply_eq_self, map_sub, key h v])
   -- Step 5: by Schur, the intertwiner `f = ρ g - 1` is injective or zero. It cannot be
   -- injective: it is nilpotent (`fᵖ = 0`) and `V` is nontrivial. Hence `f = 0`, i.e. `ρ g = id`.
   rcases Representation.IsIrreducible.injective_or_eq_zero f with hinj | hf0
   · exfalso
     have hinj' : Function.Injective (⇑(ρ g - 1)) := hinj
     have hinj_iter : Function.Injective (⇑(ρ g - 1))^[p] := hinj'.iterate p
-    rw [← Module.End.coe_pow, hnil] at hinj_iter
+    rw [← FunLike.coe_pow_eq_iterate, hnil] at hinj_iter
     obtain ⟨a, b, hab⟩ := exists_pair_ne V
     exact hab (hinj_iter (by simp))
   · have hzero : ρ g - 1 = 0 := by

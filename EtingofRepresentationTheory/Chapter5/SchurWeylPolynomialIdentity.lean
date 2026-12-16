@@ -81,7 +81,7 @@ theorem fullCycleTypePartition_one (n : ℕ) :
   apply Nat.Partition.ext
   change fullCycleType n 1 = Multiset.replicate n 1
   unfold fullCycleType
-  rw [Equiv.Perm.cycleType_one, Equiv.Perm.support_one,
+  rw [Equiv.Perm.cycleType_one, Equiv.Perm.supportFinset_one,
     Finset.card_empty, Nat.sub_zero, zero_add]
 
 /-- The Frobenius character at the identity equals the dimension of the Specht module. -/

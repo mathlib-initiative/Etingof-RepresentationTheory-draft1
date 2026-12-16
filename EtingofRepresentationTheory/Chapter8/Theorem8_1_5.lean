@@ -139,7 +139,7 @@ theorem Etingof.Theorem_8_1_5_i_iff_iii
         refine ⟨(LinearMap.ker π).liftQ h hkh ∘ₗ
           (π.quotKerEquivOfSurjective hπ).symm.toLinearMap, ?_⟩
         ext m
-        simp only [LinearMap.comp_apply, LinearEquiv.coe_coe,
+        simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
           LinearMap.quotKerEquivOfSurjective_symm_apply, Submodule.liftQ_apply]
       · rintro ⟨g, rfl⟩
         rw [LinearMap.comp_assoc, hπι, LinearMap.comp_zero]

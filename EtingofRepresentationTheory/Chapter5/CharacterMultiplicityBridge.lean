@@ -129,7 +129,7 @@ theorem gen_iSupIndep_isotypicComponent [Module.Finite ℂ M] :
           S hS_le
         obtain ⟨e₂⟩ := isIsotypicOfType_submodule_iff.mp
           (IsIsotypicOfType.isotypicComponent (SymGroupAlgebra n) M (SpechtModule n ν'))
-          S (heq ▸ hS_le)
+          S (hS_le.trans heq.ge)
         exact (spechtModule_noniso n ν ν' hne.symm).false (e₁.symm.trans e₂)
       exact le_sSup ⟨mem_of_ne_bot ν' hbot', hne_val⟩
 

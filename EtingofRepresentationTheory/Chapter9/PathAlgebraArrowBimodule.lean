@@ -123,10 +123,10 @@ instances of this construction (with `wt = src` and `wt = tgt`). -/
     ext i; simp
   smul_add s v w := by
     change wSMul k Q wt s (v + w) = wSMul k Q wt s v + wSMul k Q wt s w
-    ext i; simp only [wSMul_apply, Finsupp.add_apply]; ring
+    ext i; simp only [wSMul_apply, add_apply]; ring
   add_smul s t v := by
     change wSMul k Q wt (s + t) v = wSMul k Q wt s v + wSMul k Q wt t v
-    ext i; simp only [wSMul_apply, Finsupp.add_apply, Pi.add_apply]; ring
+    ext i; simp only [wSMul_apply, add_apply, Pi.add_apply]; ring
   zero_smul v := by
     change wSMul k Q wt 0 v = 0
     ext i; simp

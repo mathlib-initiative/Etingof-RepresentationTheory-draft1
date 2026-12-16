@@ -48,15 +48,15 @@ noncomputable def coeff (f : PathAlgebra k Q) (x : QuiverPathIndex Q) : k :=
 
 theorem coeff_add (f g : PathAlgebra k Q) (x : QuiverPathIndex Q) :
     coeff (f + g) x = coeff f x + coeff g x :=
-  Finsupp.add_apply _ _ _
+  add_apply _ _ _
 
 theorem coeff_smul (c : k) (f : PathAlgebra k Q) (x : QuiverPathIndex Q) :
     coeff (c • f) x = c * coeff f x :=
-  Finsupp.smul_apply _ _ _
+  smul_apply _ _ _
 
 @[simp] theorem coeff_single (x y : QuiverPathIndex Q) (c : k) :
     coeff (Finsupp.single x c : PathAlgebra k Q) y = if x = y then c else 0 :=
-  Finsupp.single_apply
+  Finsupp.single_apply.trans (if_congr eq_comm rfl rfl)
 
 /-- Two path-algebra elements are equal iff all their coefficients agree. -/
 theorem coeff_ext {f g : PathAlgebra k Q} (h : ∀ x, coeff f x = coeff g x) : f = g :=
@@ -299,12 +299,12 @@ noncomputable def cutPathEquiv (i j : Q) :
     ((pathEmb i j).injective.injOn)
   map_add' x y := by
     refine Finsupp.ext fun p => ?_
-    rw [Finsupp.comapDomain_apply, Finsupp.add_apply, Finsupp.comapDomain_apply,
+    rw [Finsupp.comapDomain_apply, add_apply, Finsupp.comapDomain_apply,
       Finsupp.comapDomain_apply]
     exact congrFun (congrArg _ (Submodule.coe_add x y)) _
   map_smul' c x := by
     refine Finsupp.ext fun p => ?_
-    rw [RingHom.id_apply, Finsupp.comapDomain_apply, Finsupp.smul_apply,
+    rw [RingHom.id_apply, Finsupp.comapDomain_apply, smul_apply,
       Finsupp.comapDomain_apply]
     exact congrFun (congrArg _ (Submodule.coe_smul c x)) _
   invFun c := ⟨Finsupp.embDomain (pathEmb i j) c, embDomain_mem_eCut c⟩

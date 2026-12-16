@@ -71,7 +71,7 @@ theorem AreIsomorphic.trans {U V W : QuiverRepresentation k (Fin n)}
   refine ⟨fun v => (e v).trans (e' v), ?_⟩
   intro a b f
   ext x
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.trans_apply]
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.trans_apply]
   rw [AreIsomorphic.intertwine he f x, AreIsomorphic.intertwine he' f (e a x)]
 
 theorem AreIsomorphic.symm {V W : QuiverRepresentation k (Fin n)}
@@ -80,7 +80,7 @@ theorem AreIsomorphic.symm {V W : QuiverRepresentation k (Fin n)}
   refine ⟨fun v => (e v).symm, ?_⟩
   intro a b f
   ext y
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe]
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
   rw [LinearEquiv.symm_apply_eq, AreIsomorphic.intertwine he f ((e a).symm y),
     LinearEquiv.apply_symm_apply]
 
@@ -226,7 +226,7 @@ theorem areIsomorphic_subRep_directSum (V : QuiverRepresentation k (Fin n))
   refine ⟨fun v => (pe v).symm, ?_⟩
   intro a b f
   ext x
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe]
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
   refine (pe b).symm_apply_eq.mpr ?_
   rw [hpe_apply, hnat]
   congr 1

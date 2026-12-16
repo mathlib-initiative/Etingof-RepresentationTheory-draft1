@@ -556,7 +556,7 @@ private lemma star_adj_of_deg3_n4 {adj : Matrix (Fin 4) (Fin 4) ℤ}
           exact Finset.one_le_card.mpr ⟨v, Finset.mem_filter.mpr
             ⟨Finset.mem_univ _, hsymm.apply k v ▸ hadj_v k hkv⟩⟩
         have hrest_nonempty : (((Finset.univ.erase v).erase i).erase j).Nonempty := by
-          rw [Finset.nonempty_iff_ne_empty]; intro h
+          rw [← Finset.ne_empty_iff_nonempty]; intro h
           have := Finset.card_eq_zero.mpr h
           simp [Finset.card_erase_of_mem, hj_mem,
             Finset.mem_erase.mpr ⟨hi, Finset.mem_univ i⟩] at this

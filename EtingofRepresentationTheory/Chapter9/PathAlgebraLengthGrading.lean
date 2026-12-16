@@ -106,7 +106,7 @@ variable (k Q) in
 /-- **The degree-`n` projection** `A →ₗ[k] A`, extracting the length-`n` homogeneous component:
 the `n`-th coordinate of `lengthGrading`. -/
 noncomputable def lengthProj (n : ℕ) : (QuiverPathIndex Q →₀ k) →ₗ[k] PathAlgebra k Q :=
-  (Finsupp.lapply n).comp (lengthGrading k Q)
+  (FunLike.evalLinearMap k _ n).comp (lengthGrading k Q)
 
 theorem lengthProj_apply (n : ℕ) (a : QuiverPathIndex Q →₀ k) :
     lengthProj k Q n a = lengthGrading k Q a n := rfl
@@ -115,7 +115,7 @@ theorem lengthProj_apply (n : ℕ) (a : QuiverPathIndex Q →₀ k) :
     lengthProj k Q n (Finsupp.single p c)
       = if pathLen p = n then (Finsupp.single p c : PathAlgebra k Q) else 0 := by
   rw [lengthProj_apply, lengthGrading_single]
-  exact Finsupp.single_apply
+  exact Finsupp.single_apply.trans (if_congr eq_comm rfl rfl)
 
 /-- A basis path lands in its own length degree. -/
 theorem lengthProj_single_self (p : QuiverPathIndex Q) (c : k) :

@@ -124,7 +124,7 @@ lemma symRelSubmodule_le_ker {n : ℕ} (Φ : TensorPow k V n →ₗ[k] N)
 
 /-- A multilinear map invariant under permuting its arguments induces a permutation-invariant
 linear map on `V^{⊗ n}`. -/
-lemma lift_permAct {n : ℕ} (φ : MultilinearMap k (fun _ : Fin n => V) N)
+lemma lift_permAct {n : ℕ} (φ : MultilinearMap (RingHom.id k) (fun _ : Fin n => V) N)
     (hφ : ∀ (σ : Equiv.Perm (Fin n)) (f : Fin n → V), φ (fun l => f (σ l)) = φ f)
     (σ : Equiv.Perm (Fin n)) (T : TensorPow k V n) :
     PiTensorProduct.lift φ (permAct σ T) = PiTensorProduct.lift φ T := by
@@ -136,13 +136,13 @@ lemma lift_permAct {n : ℕ} (φ : MultilinearMap k (fun _ : Fin n => V) N)
 
 /-- **The universal property of the book's `S^n V`.** A multilinear map `V^n → N` invariant under
 permuting its arguments descends to a linear map `S^n V → N`. -/
-def symPowLift {n : ℕ} (φ : MultilinearMap k (fun _ : Fin n => V) N)
+def symPowLift {n : ℕ} (φ : MultilinearMap (RingHom.id k) (fun _ : Fin n => V) N)
     (hφ : ∀ (σ : Equiv.Perm (Fin n)) (f : Fin n → V), φ (fun l => f (σ l)) = φ f) :
     SymPow k V n →ₗ[k] N :=
   Submodule.liftQ _ (PiTensorProduct.lift φ) (symRelSubmodule_le_ker _ (lift_permAct φ hφ))
 
 /-- The descended map agrees with the original multilinear map on pure symmetric tensors. -/
-lemma symPowLift_symTprod {n : ℕ} (φ : MultilinearMap k (fun _ : Fin n => V) N)
+lemma symPowLift_symTprod {n : ℕ} (φ : MultilinearMap (RingHom.id k) (fun _ : Fin n => V) N)
     (hφ : ∀ (σ : Equiv.Perm (Fin n)) (f : Fin n → V), φ (fun l => f (σ l)) = φ f)
     (f : Fin n → V) : symPowLift φ hφ (symTprod k V n f) = φ f := by
   simp [symPowLift, symTprod, Submodule.liftQ_apply]
@@ -163,7 +163,7 @@ variable (k V N) in
 /-- **The universal property of the book's `S^n V`, packaged as a bijection.** Linear maps
 `S^n V → N` correspond to multilinear maps `V^n → N` invariant under permuting the arguments. -/
 def symPowLiftEquiv (n : ℕ) :
-    {φ : MultilinearMap k (fun _ : Fin n => V) N //
+    {φ : MultilinearMap (RingHom.id k) (fun _ : Fin n => V) N //
       ∀ (σ : Equiv.Perm (Fin n)) (f : Fin n → V), φ (fun l => f (σ l)) = φ f} ≃
       (SymPow k V n →ₗ[k] N) where
   toFun φ := symPowLift φ.1 φ.2
@@ -214,7 +214,7 @@ noncomputable def tensorPowToSymFinsupp : TensorPow k V n →ₗ[k] Sym I n →�
 /-- The coefficient map sends a tensor-basis vector to the corresponding Finsupp singleton. -/
 lemma tensorPowToSymFinsupp_basis (g : Fin n → I) :
     tensorPowToSymFinsupp b n (tensorPowBasis b n g) = Finsupp.single (tupleSym g) 1 := by
-  rw [tensorPowToSymFinsupp, LinearMap.comp_apply, LinearEquiv.coe_coe,
+  rw [tensorPowToSymFinsupp, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     Module.Basis.repr_self, Finsupp.lmapDomain_apply, Finsupp.mapDomain_single]
 
 /-- The coefficient map sends a pure tensor of basis vectors to its multiset singleton. -/
@@ -230,7 +230,7 @@ lemma tensorPowToSymFinsupp_permAct (σ : Equiv.Perm (Fin n)) (T : TensorPow k V
   have key : tensorPowToSymFinsupp b n ∘ₗ (permAct (k := k) (V := V) σ).toLinearMap
       = tensorPowToSymFinsupp b n := by
     refine (tensorPowBasis b n).ext fun g => ?_
-    rw [LinearMap.comp_apply, LinearEquiv.coe_coe, permAct_tensorPowBasis,
+    rw [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, permAct_tensorPowBasis,
       tensorPowToSymFinsupp_basis, tensorPowToSymFinsupp_basis,
       show (g ∘ ⇑σ.symm) = fun i => g (σ.symm i) from rfl, tupleSym_comp_perm]
   exact congrArg (fun F => F T) key

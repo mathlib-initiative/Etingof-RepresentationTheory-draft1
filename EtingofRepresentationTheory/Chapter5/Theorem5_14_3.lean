@@ -69,14 +69,14 @@ polynomial. -/
 noncomputable def cycleTypePsumProduct (n : ℕ) (σ : Equiv.Perm (Fin n)) :
     MvPolynomial (Fin n) ℂ :=
   (σ.cycleType.map (MvPolynomial.psum (Fin n) ℂ)).prod *
-    MvPolynomial.psum (Fin n) ℂ 1 ^ (n - σ.support.card)
+    MvPolynomial.psum (Fin n) ℂ 1 ^ (n - σ.supportFinset.card)
 
 /-- The cycleTypePsumProduct is invariant under inversion: P_{σ⁻¹} = P_σ.
 This holds because `cycleType` and `support` are both invariant under inversion. -/
 theorem cycleTypePsumProduct_inv (n : ℕ) (σ : Equiv.Perm (Fin n)) :
     cycleTypePsumProduct n σ⁻¹ = cycleTypePsumProduct n σ := by
   unfold cycleTypePsumProduct
-  rw [Equiv.Perm.cycleType_inv, Equiv.Perm.support_inv]
+  rw [Equiv.Perm.cycleType_inv, Equiv.Perm.supportFinset_inv]
 
 /-! ## Helper infrastructure for Theorem 5.14.3
 
@@ -96,18 +96,18 @@ with correct row sizes.
 
 /-- The "full cycle type" of σ, including fixed points as 1-cycles.
 This is σ.cycleType (which only lists cycles of length ≥ 2) plus
-(n - σ.support.card) copies of 1 (for fixed points). -/
+(n - σ.supportFinset.card) copies of 1 (for fixed points). -/
 noncomputable def fullCycleType (n : ℕ) (σ : Equiv.Perm (Fin n)) : Multiset ℕ :=
-  σ.cycleType + Multiset.replicate (n - σ.support.card) 1
+  σ.cycleType + Multiset.replicate (n - σ.supportFinset.card) 1
 
 /-- The sum of the full cycle type equals n. -/
 theorem fullCycleType_sum (n : ℕ) (σ : Equiv.Perm (Fin n)) :
     (fullCycleType n σ).sum = n := by
   simp only [fullCycleType, Multiset.sum_add, Multiset.sum_replicate]
   have h1 := σ.sum_cycleType
-  have h2 : σ.support.card ≤ n :=
-    (σ.support.card_le_univ).trans_eq (Fintype.card_fin n)
-  -- Goal should be: σ.cycleType.sum + (n - σ.support.card) • 1 = n
+  have h2 : σ.supportFinset.card ≤ n :=
+    (σ.supportFinset.card_le_univ).trans_eq (Fintype.card_fin n)
+  -- Goal should be: σ.cycleType.sum + (n - σ.supportFinset.card) • 1 = n
   simp only [smul_eq_mul, mul_one] at *
   omega
 
@@ -146,12 +146,12 @@ private lemma finsupp_sum_single_iff (n : ℕ) (la : Nat.Partition n) (σ : Equi
   constructor
   · intro heq j
     have hj := DFunLike.congr_fun heq j
-    simp only [Finsupp.coe_finsetSum, Finset.sum_apply, Finsupp.single_apply,
+    simp only [Finsupp.coe_finsetSum, Finset.sum_apply, Finsupp.single_apply, eq_comm (a := j),
       Nat.Partition.toFinsupp, Finsupp.coe_equivFunOnFinite_symm] at hj
     rw [← hj, Finset.sum_filter]
   · intro hall
     ext j
-    simp only [Finsupp.coe_finsetSum, Finset.sum_apply, Finsupp.single_apply,
+    simp only [Finsupp.coe_finsetSum, Finset.sum_apply, Finsupp.single_apply, eq_comm (a := j),
       Nat.Partition.toFinsupp, Finsupp.coe_equivFunOnFinite_symm]
     rw [← Finset.sum_filter]
     exact hall j
@@ -182,6 +182,8 @@ theorem coeff_psum_prod_eq_card_colorings (n : ℕ) (la : Nat.Partition n)
   rw [Nat.card_congr equiv]
   simp only [Nat.card_eq_fintype_card, Fintype.card_subtype, Finset.card_filter]
   congr
+  funext f
+  exact if_congr eq_comm rfl rfl
 
 /-! ## Helper infrastructure for fixedCosets_eq_card_colorings
 
@@ -568,22 +570,22 @@ private lemma orbitSizes_eq_fullCycleType (σ : Equiv.Perm (Fin n)) :
     orbitSizes σ = fullCycleType n σ := by
   classical
   -- Characterize orbOf for support vs non-support elements
-  have horbS : ∀ x, x ∈ σ.support → orbOf σ x = (σ.cycleOf x).support := by
+  have horbS : ∀ x, x ∈ σ.supportFinset → orbOf σ x = (σ.cycleOf x).supportFinset := by
     intro x hx; ext y; simp only [orbOf, mem_filter, mem_univ, true_and]
     exact (Equiv.Perm.mem_support_cycleOf_iff' (Equiv.Perm.mem_support.mp hx)).symm
-  have horbF : ∀ x, x ∉ σ.support → orbOf σ x = {x} := by
+  have horbF : ∀ x, x ∉ σ.supportFinset → orbOf σ x = {x} := by
     intro x hx; ext y; simp only [orbOf, mem_filter, mem_univ, true_and, mem_singleton]
     exact ⟨fun h => (h.eq_of_left (Equiv.Perm.notMem_support.mp hx)).symm,
            fun h => h ▸ Equiv.Perm.SameCycle.refl σ x⟩
   -- Two parts of the orbit set
-  set F := σ.cycleFactorsFinset.image (fun c => c.support) with hF_def
-  set G := (univ \ σ.support).image (fun x => ({x} : Finset (Fin n))) with hG_def
+  set F := σ.cycleFactorsFinset.image (fun c => c.supportFinset) with hF_def
+  set G := (univ \ σ.supportFinset).image (fun x => ({x} : Finset (Fin n))) with hG_def
   -- orbitSet σ = F ∪ G
   have horbit_eq : univ.image (orbOf σ) = F ∪ G := by
     ext S; simp only [mem_image, mem_univ, true_and, mem_union, hF_def, hG_def]
     constructor
     · rintro ⟨x, rfl⟩
-      by_cases hx : x ∈ σ.support
+      by_cases hx : x ∈ σ.supportFinset
       · left; rw [horbS x hx]
         exact ⟨σ.cycleOf x, Equiv.Perm.cycleOf_mem_cycleFactorsFinset_iff.mpr hx, rfl⟩
       · right; rw [horbF x hx]
@@ -592,7 +594,7 @@ private lemma orbitSizes_eq_fullCycleType (σ : Equiv.Perm (Fin n)) :
       · obtain ⟨y, hy⟩ := (Equiv.Perm.mem_cycleFactorsFinset_iff.mp hc).1.nonempty_support
         refine ⟨y, ?_⟩
         rw [horbS y (Equiv.Perm.mem_cycleFactorsFinset_support_le hc hy)]
-        exact congr_arg Equiv.Perm.support (Equiv.Perm.cycle_is_cycleOf hy hc).symm
+        exact congr_arg Equiv.Perm.supportFinset (Equiv.Perm.cycle_is_cycleOf hy hc).symm
       · exact ⟨x, horbF x (mem_sdiff.mp hx).2⟩
   -- Disjointness: cycle supports have card ≥ 2, singletons have card 1
   have hdisj : Disjoint F G := by
@@ -608,23 +610,23 @@ private lemma orbitSizes_eq_fullCycleType (σ : Equiv.Perm (Fin n)) :
     ← Multiset.add_eq_union_iff_disjoint.mpr (Finset.disjoint_val.mpr hdisj),
     Multiset.map_add]
   -- Injectivity for F (distinct cycles have distinct supports)
-  have hF_inj : Set.InjOn (fun c : Equiv.Perm (Fin n) => c.support) ↑σ.cycleFactorsFinset := by
+  have hF_inj : Set.InjOn (fun c : Equiv.Perm (Fin n) => c.supportFinset) ↑σ.cycleFactorsFinset := by
     intro c₁ hc₁ c₂ hc₂ heq
     have hc₁' : c₁ ∈ σ.cycleFactorsFinset := Finset.mem_coe.mp hc₁
     have hc₂' : c₂ ∈ σ.cycleFactorsFinset := Finset.mem_coe.mp hc₂
     have ⟨y, hy⟩ := (Equiv.Perm.mem_cycleFactorsFinset_iff.mp hc₁').1.nonempty_support
-    have heq' : c₁.support = c₂.support := heq
+    have heq' : c₁.supportFinset = c₂.supportFinset := heq
     exact (Equiv.Perm.cycle_is_cycleOf hy hc₁').trans
       (Equiv.Perm.cycle_is_cycleOf (heq' ▸ hy) hc₂').symm
   -- Injectivity for G (singletons are injective)
-  have hG_inj : Set.InjOn (fun x : Fin n => ({x} : Finset (Fin n))) ↑(univ \ σ.support) := by
+  have hG_inj : Set.InjOn (fun x : Fin n => ({x} : Finset (Fin n))) ↑(univ \ σ.supportFinset) := by
     intro x _ y _ h; simpa using h
   rw [Finset.image_val_of_injOn hF_inj, Multiset.map_map,
     Finset.image_val_of_injOn hG_inj, Multiset.map_map]
   simp only [Function.comp, Finset.card_singleton]
   unfold fullCycleType
   congr 1
-  -- (univ \ σ.support).val.map (fun _ => 1) = replicate (n - σ.support.card) 1
+  -- (univ \ σ.supportFinset).val.map (fun _ => 1) = replicate (n - σ.supportFinset.card) 1
   rw [Multiset.map_const']
   congr 1
   simp [Fintype.card_fin]

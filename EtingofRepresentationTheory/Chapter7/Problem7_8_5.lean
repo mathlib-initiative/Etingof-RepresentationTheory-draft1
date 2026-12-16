@@ -96,14 +96,14 @@ def quotient : Problem7_8_5_Complex where
     apply ModuleCat.hom_ext
     apply LinearMap.ext
     intro q
-    induction q using Quotient.inductionOn' with
+    induction q using Quotient.inductionOn with
     | _ x =>
     simp [D.shape i j hij]
   d_comp_d' i j k hij hjk := by
     apply ModuleCat.hom_ext
     apply LinearMap.ext
     intro q
-    induction q using Quotient.inductionOn' with
+    induction q using Quotient.inductionOn with
     | _ x =>
       have hd : D.d j k (D.d i j x) = 0 := by
         rw [← ConcreteCategory.comp_apply, D.d_comp_d]

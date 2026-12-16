@@ -67,7 +67,7 @@ def centralActionHom : Subalgebra.center k A →ₐ[k] Module.End A V where
   map_one' := by ext v; simp
   map_mul' z w := by
     ext v
-    simp only [centralAction_apply, Module.End.mul_apply, Subalgebra.coe_mul, mul_smul]
+    simp only [centralAction_apply, mul_apply_eq_comp, Subalgebra.coe_mul, mul_smul]
   map_zero' := by ext v; simp
   map_add' z w := by ext v; simp [add_smul]
   commutes' r := by
@@ -146,7 +146,7 @@ theorem centralAction_sub_smul_isNilpotent (hV : IsIndecomposable A V)
   -- `v₀` lies in `ker g`.
   have hgv₀ : g v₀ = 0 := by
     simp only [hg, LinearMap.sub_apply, centralAction_apply, LinearMap.smul_apply,
-      Module.End.one_apply, heig, sub_self]
+      one_apply_eq_self, heig, sub_self]
   have hkerne : LinearMap.ker g ≠ ⊥ :=
     (Submodule.ne_bot_iff _).2 ⟨v₀, hgv₀, hv₀⟩
   -- Fitting decomposition of `V` with respect to `g`, as a decomposition into subrepresentations.

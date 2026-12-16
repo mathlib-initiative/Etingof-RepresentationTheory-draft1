@@ -79,7 +79,7 @@ theorem tabloidProjectionSpecht_youngRuleRowAverageRange_standardization_apply {
               (tabloidRightMul (la := nu) p.val t) := by
   classical
   rw [tabloidProjectionSpecht_youngRuleRowAverageRange_standardization T]
-  simp only [Finsupp.smul_apply, smul_eq_mul, Finsupp.finsetSum_apply]
+  simp only [smul_apply, smul_eq_mul, sum_apply]
   congr 1
   apply Finset.sum_congr
   · ext

@@ -96,7 +96,7 @@ theorem factScale_lie_e (n : ℕ) (v : Fin n → ℂ) :
     rw [← sl2RepOfBlock_apply]; exact sl2RepOfBlock_e n
   have h2 := LinearMap.congr_fun h (factScale n v)
   rw [LinearEquiv.conjAlgEquiv_apply] at h2
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply] at h2
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply] at h2
   rw [lie_eq_rhoLieHom]
   exact h2
 
@@ -111,7 +111,7 @@ theorem factScale_congr_intertwines_e (lam mu : ℕ) :
           (TensorProduct.congr (factScale (lam + 1)) (factScale (mu + 1))).toLinearMap := by
   apply TensorProduct.ext'
   intro a b
-  simp only [LinearMap.comp_apply, LieModule.toEnd_apply_apply, LinearEquiv.coe_coe]
+  simp only [LinearMap.comp_apply, LieModule.toEnd_apply_apply, LinearEquiv.coe_toLinearMap]
   rw [lie_tmul, map_add, TensorProduct.congr_tmul, TensorProduct.congr_tmul,
     TensorProduct.congr_tmul, jordanTensorOp_tmul, factScale_lie_e, factScale_lie_e]
 
@@ -126,7 +126,7 @@ theorem cgScale_intertwines_e (lam mu : ℕ) :
   intro k
   apply LinearMap.ext
   intro w
-  simp only [LinearMap.comp_apply, LieModule.toEnd_apply_apply, LinearEquiv.coe_coe]
+  simp only [LinearMap.comp_apply, LieModule.toEnd_apply_apply, LinearEquiv.coe_toLinearMap]
   rw [lie_lof, cgScale_lof, cgScale_lof, cgJordan_lof, factScale_lie_e]
 
 /-! ## The Jordan normal form -/
@@ -151,12 +151,12 @@ theorem jordan_normal_form_tensor (lam mu : ℕ) :
   -- Step 1: `factScale ⊗ factScale` moves `A` to the raising operator on the tensor product.
   have e1 : ⁅sl2_e, T.symm z⁆ = T.symm (jordanTensorOp lam mu z) := by
     have h := LinearMap.congr_fun (factScale_congr_intertwines_e lam mu) (T.symm z)
-    simp only [LinearMap.comp_apply, LieModule.toEnd_apply_apply, LinearEquiv.coe_coe,
+    simp only [LinearMap.comp_apply, LieModule.toEnd_apply_apply, LinearEquiv.coe_toLinearMap,
       LinearEquiv.apply_symm_apply, ← hT] at h
     rw [← h, LinearEquiv.symm_apply_apply]
   -- Step 3: `⨁ factScale` moves the raising operator on `⨁ V_{λ+μ−2k}` to `cgJordan`.
   have e2 := LinearMap.congr_fun (cgScale_intertwines_e lam mu) (Φ (T.symm z))
-  simp only [LinearMap.comp_apply, LieModule.toEnd_apply_apply, LinearEquiv.coe_coe] at e2
+  simp only [LinearMap.comp_apply, LieModule.toEnd_apply_apply, LinearEquiv.coe_toLinearMap] at e2
   -- Chain the three conjugations.
   simp only [LinearEquiv.trans_apply, LieModuleEquiv.coe_toLinearEquiv]
   rw [← e1, hΦ (T.symm z), e2]

@@ -918,7 +918,7 @@ private lemma sum_X_pow_coeff (N n : ℕ) (μ : Fin N →₀ ℕ) :
         fun f : Fin n → Fin N => tensorWeight N f = μ).card : ℚ) := by
   classical
   rw [sum_X_pow_eq_sum_monomial, MvPolynomial.coeff_sum]
-  simp_rw [MvPolynomial.coeff_monomial]
+  simp_rw [MvPolynomial.coeff_monomial, eq_comm (a := μ)]
   rw [Finset.sum_boole, Nat.cast_inj]
 
 omit [CharZero k] in

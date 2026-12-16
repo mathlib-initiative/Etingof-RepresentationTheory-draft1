@@ -69,7 +69,7 @@ lemma weylD_mulX :
     weylD k * mulX k = mulX k * weylD k + 1 := by
   apply Finsupp.lhom_ext
   intro n c
-  simp only [LinearMap.add_apply, Module.End.mul_apply, Module.End.one_apply, mulX_single,
+  simp only [LinearMap.add_apply, mul_apply_eq_comp, one_apply_eq_self, mulX_single,
     weylD_single]
   rw [show (n : ℤ) + 1 - 1 = n from by ring, show (n : ℤ) - 1 + 1 = n from by ring,
     ← Finsupp.single_add]
@@ -154,7 +154,7 @@ lemma mulX_pow_single (i : ℕ) (n : ℤ) (c : Polynomial k) :
   induction i with
   | zero => simp
   | succ m ih =>
-    rw [pow_succ', Module.End.mul_apply, ih, mulX_single]
+    rw [pow_succ', mul_apply_eq_comp, ih, mulX_single]
     congr 1
     push_cast; ring
 
@@ -166,7 +166,7 @@ lemma weylD_pow_single0 (j : ℕ) :
   induction j with
   | zero => simp
   | succ n ih =>
-    rw [pow_succ', Module.End.mul_apply, ih, weylD_single, descPoly_succ]
+    rw [pow_succ', mul_apply_eq_comp, ih, weylD_single, descPoly_succ]
     rw [show (-(n : ℤ)) - 1 = -((n + 1 : ℕ) : ℤ) from by push_cast; ring]
     congr 1
     simp only [Polynomial.C_eq_natCast]
@@ -181,7 +181,7 @@ characteristic*. -/
 theorem repE_monomial_apply_t0 (i j : ℕ) :
     repE k (WeylAlgebra.monomial k i j) (Finsupp.single 0 1) =
       Finsupp.single ((i : ℤ) - j) (descPoly k j) := by
-  simp only [WeylAlgebra.monomial, map_mul, map_pow, repE_x, repE_y, Module.End.mul_apply]
+  simp only [WeylAlgebra.monomial, map_mul, map_pow, repE_x, repE_y, mul_apply_eq_comp]
   rw [weylD_pow_single0, mulX_pow_single]
   congr 1
   ring
@@ -204,12 +204,12 @@ theorem evalImage_linearIndependent :
   set m₀ : ℤ := (p₀.1 : ℤ) - p₀.2 with hm₀
   -- Evaluate the relation at the `Finsupp` coordinate `m₀`.
   have hval := congrArg (fun e : WeylE k => e m₀) hsum
-  simp only [Finsupp.coe_finsetSum, Finset.sum_apply, Finsupp.coe_smul, Pi.smul_apply,
-    Finsupp.single_apply, Finsupp.coe_zero, Pi.zero_apply, smul_ite, smul_zero,
+  simp only [FunLike.coe_sum, Finset.sum_apply, FunLike.coe_smul, Pi.smul_apply,
+    Finsupp.single_apply, FunLike.coe_zero, Pi.zero_apply, smul_ite, smul_zero,
     ← Finset.sum_filter] at hval
   -- `hval` is now a sum over the fiber of `t` of fixed `t`-power `m₀`.
-  set t : Finset (ℕ × ℕ) := s.filter (fun p => (p.1 : ℤ) - p.2 = m₀) with ht
-  have hp₀t : p₀ ∈ t := Finset.mem_filter.mpr ⟨hp₀, hm₀.symm⟩
+  set t : Finset (ℕ × ℕ) := s.filter (fun p => m₀ = (p.1 : ℤ) - p.2) with ht
+  have hp₀t : p₀ ∈ t := Finset.mem_filter.mpr ⟨hp₀, hm₀⟩
   -- On `t`, the second coordinate determines the pair.
   have hinj : ∀ p ∈ t, ∀ q ∈ t, p.2 = q.2 → p = q := by
     intro p hp q hq h2
@@ -231,7 +231,7 @@ theorem evalImage_linearIndependent :
     have hco : (∑ p ∈ t, g p • descPoly k p.2).coeff pmax.2 = 0 := by
       rw [hval, Polynomial.coeff_zero]
     rw [Polynomial.finsetSum_coeff] at hco
-    simp only [Polynomial.coeff_smul, smul_eq_mul] at hco
+    simp only [AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul] at hco
     rw [Finset.sum_eq_single pmax ?_ ?_] at hco
     · rw [descPoly_coeff_self, mul_one] at hco
       exact hpmax0 hco

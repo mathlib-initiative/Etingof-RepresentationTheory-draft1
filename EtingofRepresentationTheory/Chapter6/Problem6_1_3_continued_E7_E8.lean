@@ -682,8 +682,8 @@ theorem isDynkinDiagram_unique_degree_three {n : ℕ} {adj : Matrix (Fin n) (Fin
   -- Distinct path vertices (the path is simple).
   have hinj : ∀ i j, i ≤ m → j ≤ m → p.getVert i = p.getVert j → i = j := by
     intro i j hi hj he
-    exact hpath.getVert_injOn (by simp only [Set.mem_ofPred_eq, hlen]; exact hi)
-      (by simp only [Set.mem_ofPred_eq, hlen]; exact hj) he
+    exact hpath.getVert_injOn (by simp only [hlen]; exact hi)
+      (by simp only [hlen]; exact hj) he
   -- Distance coordinate: `dist v pₖ = k` and `dist pₖ w = m - k` along a geodesic.
   have hdistk : ∀ k, k ≤ m → G.dist v (p.getVert k) = k := by
     intro k hk

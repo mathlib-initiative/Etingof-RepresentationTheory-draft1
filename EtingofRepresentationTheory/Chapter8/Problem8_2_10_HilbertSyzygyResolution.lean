@@ -708,6 +708,8 @@ noncomputable abbrev ordinaryRightTensorFunctor
     ModuleCat.{u} (E k V) ⥤ ModuleCat.{u} (S k V) :=
   rightRestrictionFunctor k V ⋙ MonoidalCategory.tensorRight M
 
+set_option maxHeartbeats 400000 in
+-- The kernel rechecks the naturality square's closing `rfl` through the bimodule tensor action.
 /-- After forgetting scalar actions, retained-left tensoring is the ordinary
 tensor functor on the right-restricted bimodule. -/
 noncomputable def bimoduleTensorForgetIso

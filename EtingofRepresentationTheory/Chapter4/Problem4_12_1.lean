@@ -86,13 +86,13 @@ theorem irreducible_dim [NeZero N]
     intro j
     have hj : DihedralGroup.sr j = DihedralGroup.sr 0 * DihedralGroup.r j := by
       rw [DihedralGroup.sr_mul_r, zero_add]
-    rw [hj, map_mul, Module.End.mul_apply, hA j, map_smul, hw₀]
+    rw [hj, map_mul, mul_apply_eq_comp, hA j, map_smul, hw₀]
   -- The two generators of the span, as members.
   have hvU : v ∈ Submodule.span ℂ ({v, w₀} : Set W) := Submodule.subset_span (by simp)
   have hw₀U : w₀ ∈ Submodule.span ℂ ({v, w₀} : Set W) := Submodule.subset_span (by simp)
   -- `ρ g` on `w₀` is `ρ (g * sr 0)` on `v`.
   have hgsv : ∀ g : DihedralGroup N, ρ g w₀ = ρ (g * DihedralGroup.sr 0) v := by
-    intro g; rw [hw₀, map_mul, Module.End.mul_apply]
+    intro g; rw [hw₀, map_mul, mul_apply_eq_comp]
   -- `span {v, w₀}` is a subrepresentation.
   let Sub : Subrepresentation ρ :=
     { toSubmodule := Submodule.span ℂ ({v, w₀} : Set W)
@@ -195,7 +195,7 @@ theorem zeta_ne_zero (N : ℕ) : zeta N ≠ 0 := by
 /-- `ζ^N = 1`: `zeta N` is an `N`-th root of unity. -/
 theorem zeta_pow_card [NeZero N] : zeta N ^ N = 1 := by
   unfold zeta
-  rw [← Complex.exp_nat_mul]
+  rw [← Complex.exp_natCast_mul]
   have hN : (N : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne N)
   rw [show (N : ℂ) * (2 * π * Complex.I / N) = 2 * π * Complex.I by field_simp]
   exact Complex.exp_two_pi_mul_I
@@ -281,12 +281,13 @@ the reflection `sr 0` swaps the two basis vectors. -/
 noncomputable def Vrep (N : ℕ) [NeZero N] (j : ZMod N) :
     Representation ℂ (DihedralGroup N) (Fin 2 → ℂ) where
   toFun g := Matrix.toLin' (repMat N j g)
-  map_one' := by rw [repMat_one]; exact Matrix.toLin'_one
-  map_mul' g h := by rw [repMat_mul, Matrix.toLin'_mul]; rfl
+  map_one' := by rw [repMat_one]; exact Matrix.mulVecLin_one
+  map_mul' g h := by
+    rw [repMat_mul]; simp only [Matrix.toLin'_apply']; rw [Matrix.mulVecLin_mul]; rfl
 
 theorem Vrep_apply (N : ℕ) [NeZero N] (j : ZMod N) (g : DihedralGroup N)
     (v : Fin 2 → ℂ) : Vrep N j g v = (repMat N j g).mulVec v :=
-  Matrix.toLin'_apply _ _
+  Matrix.mulVecLin_apply _ _
 
 /-- First coordinate of `r k` acting on `v`. -/
 @[simp] theorem Vrep_r_apply_zero (N : ℕ) [NeZero N] (j k : ZMod N) (v : Fin 2 → ℂ) :
@@ -357,7 +358,9 @@ theorem Vrep_irreducible [NeZero N] (j : ZMod N) (hj : (2 : ZMod N) * j ≠ 0) :
       have heq : Vrep N j (DihedralGroup.r 1) v - (eigen N j 1)⁻¹ • v
           = ((eigen N j 1 - (eigen N j 1)⁻¹) * v 0) • ![(1 : ℂ), 0] := by
         funext i
-        fin_cases i <;> (simp [Pi.smul_apply, Pi.sub_apply]; try ring)
+        fin_cases i
+        · simp [Pi.smul_apply, Pi.sub_apply]; ring
+        · simp [Pi.smul_apply, Pi.sub_apply]
       rw [heq] at hD
       have hc : (eigen N j 1 - (eigen N j 1)⁻¹) * v 0 ≠ 0 := mul_ne_zero hαsub hv0'
       have := Submodule.smul_mem σ.toSubmodule
@@ -370,7 +373,9 @@ theorem Vrep_irreducible [NeZero N] (j : ZMod N) (hj : (2 : ZMod N) * j ≠ 0) :
       have heq : Vrep N j (DihedralGroup.r 1) v - (eigen N j 1) • v
           = (((eigen N j 1)⁻¹ - eigen N j 1) * v 1) • ![(0 : ℂ), 1] := by
         funext i
-        fin_cases i <;> (simp [Pi.smul_apply, Pi.sub_apply]; try ring)
+        fin_cases i
+        · simp [Pi.smul_apply, Pi.sub_apply]
+        · simp [Pi.smul_apply, Pi.sub_apply]; ring
       rw [heq] at hD
       have hc : ((eigen N j 1)⁻¹ - eigen N j 1) * v 1 ≠ 0 :=
         mul_ne_zero (sub_ne_zero.mpr (sub_ne_zero.mp hαsub).symm) hv1'
@@ -401,7 +406,7 @@ theorem Vrep_trace_r [NeZero N] (j k : ZMod N) :
     LinearMap.trace ℂ (Fin 2 → ℂ) (Vrep N j (DihedralGroup.r k)) =
       eigen N j k + (eigen N j k)⁻¹ := by
   have hrfl : Vrep N j (DihedralGroup.r k) = Matrix.toLin' (repMat N j (DihedralGroup.r k)) := rfl
-  rw [hrfl, Matrix.trace_toLin'_eq]
+  rw [hrfl, Matrix.toLin'_apply', Matrix.trace_mulVecLin_eq]
   simp [repMat, Matrix.trace, Matrix.diag, Fin.sum_univ_two]
 
 /-- **Part (a), pairwise non-isomorphism (character criterion).** If the rotation characters of
@@ -417,7 +422,7 @@ theorem Vrep_not_iso [NeZero N] {j j' : ZMod N}
     refine LinearMap.ext fun x => ?_
     rw [LinearEquiv.conj_apply_apply]
     have h := LinearMap.congr_fun (hT (DihedralGroup.r 1)) (T.symm x)
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply] at h
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply] at h
     exact h
   have htr := LinearMap.trace_conj' (Vrep N j (DihedralGroup.r 1)) T
   rw [hconj, Vrep_trace_r, Vrep_trace_r] at htr
@@ -907,7 +912,7 @@ theorem Vrep_trace_sr [NeZero N] (j k : ZMod N) :
     LinearMap.trace ℂ (Fin 2 → ℂ) (Vrep N j (DihedralGroup.sr k)) = 0 := by
   have hrfl : Vrep N j (DihedralGroup.sr k)
       = Matrix.toLin' (repMat N j (DihedralGroup.sr k)) := rfl
-  rw [hrfl, Matrix.trace_toLin'_eq]
+  rw [hrfl, Matrix.toLin'_apply', Matrix.trace_mulVecLin_eq]
   simp [repMat, Matrix.trace, Matrix.diag, Fin.sum_univ_two]
 
 /-- The character of `FDRep.of (Vrep N j)` on a reflection `sr k` is `0`. -/

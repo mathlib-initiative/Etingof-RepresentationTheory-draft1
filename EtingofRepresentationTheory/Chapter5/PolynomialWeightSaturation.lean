@@ -130,10 +130,10 @@ theorem matrix_torus_density {N m : ℕ} {k : Type*} [Field k] [Infinite k]
     rw [hp, MvPolynomial.coeff_sum, Finset.sum_eq_single μ₀]
     · rw [MvPolynomial.coeff_monomial, ite_eq_left rfl]
     · intro μ _ hne
-      rw [MvPolynomial.coeff_monomial, ite_eq_right hne]
+      rw [MvPolynomial.coeff_monomial, ite_eq_right (Ne.symm hne)]
     · intro hμ
       rw [hsupp μ₀ hμ]; simp
-  rw [hpzero, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply] at hcoeff
+  rw [hpzero, AddMonoidAlgebra.coeff_zero, zero_apply] at hcoeff
   rw [Matrix.zero_apply, ← hcoeff]
 
 /-- Unit-indexed form of `matrix_torus_density`: vanishing of the torus-monomial

@@ -69,7 +69,7 @@ private theorem finsupp_sum_single_emb_apply {ι : Type*} (c : ι →₀ ℂ)
   classical
   rw [Finsupp.sum_apply]
   simp only [Finsupp.single_apply, he.eq_iff]
-  rw [Finsupp.sum_ite_eq' c i₀ fun i a => ψ i a]
+  rw [Finsupp.sum_ite_eq c i₀ fun i a => ψ i a]
   split_ifs with h
   · rfl
   · rw [Finsupp.notMem_support_iff.mp h, hψ]
@@ -108,7 +108,7 @@ theorem center_eq_bot_of_not_isOfFinOrder (hq : ¬ IsOfFinOrder q) :
       intro p
       -- Apply the operator identity to `b(0,0)` and read off coefficient at `(p.1+1, p.2)`.
       have hval := congrArg (fun g : Module.End ℂ (QWeylModule ℂ) => g (single (0, 0) 1)) hop
-      simp only [Module.End.mul_apply] at hval
+      simp only [mul_apply_eq_comp] at hval
       rw [show qMono ℂ q (1, 0) (single (0, 0) 1) = single (1, 0) 1 by rw [qMono_single]; simp,
         ← hc] at hval
       -- LHS `f (single (1,0) 1)`, RHS `qMono (1,0) c`.
@@ -137,7 +137,7 @@ theorem center_eq_bot_of_not_isOfFinOrder (hq : ¬ IsOfFinOrder q) :
         exact congrArg Subtype.val this.symm
       intro p
       have hval := congrArg (fun g : Module.End ℂ (QWeylModule ℂ) => g (single (0, 0) 1)) hop
-      simp only [Module.End.mul_apply] at hval
+      simp only [mul_apply_eq_comp] at hval
       rw [show qMono ℂ q (0, 1) (single (0, 0) 1) = single (0, 1) 1 by rw [qMono_single]; simp,
         ← hc] at hval
       have hL : f (single (0, 1) 1) =
@@ -282,7 +282,7 @@ private theorem kappa_conjX (a : qWeylAlgebra ℂ q) (r : ℤ × ℤ) :
     change ((gX q * a * gX' q : qWeylAlgebra ℂ q) : Module.End ℂ (QWeylModule ℂ)) (single (0, 0) 1)
       = _
     rw [MulMemClass.coe_mul, MulMemClass.coe_mul, coe_gX, coe_gX',
-      Module.End.mul_apply, Module.End.mul_apply,
+      mul_apply_eq_comp, mul_apply_eq_comp,
       show qMono ℂ q (-1, 0) (single (0, 0) 1) = single (-1, 0) 1 by rw [qMono_single]; simp,
       hval, Finsupp.linearCombination_apply, LinearMap.finsupp_sum_apply, map_finsuppSum]
     refine Finsupp.sum_congr fun p _ => ?_
@@ -307,7 +307,7 @@ private theorem kappa_conjY (a : qWeylAlgebra ℂ q) (r : ℤ × ℤ) :
     change ((gY q * a * gY' q : qWeylAlgebra ℂ q) : Module.End ℂ (QWeylModule ℂ)) (single (0, 0) 1)
       = _
     rw [MulMemClass.coe_mul, MulMemClass.coe_mul, coe_gY, coe_gY',
-      Module.End.mul_apply, Module.End.mul_apply,
+      mul_apply_eq_comp, mul_apply_eq_comp,
       show qMono ℂ q (0, -1) (single (0, 0) 1) = single (0, -1) 1 by rw [qMono_single]; simp,
       hval, Finsupp.linearCombination_apply, LinearMap.finsupp_sum_apply, map_finsuppSum]
     refine Finsupp.sum_congr fun p _ => ?_
@@ -335,7 +335,7 @@ theorem isSimpleRing_of_not_isOfFinOrder (hq : ¬ IsOfFinOrder q) :
   intro I
   rw [or_iff_not_imp_left]
   intro hIbot
-  obtain ⟨a₀, ha₀I, ha₀ne⟩ := IsConcreteLE.exists_of_lt (bot_lt_iff_ne_bot.mpr hIbot : ⊥ < I)
+  obtain ⟨a₀, ha₀I, ha₀ne⟩ := exists_mem_notMem_of_lt (bot_lt_iff_ne_bot.mpr hIbot : ⊥ < I)
   rw [TwoSidedIdeal.mem_bot] at ha₀ne
   -- Strong induction on the size of the monomial support of an element of `I`.
   suffices H : ∀ n : ℕ, ∀ a : qWeylAlgebra ℂ q, a ∈ I → a ≠ 0 →
@@ -392,7 +392,7 @@ theorem isSimpleRing_of_not_isOfFinOrder (hq : ¬ IsOfFinOrder q) :
             (by rw [Algebra.smul_def]; exact I.mul_mem_left _ _ haI)
         have hbr : ∀ r, kappa q b r = (↑(q ^ r.1) - ↑(q ^ p.1)) * kappa q a r := by
           intro r
-          rw [hb, kappa_sub, kappa_smul, Finsupp.sub_apply, Finsupp.smul_apply, smul_eq_mul,
+          rw [hb, kappa_sub, kappa_smul, sub_apply, smul_apply, smul_eq_mul,
             kappa_conjY]
           ring
         have hbp : kappa q b p = 0 := by rw [hbr]; simp
@@ -420,7 +420,7 @@ theorem isSimpleRing_of_not_isOfFinOrder (hq : ¬ IsOfFinOrder q) :
             (by rw [Algebra.smul_def]; exact I.mul_mem_left _ _ haI)
         have hbr : ∀ r, kappa q b r = (↑(q ^ (-r.2)) - ↑(q ^ (-p.2))) * kappa q a r := by
           intro r
-          rw [hb, kappa_sub, kappa_smul, Finsupp.sub_apply, Finsupp.smul_apply, smul_eq_mul,
+          rw [hb, kappa_sub, kappa_smul, sub_apply, smul_apply, smul_eq_mul,
             kappa_conjX]
           ring
         have hbp : kappa q b p = 0 := by rw [hbr]; simp

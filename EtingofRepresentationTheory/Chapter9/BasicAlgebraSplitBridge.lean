@@ -76,7 +76,7 @@ theorem IsBasicAlgebraSplit.isBasicAlgebra {k : Type u} [Field k]
     rw [Ne, show v = Submodule.Quotient.mk (1 : A) from rfl, Submodule.Quotient.mk_eq_zero]
     exact fun h1 => hm.1 ((Ideal.eq_top_iff_one m).mpr h1)
   have hone : Module.finrank k (A ⧸ m) = 1 := h (A ⧸ m)
-  rw [finrank_eq_one_iff_of_nonzero' v hv] at hone
+  rw [finrank_eq_one_iff_of_ne_zero' v hv] at hone
   -- Every `a : A` acts on `v` by a scalar.
   have hscalar : ∀ a : A, ∃ c : k, a • v = c • v := fun a =>
     let ⟨c, hc⟩ := hone (a • v); ⟨c, hc.symm⟩
@@ -142,7 +142,7 @@ theorem IsBasicAlgebra.isBasicAlgebraSplit {k : Type u} [Field k] [IsAlgClosed k
     simp only [Module.algebraMap_end_apply] at hm
     exact hm.symm
   -- Step 4: `M = A • m₀ ⊆ k ∙ m₀`, so `M` is one-dimensional.
-  rw [finrank_eq_one_iff_of_nonzero' m₀ hm₀]
+  rw [finrank_eq_one_iff_of_ne_zero' m₀ hm₀]
   intro m
   obtain ⟨r, hr⟩ := hsurj m
   obtain ⟨c, hc⟩ := hscalar r

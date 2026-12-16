@@ -107,7 +107,7 @@ private lemma endo_scalar (V : FDRep ℂ G) [Simple V]
       rw [← LinearMap.trace_id (R := ℂ) (M := V), hz, map_zero]
     exact finrank_ne_zero_cx V this
   -- every invariant is a scalar multiple of the identity
-  obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_nonzero'
+  obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_ne_zero'
     (⟨LinearMap.id, hid_mem⟩ : (Representation.linHom V.ρ V.ρ).invariants) hid_ne).mp h1dim
     ⟨T, hmemT⟩
   have hTeq : T = c • LinearMap.id := by

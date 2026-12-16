@@ -81,7 +81,7 @@ theorem Etingof.exists_equivariant_dual_equiv_of_invariant_nondegenerate
     Representation.dual_apply, Module.Dual.transpose_apply, LinearMap.comp_apply]
   -- goal: `B (ρ g v) w = B v (ρ g⁻¹ w)`; instantiate invariance with `ρ g⁻¹ w`.
   have hgg : (ρ g) ((ρ g⁻¹) w) = w := by
-    rw [← Module.End.mul_apply, ← map_mul, mul_inv_cancel, map_one, Module.End.one_apply]
+    rw [← mul_apply_eq_comp, ← map_mul, mul_inv_cancel, map_one, one_apply_eq_self]
   have := hinv g v (ρ g⁻¹ w)
   rwa [hgg] at this
 

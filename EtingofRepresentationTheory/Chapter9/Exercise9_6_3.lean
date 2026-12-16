@@ -107,7 +107,7 @@ theorem exists_epi_biproduct_of_hom_simple [Etingof.IsFiniteAbelianCategory C] (
       have ha_comp : a ≫ q = πQ := Projective.factorThru_comp πQ q
       -- A nonzero map `g : P ↠ S` (simple `S`), giving `b = g ≫ i : P ⟶ X`.
       obtain ⟨g, hg⟩ := hHom S inferInstance
-      have : Epi g := epi_of_nonzero_to_simple hg
+      have : Epi g := epi_of_ne_zero_to_simple hg
       set b : P ⟶ X := g ≫ i with hbdef
       -- Assemble `c : P^{m+1} ⟶ X` from the `m` components of `a` and the extra copy `b`.
       set p : Fin (m + 1) → (P ⟶ X) :=
@@ -169,7 +169,7 @@ theorem isProgenerator_iff_hom_simple_ne_zero
     have hfne : f ≠ 0 := by
       rintro rfl
       have : 𝟙 L = 0 := (cancel_epi (0 : biproduct (fun _ : Fin n => P) ⟶ L)).1 (by simp)
-      exact id_nonzero L this
+      exact id_ne_zero L this
     -- Some component `biproduct.ι k ≫ f : P ⟶ L` is therefore nonzero.
     have : ∃ k, biproduct.ι (fun _ : Fin n => P) k ≫ f ≠ 0 := by
       by_contra hc
@@ -214,6 +214,6 @@ theorem exists_progenerator (C : Type u) [Category.{v} C]
   have : 𝟙 L = 0 :=
     (cancel_epi (Projective.π (Etingof.IsFiniteAbelianCategory.simpleObj j) ≫ e.inv)).1
       (by rw [hj]; simp)
-  exact id_nonzero L this
+  exact id_ne_zero L this
 
 end Etingof.Exercise963

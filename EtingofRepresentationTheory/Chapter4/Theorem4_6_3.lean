@@ -39,7 +39,7 @@ theorem Etingof.Theorem4_6_3
   intro u hu
   have hgu : ρ g⁻¹ u ∈ W := hW g⁻¹ u hu
   have h1 : ρ g (ρ g⁻¹ u) = u := by
-    rw [← Module.End.mul_apply, ← map_mul, mul_inv_cancel, map_one, Module.End.one_apply]
+    rw [← mul_apply_eq_comp, ← map_mul, mul_inv_cancel, map_one, one_apply_eq_self]
   calc @inner ℂ V _ u (ρ g w)
       = @inner ℂ V _ (ρ g (ρ g⁻¹ u)) (ρ g w) := by rw [h1]
     _ = @inner ℂ V _ (ρ g⁻¹ u) w := hunit g _ _

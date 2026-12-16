@@ -454,7 +454,7 @@ lemma revBox_coeff (N D : ℕ) (P : MvPolynomial (Fin N) ℚ)
   · rw [ite_eq_left hμ, Finset.sum_eq_single (revExp N D μ)]
     · have hinv : revExp N D (revExp N D μ) = μ := by
         apply Finsupp.ext; intro i; rw [revExp_apply, revExp_apply]; have := hμ i; omega
-      rw [ite_eq_left hinv]
+      rw [ite_eq_left hinv.symm]
     · intro c hc hcne
       rw [ite_eq_right]
       intro heq

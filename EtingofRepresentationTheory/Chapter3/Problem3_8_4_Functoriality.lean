@@ -182,7 +182,7 @@ noncomputable def pushHom (f : S →ₐ[K] T)
     cW.toLinearMap ∘ₗ LinearMap.baseChange T gS ∘ₗ cV.symm.toLinearMap
   have ΦT_tmul : ∀ (t : T) (v : V), ΦT (t ⊗ₜ[K] v) = cW (t ⊗ₜ[S] g (1 ⊗ₜ[K] v)) := by
     intro t v
-    simp only [ΦT, LinearMap.comp_apply, LinearEquiv.coe_coe, cV,
+    simp only [ΦT, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, cV,
       TensorProduct.AlgebraTensorModule.cancelBaseChange_symm_tmul,
       LinearMap.baseChange_tmul]
     rfl
@@ -231,7 +231,8 @@ theorem pushHom_tmul (f : S →ₐ[K] T) (g : (S ⊗[K] V) →ₗ[S ⊗[K] A] (S
       TensorProduct.AlgebraTensorModule.cancelBaseChange K S T T W (t ⊗ₜ[S] g (1 ⊗ₜ[K] v)) := by
   let : Algebra S T := f.toRingHom.toAlgebra
   have hst : IsScalarTower K S T := .of_algebraMap_eq fun x => (f.commutes x).symm
-  simp only [pushHom, LinearMap.coe_mk, AddHom.coe_mk, LinearMap.comp_apply, LinearEquiv.coe_coe,
+  simp only [pushHom, LinearMap.coe_mk, AddHom.coe_mk, LinearMap.comp_apply,
+    LinearEquiv.coe_toLinearMap,
     TensorProduct.AlgebraTensorModule.cancelBaseChange_symm_tmul, LinearMap.baseChange_tmul]
 
 end Pushforward
@@ -251,7 +252,8 @@ theorem pushHom_cancelBaseChange (f : S →ₐ[K] T)
       TensorProduct.AlgebraTensorModule.cancelBaseChange K S T T W (t ⊗ₜ[S] g x) := by
   let : Algebra S T := f.toRingHom.toAlgebra
   have hst : IsScalarTower K S T := .of_algebraMap_eq fun y => (f.commutes y).symm
-  simp only [pushHom, LinearMap.coe_mk, AddHom.coe_mk, LinearMap.comp_apply, LinearEquiv.coe_coe,
+  simp only [pushHom, LinearMap.coe_mk, AddHom.coe_mk, LinearMap.comp_apply,
+    LinearEquiv.coe_toLinearMap,
     LinearEquiv.symm_apply_apply, LinearMap.baseChange_tmul]
 
 /-- `pushHom` preserves composition. -/

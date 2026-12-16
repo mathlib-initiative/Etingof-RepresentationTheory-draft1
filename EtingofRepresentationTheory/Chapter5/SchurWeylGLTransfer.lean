@@ -152,7 +152,8 @@ private theorem map_piecewise_neg_smul_eq (n : ℕ) (f : Module.End k V) (c : k)
     · simp [hj]
     · simp [hj]
   -- Use map_smul_univ on the multilinear `mapMultilinear`.
-  set ml := PiTensorProduct.mapMultilinear k (fun _ : Fin n => V) (fun _ : Fin n => V)
+  set ml := PiTensorProduct.mapMultilinear (σ₁₂ := RingHom.id k) k (fun _ : Fin n => V)
+    (fun _ : Fin n => V)
   have h_lhs : PiTensorProduct.map (R := k)
       (s.piecewise (fun _ : Fin n => f)
         (fun _ : Fin n => (-c) • (1 : Module.End k V))) =
@@ -190,7 +191,8 @@ theorem tensorPow_sub_smul_eq_sum_coeff (n : ℕ)
       ∑ i ∈ Finset.range (n + 1), c ^ i • tensorPowCoeff k n f i := by
   classical
   -- Step 1: Use `map_add_univ` on `f + (-c)•1`.
-  set ml := PiTensorProduct.mapMultilinear k (fun _ : Fin n => V) (fun _ : Fin n => V)
+  set ml := PiTensorProduct.mapMultilinear (σ₁₂ := RingHom.id k) k (fun _ : Fin n => V)
+    (fun _ : Fin n => V)
   have h_eq : (fun _ : Fin n => f - c • (1 : Module.End k V))
       = (fun _ : Fin n => f) + (fun _ : Fin n => (-c) • (1 : Module.End k V)) := by
     funext i; simp [neg_smul, sub_eq_add_neg]

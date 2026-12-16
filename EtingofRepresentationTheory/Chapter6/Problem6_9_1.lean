@@ -9,10 +9,10 @@ private lemma shift_matrix_pow_entry {n : ℕ} (S : Matrix (Fin n) (Fin n) ℂ)
   induction k with
   | zero =>
     intro i j
-    simp only [pow_zero, one_apply, Nat.add_zero, Fin.ext_iff]
+    simp only [pow_zero, Matrix.one_apply, Nat.add_zero, Fin.ext_iff]
   | succ k ih =>
     intro i j
-    rw [pow_succ', mul_apply]
+    rw [pow_succ', Matrix.mul_apply]
     simp_rw [hS, ih]
     split_ifs with h
     · have hm : j.val + k < n := by omega
@@ -74,6 +74,13 @@ structure Q₂Rep (k : Type*) [Field k] where
 
 attribute [instance] Q₂Rep.instACV Q₂Rep.instModV Q₂Rep.instFDV
   Q₂Rep.instACW Q₂Rep.instModW Q₂Rep.instFDW
+
+open Polynomial in
+-- The project-wide `respectTransparency false` makes the search for this instance diverge
+-- (it times out inside `IsCoprime` and the PID structure theorem below), so cache it once.
+set_option backward.isDefEq.respectTransparency true in
+private instance instIsPrincipalIdealRingComplexPolynomial : IsPrincipalIdealRing ℂ[X] :=
+  inferInstance
 
 /-- Swap V ↔ W and A ↔ B. -/
 def Q₂Rep.swap {k : Type*} [Field k] (ρ : Q₂Rep k) : Q₂Rep k where
@@ -227,7 +234,7 @@ private lemma Q₂Rep.intertwine_AB_A (ρ : Q₂Rep ℂ) (n : ℕ) (v : ρ.V) :
   induction n generalizing v with
   | zero => simp
   | succ n ih =>
-    simp only [pow_succ, Module.End.mul_apply]
+    simp only [pow_succ, mul_apply_eq_comp]
     rw [show (ρ.A.comp ρ.B) (ρ.A v) = ρ.A ((ρ.B.comp ρ.A) v) from rfl, ih]
 
 /-- Intertwining identity: (BA)^n ∘ B = B ∘ (AB)^n -/
@@ -236,20 +243,20 @@ private lemma Q₂Rep.intertwine_BA_B (ρ : Q₂Rep ℂ) (n : ℕ) (w : ρ.W) :
   induction n generalizing w with
   | zero => simp
   | succ n ih =>
-    simp only [pow_succ, Module.End.mul_apply]
+    simp only [pow_succ, mul_apply_eq_comp]
     rw [show (ρ.B.comp ρ.A) (ρ.B w) = ρ.B ((ρ.A.comp ρ.B) w) from rfl, ih]
 
 private lemma Q₂Rep.ker_AB_pow_directed (ρ : Q₂Rep ℂ) :
     Directed (· ≤ ·) (fun n => LinearMap.ker ((ρ.A.comp ρ.B) ^ n)) :=
   Monotone.directed_le fun m n hmn x hx => by
     rw [LinearMap.mem_ker] at hx ⊢
-    rw [show n = (n - m) + m from by omega, pow_add, Module.End.mul_apply, hx, map_zero]
+    rw [show n = (n - m) + m from by omega, pow_add, mul_apply_eq_comp, hx, map_zero]
 
 private lemma Q₂Rep.ker_BA_pow_directed (ρ : Q₂Rep ℂ) :
     Directed (· ≤ ·) (fun n => LinearMap.ker ((ρ.B.comp ρ.A) ^ n)) :=
   Monotone.directed_le fun m n hmn x hx => by
     rw [LinearMap.mem_ker] at hx ⊢
-    rw [show n = (n - m) + m from by omega, pow_add, Module.End.mul_apply, hx, map_zero]
+    rw [show n = (n - m) + m from by omega, pow_add, mul_apply_eq_comp, hx, map_zero]
 
 /-- A maps the generalized kernel of BA into the generalized kernel of AB -/
 lemma Q₂Rep.fitting_A_ker_to_ker (ρ : Q₂Rep ℂ) (x : ρ.V)
@@ -478,7 +485,7 @@ theorem Etingof.Q₂Rep_E_indecomposable (n : ℕ) (hn : 0 < n) (eigenval : ℂ)
         exact congr_arg Subtype.val h
       -- N^{n-1} = N^{n-1-d} ∘ N^d where d = finrank S ≤ n-1
       rw [show n - 1 = (n - 1 - Module.finrank ℂ ↥S) + Module.finrank ℂ ↥S from by omega,
-          pow_add, Module.End.mul_apply, hkill, map_zero]
+          pow_add, mul_apply_eq_comp, hkill, map_zero]
     have hN_kills_pV : ∀ v ∈ pV, (N ^ (n - 1)) v = 0 :=
       hN_kills_sub pV hN_pV hdim_pV
     have hN_kills_qV : ∀ v ∈ qV, (N ^ (n - 1)) v = 0 :=
@@ -721,7 +728,7 @@ private theorem Etingof.Q₂Rep_E_zero_A_not_injective (n : ℕ) (hn : 0 < n) :
     | succ m ih =>
       intro x y hxy
       rw [pow_succ] at hxy
-      simp only [Module.End.mul_apply] at hxy
+      simp only [mul_apply_eq_comp] at hxy
       exact hA (ih hxy)
   have hnil : IsNilpotent T := by
     simpa [T] using Etingof.Q₂Rep_E_zero_A_nilpotent n hn
@@ -1074,7 +1081,7 @@ private lemma ker_sum_ge_one (ρ : Q₂Rep ℂ)
   | succ n ih =>
     rw [LinearMap.ker_eq_bot]
     intro x y hxy
-    rw [pow_succ', Module.End.mul_apply, Module.End.mul_apply] at hxy
+    rw [pow_succ', mul_apply_eq_comp, mul_apply_eq_comp] at hxy
     exact LinearMap.ker_eq_bot.mp ih (hAB_inj hxy)
 
 /-- When AB = 0, BA = 0, both ker A and ker B nontrivial, ker A ⊆ range B, ker B ⊆ range A:
@@ -1720,7 +1727,7 @@ lemma Etingof.shift_powers_linearIndependent_of_last_ne (n : ℕ) (hn : 0 < n)
     exact hall i i.isLt
   intro j
   induction j using Nat.strong_induction_on with
-  | h j ih =>
+  | ind j ih =>
       intro hj
       let row : Fin n := ⟨n - 1 - j, by omega⟩
       have heval := congrFun hc row
@@ -1850,7 +1857,7 @@ private lemma swapOp_pow_odd_fst
     (A : V →ₗ[ℂ] W) (B : W →ₗ[ℂ] V) (m : ℕ) (v : V) :
     (swapOp A B ^ (2 * m + 1)) (v, (0 : W)) =
       ((0 : V), A (((B.comp A) ^ m) v)) := by
-  rw [pow_succ', Module.End.mul_apply, swapOp_pow_even_fst, swapOp_apply, map_zero]
+  rw [pow_succ', mul_apply_eq_comp, swapOp_pow_even_fst, swapOp_apply, map_zero]
 
 /-- X^{2m}(0, w) = (0, (AB)^m w): even powers of swapOp on pure W-elements stay in {0}×W. -/
 private lemma swapOp_pow_even_snd
@@ -1867,7 +1874,7 @@ private lemma swapOp_pow_odd_snd
     (A : V →ₗ[ℂ] W) (B : W →ₗ[ℂ] V) (m : ℕ) (w : W) :
     (swapOp A B ^ (2 * m + 1)) ((0 : V), w) =
       (B (((A.comp B) ^ m) w), (0 : W)) := by
-  rw [pow_succ', Module.End.mul_apply, swapOp_pow_even_snd, swapOp_apply, map_zero]
+  rw [pow_succ', mul_apply_eq_comp, swapOp_pow_even_snd, swapOp_apply, map_zero]
 
 /-- If X^k kills (v,w), it also kills (v,0) and (0,w) separately.
 This follows because X^k(v,0) and X^k(0,w) live in complementary subspaces
@@ -2323,7 +2330,7 @@ private lemma exists_invariant_product_complement
       have hge : k j₀ ≤ k j_max - 1 := by omega
       have hkill : ∀ (c : N j₀), (Polynomial.X : ℂ[X]) ^ (k j₀) • c = 0 := by
         intro c
-        induction c using Quotient.inductionOn' with
+        induction c using Quotient.inductionOn with
         | h f =>
           change Submodule.Quotient.mk ((Polynomial.X ^ k j₀) • f) = 0
           rw [Submodule.Quotient.mk_eq_zero, smul_eq_mul]
@@ -2453,7 +2460,7 @@ private lemma exists_invariant_product_complement
         calc (X ^ m) p = (X ^ (m - k j_max) * X ^ k j_max) p := by
               rw [← pow_add, Nat.sub_add_cancel hm']
             _ = (X ^ (m - k j_max)) ((X ^ k j_max) p) := by
-              rw [Module.End.mul_apply]
+              rw [mul_apply_eq_comp]
             _ = 0 := by rw [hv1_kill, map_zero]
       -- V'₀.prod W'₀ ≤ ℂ-span{X^m p | m < k j₀} via generator containment
       classical
@@ -2584,7 +2591,7 @@ private lemma exists_invariant_product_complement
       have hge : k j₀ ≤ k j_max - 1 := by omega
       have hkill : ∀ (c : N j₀), (Polynomial.X : ℂ[X]) ^ (k j₀) • c = 0 := by
         intro c
-        induction c using Quotient.inductionOn' with
+        induction c using Quotient.inductionOn with
         | h f =>
           change Submodule.Quotient.mk ((Polynomial.X ^ k j₀) • f) = 0
           rw [Submodule.Quotient.mk_eq_zero, smul_eq_mul]
@@ -2700,7 +2707,7 @@ private lemma exists_invariant_product_complement
         calc (X ^ m) p = (X ^ (m - k j_max) * X ^ k j_max) p := by
               rw [← pow_add, Nat.sub_add_cancel hm']
             _ = (X ^ (m - k j_max)) ((X ^ k j_max) p) := by
-              rw [Module.End.mul_apply]
+              rw [mul_apply_eq_comp]
             _ = 0 := by rw [hw1_kill, map_zero]
       classical
       set SF := Finset.univ.image (fun m : Fin (k j₀) => (X ^ (m : ℕ)) p)
@@ -2936,14 +2943,14 @@ lemma off_diagonal_nilpotent_product_decomp
       have hBA : IsNilpotent (B.comp A) := by
         obtain ⟨n, hn⟩ := _hAB
         exact ⟨n + 1, by ext v; simp only [LinearMap.zero_apply]
-                         rw [pow_succ, Module.End.mul_apply, LinearMap.comp_apply]
+                         rw [pow_succ, mul_apply_eq_comp, LinearMap.comp_apply]
                          have : ∀ (m : ℕ) (w : W),
                              ((B.comp A) ^ m) (B w) = B (((A.comp B) ^ m) w) := by
                            intro m; induction m with
                            | zero => intro w; simp
                            | succ m ih =>
-                             intro w; rw [pow_succ, Module.End.mul_apply,
-                               LinearMap.comp_apply, ih, pow_succ, Module.End.mul_apply,
+                             intro w; rw [pow_succ, mul_apply_eq_comp,
+                               LinearMap.comp_apply, ih, pow_succ, mul_apply_eq_comp,
                                ← LinearMap.comp_apply A B]
                          rw [this n (A v), LinearMap.congr_fun hn (A v),
                            LinearMap.zero_apply, map_zero]⟩
@@ -3242,11 +3249,11 @@ theorem Etingof.Problem6_9_1c (ρ : Q₂Rep ℂ)
       | zero => intro w; simp
       | succ m ih =>
         intro w
-        rw [pow_succ, pow_succ, Module.End.mul_apply, LinearMap.comp_apply, ih,
-            Module.End.mul_apply, ← LinearMap.comp_apply ρ.A ρ.B]
+        rw [pow_succ, pow_succ, mul_apply_eq_comp, LinearMap.comp_apply, ih,
+            mul_apply_eq_comp, ← LinearMap.comp_apply ρ.A ρ.B]
     ext v
     simp only [LinearMap.zero_apply]
-    rw [pow_succ, Module.End.mul_apply, LinearMap.comp_apply, key n (ρ.A v)]
+    rw [pow_succ, mul_apply_eq_comp, LinearMap.comp_apply, key n (ρ.A v)]
     have := LinearMap.congr_fun hn (ρ.A v)
     simp only [LinearMap.zero_apply] at this
     rw [this, map_zero]

@@ -84,7 +84,7 @@ noncomputable def casimir (M : Type*) [AddCommGroup M] [Module ℂ M]
 theorem casimir_apply (x : M) :
     casimir M x = ⁅sl2_e, ⁅sl2_f, x⁆⁆ + ⁅sl2_f, ⁅sl2_e, x⁆⁆
       + (2⁻¹ : ℂ) • ⁅sl2_h, ⁅sl2_h, x⁆⁆ := by
-  simp only [casimir, LinearMap.add_apply, Module.End.mul_apply, LinearMap.smul_apply,
+  simp only [casimir, LinearMap.add_apply, mul_apply_eq_comp, LinearMap.smul_apply,
     LieModule.toEnd_apply_apply]
 
 /-- **Casimir scalar on a highest-weight vector (the (g)/(h) input).** If `x` is killed
@@ -230,9 +230,9 @@ theorem casimir_central (x : sl2) (m : M) :
     rwa [Ring.lie_def, sub_eq_zero] at h
   calc ⁅x, casimir M m⁆
       = LieModule.toEnd ℂ sl2 M x (casimir M m) := (LieModule.toEnd_apply_apply ..).symm
-    _ = (LieModule.toEnd ℂ sl2 M x * casimir M) m := (Module.End.mul_apply ..).symm
+    _ = (LieModule.toEnd ℂ sl2 M x * casimir M) m := (mul_apply_eq_comp ..).symm
     _ = (casimir M * LieModule.toEnd ℂ sl2 M x) m := by rw [hcomm]
-    _ = casimir M (LieModule.toEnd ℂ sl2 M x m) := Module.End.mul_apply ..
+    _ = casimir M (LieModule.toEnd ℂ sl2 M x m) := mul_apply_eq_comp ..
     _ = casimir M ⁅x, m⁆ := by rw [LieModule.toEnd_apply_apply]
 
 end Central
@@ -249,7 +249,7 @@ theorem commute_casimir_toEnd (x : sl2) :
   change casimir M * LieModule.toEnd ℂ sl2 M x = LieModule.toEnd ℂ sl2 M x * casimir M
   apply LinearMap.ext
   intro m
-  simp only [Module.End.mul_apply, LieModule.toEnd_apply_apply]
+  simp only [mul_apply_eq_comp, LieModule.toEnd_apply_apply]
   exact (casimir_central x m).symm
 
 /-- **The generalized eigenspace of the Casimir operator for eigenvalue `a`, as an
@@ -452,7 +452,7 @@ theorem indecomposable_casimir_eigenvalue (hM : Indecomposable M) :
       casimir (Fin (lam + 1) → ℂ) w = c • w := by
     have h := LinearMap.congr_fun (casimir_eq_scalar_lambda lam) w
     simpa only [casimir_apply, lie_eq_rhoLieHom, LinearMap.add_apply,
-      Module.End.mul_apply, LinearMap.smul_apply, Module.End.one_apply, c] using h
+      mul_apply_eq_comp, LinearMap.smul_apply, one_apply_eq_self, c] using h
   have hscalar (m : M) : casimir M m = c • m := by
     apply Phi.injective
     rw [hcasimir_map, hstandard, map_smul]
@@ -463,7 +463,7 @@ theorem indecomposable_casimir_eigenvalue (hM : Indecomposable M) :
   rw [Module.End.mem_maxGenEigenspace]
   refine ⟨1, ?_⟩
   simp only [pow_one, LinearMap.sub_apply, hscalar, LinearMap.smul_apply,
-    Module.End.one_apply, c, sub_self]
+    one_apply_eq_self, c, sub_self]
 
 end CompleteReducibility
 

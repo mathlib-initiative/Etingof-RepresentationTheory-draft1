@@ -86,7 +86,7 @@ lemma isSimpleModule_of_simple_fgModuleCat (X : FGModuleCat.{u} A) [Simple X] :
   have hXnt : Nontrivial X := by
     by_contra h
     rw [not_nontrivial_iff_subsingleton] at h
-    exact id_nonzero X (by ext x; exact Subsingleton.elim _ _)
+    exact id_ne_zero X (by ext x; exact Subsingleton.elim _ _)
   have : Nontrivial (Submodule A X) := ⟨⊥, ⊤, bot_ne_top⟩
   rw [isSimpleModule_iff]
   refine IsSimpleOrder.mk fun P => ?_

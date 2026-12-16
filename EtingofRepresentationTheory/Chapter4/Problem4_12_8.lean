@@ -132,7 +132,7 @@ private lemma toEuclideanLin_inner_eq {M : Matrix (Fin 3) (Fin 3) ℝ} (hM : M�
     intro a b
     rw [dotProduct_mulVec, ← mulVec_transpose, mulVec_mulVec, hM, one_mulVec]
   rw [EuclideanSpace.inner_eq_star_dotProduct, EuclideanSpace.inner_eq_star_dotProduct,
-    ofLp_toLpLin, toLin'_apply, ofLp_toLpLin, toLin'_apply]
+    ofLp_toLpLin, ofLp_toLpLin]
   simp only [star_trivial]
   exact hdot _ _
 
@@ -140,7 +140,7 @@ private lemma toEuclideanLin_inner_eq {M : Matrix (Fin 3) (Fin 3) ℝ} (hM : M�
 private lemma toEuclideanLin_comp (M N : Matrix (Fin 3) (Fin 3) ℝ) :
     (toEuclideanLin M).comp (toEuclideanLin N) = toEuclideanLin (M * N) := by
   refine LinearMap.ext fun x => ?_
-  rw [LinearMap.comp_apply, toLpLin_apply _ _ M, ofLp_toLpLin, toLin'_apply, mulVec_mulVec,
+  rw [LinearMap.comp_apply, toLpLin_apply _ _ M, ofLp_toLpLin, mulVec_mulVec,
     toLpLin_apply _ _ (M * N)]
 
 /-- The determinant of the Euclidean linear map of a matrix is the matrix determinant. -/
@@ -178,14 +178,14 @@ private lemma euclideanIso_fix (g : specialOrthogonalGroup (Fin 3) ℝ)
     (w : EuclideanSpace ℝ (Fin 3))
     (hw : (g : Matrix (Fin 3) (Fin 3) ℝ) *ᵥ ofLp w = ofLp w) : euclideanIso g w = w := by
   apply WithLp.ofLp_injective
-  rw [euclideanIso_apply, ofLp_toLpLin, toLin'_apply, hw]
+  rw [euclideanIso_apply, ofLp_toLpLin, hw]
 
 /-- `euclideanIso` is a homomorphism: it turns products into compositions. -/
 private lemma euclideanIso_mul (g h : specialOrthogonalGroup (Fin 3) ℝ)
     (x : EuclideanSpace ℝ (Fin 3)) :
     euclideanIso (g * h) x = euclideanIso g (euclideanIso h x) := by
   apply WithLp.ofLp_injective
-  simp only [euclideanIso_apply, ofLp_toLpLin, toLin'_apply, Submonoid.coe_mul, mulVec_mulVec]
+  simp only [euclideanIso_apply, ofLp_toLpLin, Submonoid.coe_mul, mulVec_mulVec]
 
 /-- `euclideanIso g` has determinant `1`. -/
 private lemma euclideanIso_det (g : specialOrthogonalGroup (Fin 3) ℝ) :
@@ -231,7 +231,7 @@ theorem isCyclic_of_common_fixed_vector
     intro g
     rw [hWdef, Submodule.map_orthogonal_equiv]
     congr 1
-    rw [Submodule.map_span, Set.image_singleton, LinearEquiv.coe_coe,
+    rw [Submodule.map_span, Set.image_singleton, LinearEquiv.coe_toLinearMap,
       LinearIsometryEquiv.coe_toLinearEquiv, hfixg g]
   -- The induced isometry of the plane.
   let ρ : H → (W ≃ₗᵢ[ℝ] W) := fun g =>
@@ -468,7 +468,7 @@ private lemma euclidean_fixed_mem_axis
       EuclideanSpace ℝ (Fin 3) →ₗ[ℝ] EuclideanSpace ℝ (Fin 3)) = W := by
     rw [hWdef, Submodule.map_orthogonal_equiv]
     congr 1
-    rw [Submodule.map_span, Set.image_singleton, LinearEquiv.coe_coe,
+    rw [Submodule.map_span, Set.image_singleton, LinearEquiv.coe_toLinearMap,
       LinearIsometryEquiv.coe_toLinearEquiv, hfix₀]
   -- The induced isometry `ρ` of the plane.
   let ρ : W ≃ₗᵢ[ℝ] W :=
@@ -1308,7 +1308,7 @@ private lemma so3_swap_induced_plane (g : specialOrthogonalGroup (Fin 3) ℝ)
       EuclideanSpace ℝ (Fin 3) →ₗ[ℝ] EuclideanSpace ℝ (Fin 3)) = W := by
     rw [hWdef, Submodule.map_orthogonal_equiv]
     congr 1
-    rw [Submodule.map_span, Set.image_singleton, LinearEquiv.coe_coe,
+    rw [Submodule.map_span, Set.image_singleton, LinearEquiv.coe_toLinearMap,
       LinearIsometryEquiv.coe_toLinearEquiv, hswap₀, ← Set.neg_singleton, Submodule.span_neg]
   let f : W ≃ₗᵢ[ℝ] W :=
     (LinearIsometryEquiv.submoduleMap W (euclideanIso g)).trans
@@ -1397,7 +1397,7 @@ private lemma so3_sq_of_swap (g : specialOrthogonalGroup (Fin 3) ℝ)
   have hβ₀unit : ⟪β₀, β₀⟫ = (1 : ℝ) := by rw [inner_toLp]; exact hβ
   have hswap₀ : euclideanIso g β₀ = -β₀ := by
     apply WithLp.ofLp_injective
-    rw [euclideanIso_apply, ofLp_toLpLin, toLin'_apply, hofLp, hswap, ofLp_neg, hofLp]
+    rw [euclideanIso_apply, ofLp_toLpLin, hofLp, hswap, ofLp_neg, hofLp]
   obtain ⟨W, _hWfin, f, hsup, _hβ₀W, coef, _hdetf, hf2⟩ :=
     so3_swap_induced_plane g β₀ hβ₀unit hswap₀
   -- Lift `f² = id` to `euclideanIso g ∘ euclideanIso g = id` on all of Euclidean 3-space.
@@ -1503,7 +1503,7 @@ theorem exists_dihedral_swap
   -- Some `g ∉ H`, so `g • b ≠ b`.
   have hHnetop : H ≠ ⊤ := by
     intro h; rw [h, Subgroup.index_top] at hHindex; omega
-  obtain ⟨g, -, hgnotH⟩ := IsConcreteLE.exists_of_lt (lt_of_le_of_ne le_top hHnetop)
+  obtain ⟨g, -, hgnotH⟩ := exists_mem_notMem_of_lt (lt_of_le_of_ne le_top hHnetop)
   have hgb_ne : g • b ≠ b := fun h => hgnotH ((MulAction.mem_stabilizer_iff).mpr h)
   -- The conjugate `τ = g ρ g⁻¹` lies in `H` (normality); its `SO(3)` image `σ` fixes `β` and
   -- fixes `g • b`, and is nontrivial (its order is that of `ρ`).
@@ -1760,7 +1760,7 @@ theorem octahedral_order3_pole_neg_mem_orbit
   -- `3` is the full `3`-part of `|G| = 24`.
   have hfact3 : (Nat.card ↥G).factorization 3 = 1 := by
     rw [hcard, show (24 : ℕ) = 3 * 8 by norm_num,
-      Nat.factorization_mul (by norm_num) (by norm_num), Finsupp.add_apply,
+      Nat.factorization_mul (by norm_num) (by norm_num), add_apply,
       Nat.Prime.factorization_self (by norm_num),
       Nat.factorization_eq_zero_of_not_dvd (by norm_num)]
   -- A default Sylow-`3` from the stabiliser of `b`, giving finiteness of `Sylow 3 ↥G`.
@@ -2334,14 +2334,14 @@ theorem exists_octahedral_faithful_hom
           (hSinv g)
       one_smul := by
         intro q
-        refine Quotient.inductionOn' q (fun w => ?_)
+        refine Quotient.inductionOn q (fun w => ?_)
         change Quotient.map'
             (fun w : ↥(MulAction.orbit ↥G b) => ((1 : ↥G) • w : ↥(MulAction.orbit ↥G b)))
             (hSinv 1) (Quotient.mk'' w) = Quotient.mk'' w
         rw [Quotient.map'_mk'', one_smul]
       mul_smul := by
         intro g₁ g₂ q
-        refine Quotient.inductionOn' q (fun w => ?_)
+        refine Quotient.inductionOn q (fun w => ?_)
         change Quotient.map'
             (fun w : ↥(MulAction.orbit ↥G b) => ((g₁ * g₂) • w : ↥(MulAction.orbit ↥G b)))
             (hSinv (g₁ * g₂)) (Quotient.mk'' w)

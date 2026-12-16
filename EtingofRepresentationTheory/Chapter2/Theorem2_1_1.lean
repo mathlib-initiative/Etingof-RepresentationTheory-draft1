@@ -372,9 +372,9 @@ private lemma h_comm_pow_f (k : ℕ) (u : V) :
     have step1 : ⁅sl2_h, ((toEnd ℂ sl2 V sl2_f) ^ (k + 1)) u⁆ =
         ⁅⁅sl2_h, sl2_f⁆, ((toEnd ℂ sl2 V sl2_f) ^ k) u⁆ +
         ⁅sl2_f, ⁅sl2_h, ((toEnd ℂ sl2 V sl2_f) ^ k) u⁆⁆ := by
-      rw [pow_succ', Module.End.mul_apply]; exact leibniz_lie ..
+      rw [pow_succ', mul_apply_eq_comp]; exact leibniz_lie ..
     rw [step1, sl2_triple.lie_h_f_nsmul, ih, lie_sub, lie_smul, neg_lie, nsmul_lie]
-    simp only [pow_succ', Module.End.mul_apply, ← Nat.cast_smul_eq_nsmul ℂ,
+    simp only [pow_succ', mul_apply_eq_comp, ← Nat.cast_smul_eq_nsmul ℂ,
       Nat.cast_ofNat, Nat.cast_succ,
       show ∀ x : V, ⁅sl2_f, x⁆ = (toEnd ℂ sl2 V sl2_f) x from fun _ => rfl]
     rw [show (2 : ℂ) * ((k : ℂ) + 1) = 2 * (k : ℂ) + 2 from by ring, add_smul]
@@ -399,11 +399,11 @@ private lemma e_f_pow_succ_comm (k : ℕ) (u : V) :
     have step1 : ⁅sl2_e, ((toEnd ℂ sl2 V sl2_f) ^ (k + 2)) u⁆ =
         ⁅⁅sl2_e, sl2_f⁆, ((toEnd ℂ sl2 V sl2_f) ^ (k + 1)) u⁆ +
         ⁅sl2_f, ⁅sl2_e, ((toEnd ℂ sl2 V sl2_f) ^ (k + 1)) u⁆⁆ := by
-      rw [show (k + 2) = (k + 1) + 1 from by omega, pow_succ', Module.End.mul_apply]
+      rw [show (k + 2) = (k + 1) + 1 from by omega, pow_succ', mul_apply_eq_comp]
       exact leibniz_lie ..
     rw [step1, sl2_triple.lie_e_f, ih, h_comm_pow_f (k + 1) u,
       lie_add, lie_smul, lie_sub, lie_smul]
-    simp only [pow_succ', Module.End.mul_apply, Nat.cast_succ,
+    simp only [pow_succ', mul_apply_eq_comp, Nat.cast_succ,
       show ∀ x : V, ⁅sl2_f, x⁆ = (toEnd ℂ sl2 V sl2_f) x from fun _ => rfl]
     module
 
@@ -1011,7 +1011,7 @@ private lemma casimir_on_irreducible_scalar
   -- Compute C·m
   have hCm : sl2_casimir (V := V) m = c • m := by
     rw [sl2_casimir_eq]
-    simp only [LinearMap.add_apply, LinearMap.smul_apply, sq, Module.End.mul_apply]
+    simp only [LinearMap.add_apply, LinearMap.smul_apply, sq, mul_apply_eq_comp]
     rw [hHm, map_smul, hHm, hEm, map_zero, smul_zero]
     simp only [c, smul_smul]
     simp only [add_zero, two_nsmul, ← add_smul]
@@ -1241,7 +1241,7 @@ private lemma sl2_trivial_of_casimir_zero_aux (d : ℕ) :
         have hCN : ∀ w : ↥N, sl2_casimir (V := ↥N) w = 0 := by
           intro w; apply Subtype.val_injective
           simp only [ZeroMemClass.coe_zero, sl2_casimir, LinearMap.add_apply,
-            LinearMap.smul_apply, sq, Module.End.mul_apply,
+            LinearMap.smul_apply, sq, mul_apply_eq_comp,
             LieModule.toEnd_apply_apply]
           exact hC ↑w
         -- sl(2) acts trivially on N (by induction)
@@ -1256,7 +1256,7 @@ private lemma sl2_trivial_of_casimir_zero_aux (d : ℕ) :
           have mk'_lie := fun (a : sl2) (b : W) =>
             (LieSubmodule.Quotient.mk' N).map_lie a b |>.symm
           simp only [sl2_casimir, LinearMap.add_apply, LinearMap.smul_apply, sq,
-            Module.End.mul_apply, LieModule.toEnd_apply_apply, mk'_lie]
+            mul_apply_eq_comp, LieModule.toEnd_apply_apply, mk'_lie]
           exact congrArg _ (hC w)
         -- sl(2) acts trivially on W ⧸ N ⟹ ⁅x, v⁆ ∈ N
         have hQ : ∀ (y : sl2) (w : W), (⁅y, w⁆ : W) ∈ N := by
@@ -1349,7 +1349,7 @@ private lemma casimir_quotient_comm
     sl2_casimir (V := V ⧸ M) (LieSubmodule.Quotient.mk' M v) := by
   have hmk_lie := fun (a : sl2) (b : V) =>
     (LieSubmodule.Quotient.mk' M).map_lie a b |>.symm
-  simp only [sl2_casimir, LinearMap.add_apply, LinearMap.smul_apply, sq, Module.End.mul_apply,
+  simp only [sl2_casimir, LinearMap.add_apply, LinearMap.smul_apply, sq, mul_apply_eq_comp,
     LieModule.toEnd_apply_apply, hmk_lie, map_add, map_nsmul]
 
 /-- If C = c₀ on V/M, then (C - c₀) maps V into M. -/
@@ -1524,7 +1524,7 @@ private lemma exists_complement_of_irreducible_quotient.{u} (d : ℕ) :
         have hCN : ∀ w : ↥N, sl2_casimir (V := ↥N) w = 0 := by
           intro w; apply Subtype.val_injective
           simp only [ZeroMemClass.coe_zero, sl2_casimir, LinearMap.add_apply,
-            LinearMap.smul_apply, sq, Module.End.mul_apply,
+            LinearMap.smul_apply, sq, mul_apply_eq_comp,
             LieModule.toEnd_apply_apply]
           exact hAllN w.val w.property
         have := sl2_trivial_action_of_trivial_subquotients (fun _ v => hCN v)
@@ -1587,7 +1587,7 @@ private lemma exists_complement_of_irreducible_quotient.{u} (d : ℕ) :
         have hE' : (toEnd ℂ sl2 V sl2_e) (mN : V) = 0 := by
           change ⁅sl2_e, (mN : V)⁆ = _; exact hmN_e
         rw [sl2_casimir_eq]
-        simp only [LinearMap.add_apply, LinearMap.smul_apply, sq, Module.End.mul_apply,
+        simp only [LinearMap.add_apply, LinearMap.smul_apply, sq, mul_apply_eq_comp,
           ← Nat.cast_smul_eq_nsmul ℂ, hE', map_zero, smul_zero, add_zero,
           hH', map_smul, smul_smul, ← add_smul]
         congr 1; push_cast; ring
@@ -1628,14 +1628,14 @@ private lemma exists_complement_of_irreducible_quotient.{u} (d : ℕ) :
           | zero => simpa using hPN_kill
           | succ k ih =>
             rw [show n + 1 + (k + 1) = (n + 1 + k) + 1 from by omega,
-              pow_succ', Module.End.mul_apply, ih, map_zero]
+              pow_succ', mul_apply_eq_comp, ih, map_zero]
         -- (toEnd N f)^{n+1} = 0 as endomorphism (kills every basis element)
         have hfN_nil : (toEnd ℂ sl2 (↥N) sl2_f) ^ (n + 1) = 0 := by
           let bN := primitiveOrbit_basis hN_irr mN n hPN'
           apply bN.ext; intro ⟨k, hk⟩
           rw [LinearMap.zero_apply,
             show bN ⟨k, hk⟩ = ((toEnd ℂ sl2 N sl2_f) ^ k) mN from Basis.mk_apply _ _ _,
-            ← Module.End.mul_apply, ← pow_add]
+            ← mul_apply_eq_comp, ← pow_add]
           exact hfk_kill k
         -- Coercion: (toEnd V f)^k on N = coercion of (toEnd N f)^k
         -- (uses LieSubmodule.coe_bracket = rfl)
@@ -1646,7 +1646,7 @@ private lemma exists_complement_of_irreducible_quotient.{u} (d : ℕ) :
         intro k v; induction k with
         | zero => simp
         | succ k ih =>
-          rw [pow_succ', Module.End.mul_apply, pow_succ', Module.End.mul_apply, ih]; rfl
+          rw [pow_succ', mul_apply_eq_comp, pow_succ', mul_apply_eq_comp, ih]; rfl
       -- Step 3: Primitive vector adjustment argument
       have hPN' := (hnN_eq ▸ PN : sl2_triple.HasPrimitiveVectorWith mN (n : ℂ))
       -- Helper: if u ∈ N with h·u = μ·u and μ not a weight of N, then u = 0
@@ -1667,7 +1667,7 @@ private lemma exists_complement_of_irreducible_quotient.{u} (d : ℕ) :
         intro k u; induction k with
         | zero => simp
         | succ k ih =>
-          simp only [pow_succ', Module.End.mul_apply, ← ih]
+          simp only [pow_succ', mul_apply_eq_comp, ← ih]
           exact (π.map_lie sl2_f _).symm
       -- f^{n+1}v₁ ∈ N
       have hfn1v₁_mem : ((toEnd ℂ sl2 V sl2_f) ^ (n + 1)) v₁ ∈ N := by
@@ -1709,7 +1709,7 @@ private lemma exists_complement_of_irreducible_quotient.{u} (d : ℕ) :
           intro k u; induction k with
           | zero => simp
           | succ k ih =>
-            rw [pow_succ', Module.End.mul_apply, pow_succ', Module.End.mul_apply, ih]; rfl
+            rw [pow_succ', mul_apply_eq_comp, pow_succ', mul_apply_eq_comp, ih]; rfl
         -- f^{n+1} kills all of N (as endomorphism)
         have hfN_nil : (toEnd ℂ sl2 N sl2_f) ^ (n + 1) = 0 := by
           ext v; simp only [LinearMap.zero_apply]
@@ -1724,13 +1724,13 @@ private lemma exists_complement_of_irreducible_quotient.{u} (d : ℕ) :
           -- Expand w = Σ cw(k) • bN(k), apply f^n
           rw [show (⟨w, hw_mem⟩ : N) = ∑ k, cw k • bN k from (bN.sum_repr _).symm,
             map_sum] at hfnw_N
-          simp only [map_smul, hbN, ← Module.End.mul_apply, ← pow_add] at hfnw_N
+          simp only [map_smul, hbN, ← mul_apply_eq_comp, ← pow_add] at hfnw_N
           -- Isolate k=0 term; k≥1 terms vanish
           rw [Finset.sum_eq_single_of_mem ⟨0, Nat.zero_lt_succ n⟩ (Finset.mem_univ _)
             (fun k _ hk => by
               have : (k : ℕ) ≠ 0 := fun h => hk (Fin.ext h)
               rw [show n + (k : ℕ) = (n + 1) + ((k : ℕ) - 1) from by omega, pow_add,
-                Module.End.mul_apply, hfN_nil, LinearMap.zero_apply, smul_zero])] at hfnw_N
+                mul_apply_eq_comp, hfN_nil, LinearMap.zero_apply, smul_zero])] at hfnw_N
           simp only [Nat.add_zero] at hfnw_N
           exact (smul_eq_zero.mp hfnw_N).resolve_right
             (hPN'.pow_toEnd_f_ne_zero_of_eq_nat (by norm_cast) (by omega))

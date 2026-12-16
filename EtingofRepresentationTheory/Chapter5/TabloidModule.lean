@@ -1060,7 +1060,7 @@ theorem polytabloidTab_coeff_self (T : StandardYoungTableau n la) :
     have hne : (q : Equiv.Perm (Fin n)) ≠ 1 := fun h => hq (Subtype.ext h)
     have := ColumnSubgroup_ne_tabloid T q.val q.prop hne
     simp only [sytToTabloid] at this
-    rw [ite_eq_right this, mul_zero]
+    rw [ite_eq_right (Ne.symm this), mul_zero]
   · intro h; exact absurd (Finset.mem_univ _) h
 
 /-- If the coefficient of a tabloid t in e_T is nonzero, then {T} dominates t.
@@ -1084,7 +1084,7 @@ theorem polytabloidTab_coeff_dominance (T : StandardYoungTableau n la)
     -- By column_perm_dominance: σ_T dominates q⁻¹ σ_T
     have hdom := column_perm_dominance T q.val q.prop
     -- By tabloidDominates_congr: σ_T dominates σ (same tabloid as q⁻¹ σ_T)
-    exact tabloidDominates_congr rfl heq hdom
+    exact tabloidDominates_congr rfl heq.symm hdom
   · simp at hq_term
 
 /-- Variant: if e_{T₁} has nonzero coefficient at the tabloid of T₂,
@@ -1425,11 +1425,11 @@ theorem tabloidProjection_youngSymmetrizer_ne_zero :
     rwa [inv_eq_one] at this
   -- Simplify: terms with toTabloid(q⁻¹) ≠ toTabloid(1) contribute 0
   simp only [show ∀ (q : ↥(ColumnSubgroup n la)),
-      (if toTabloid n la q.val⁻¹ = toTabloid n la 1 then (1 : ℂ) else 0) =
+      (if toTabloid n la 1 = toTabloid n la q.val⁻¹ then (1 : ℂ) else 0) =
       (if q.val = 1 then 1 else 0) from fun q => by
         split_ifs with h1 h2 h2
         · rfl
-        · exact absurd (h_filter q h1) h2
+        · exact absurd (h_filter q h1.symm) h2
         · exact absurd (by simp [h2]) h1
         · rfl] at h0
   -- Pull the `if` out of the multiplication

@@ -88,7 +88,7 @@ theorem intertwines_of_fdRepIso [FiniteDimensional k V₁] [FiniteDimensional k 
   have hconj : (FDRep.isoToLinearEquiv f).conj ((FDRep.of ρ₁).ρ g)
         ((FDRep.isoToLinearEquiv f) v)
       = (FDRep.isoToLinearEquiv f) ((FDRep.of ρ₁).ρ g v) := by
-    simp only [LinearEquiv.conj_apply, LinearMap.comp_apply, LinearEquiv.coe_coe]
+    simp only [LinearEquiv.conj_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
     change (FDRep.isoToLinearEquiv f)
         (((FDRep.of ρ₁).ρ g) ((FDRep.isoToLinearEquiv f).symm ((FDRep.isoToLinearEquiv f) v)))
       = (FDRep.isoToLinearEquiv f) (((FDRep.of ρ₁).ρ g) v)

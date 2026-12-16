@@ -39,7 +39,7 @@ theorem finsupp_shift_eq_zero {M : Type u} [AddCommGroup M]
 theorem koszul_module_inst_eq :
     ((ModuleCat.restrictScalars.{u} (Polynomial.C (R := R))).obj
       (ModuleCat.of (Polynomial R) (Polynomial R))).isModule =
-    Polynomial.module (R := R) := by
+    (inferInstance : Module R (Polynomial R)) := by
   apply Module.ext'; intro r p
   let p' : Polynomial R := p
   change Polynomial.C r * p' = r • p'
@@ -95,21 +95,21 @@ noncomputable def coordMapCH
       (ModuleCat.of (Polynomial R) (Polynomial R))).isModule
   exact TensorProduct.lift
     { toFun := fun (p : Polynomial R) =>
-        { toFun := fun (m : N) => p.toFinsupp.coeff.mapRange (· • m) (by simp)
+        { toFun := fun (m : N) => p.coeff.mapRange (· • m) (by simp)
           map_add' := fun m₁ m₂ => by ext k; simp [smul_add]
           map_smul' := fun r m => by
             ext k
-            simp only [Finsupp.mapRange_apply, RingHom.id_apply, Finsupp.coe_smul,
+            simp only [Finsupp.mapRange_apply, RingHom.id_apply, FunLike.coe_smul,
               Pi.smul_apply]
             exact smul_comm _ _ _ }
-      map_add' := fun p q => by ext m k; simp [add_smul, Polynomial.toFinsupp_add]
+      map_add' := fun p q => by ext m k; simp [add_smul]
       map_smul' := fun r p => by
         ext m k
         simp only [Finsupp.mapRange_apply, LinearMap.coe_mk, AddHom.coe_mk,
-          RingHom.id_apply, LinearMap.smul_apply, Finsupp.smul_apply]
-        change (Polynomial.C r * p).toFinsupp.coeff k • m =
-          r • (p.toFinsupp.coeff k • m)
-        rw [show (Polynomial.C r * p).toFinsupp.coeff k = r * p.toFinsupp.coeff k from
+          RingHom.id_apply, LinearMap.smul_apply, smul_apply]
+        change (Polynomial.C r * p).coeff k • m =
+          r • (p.coeff k • m)
+        rw [show (Polynomial.C r * p).coeff k = r * p.coeff k from
           Polynomial.coeff_C_mul p]
         exact mul_smul _ _ _ }
 
@@ -154,8 +154,7 @@ theorem coordMapCH_leftInverse
       rw [TensorProduct.add_tmul, map_add, map_add, ih₁, ih₂]
     · intro n a
       simp only [coordMapCH, TensorProduct.lift.tmul, LinearMap.coe_mk, AddHom.coe_mk]
-      rw [Polynomial.toFinsupp_monomial, AddMonoidAlgebra.coeff_single,
-        Finsupp.mapRange_single]
+      rw [Polynomial.coeff_monomial, Finsupp.mapRange_single]
       simp only [coordMapCHInv, LinearMap.coe_mk, AddHom.coe_mk]
       have key : ((Finsupp.single n (a • m)).sum fun (k : ℕ) (v : N) =>
           @TensorProduct.tmul R _ (Polynomial R) N _ _ _ _ ((X : Polynomial R) ^ k) v) =
@@ -186,11 +185,11 @@ theorem coordMapCH_rightInverse
   -- coordMapCH(Σ X^n ⊗ f(n)) = Σ coordMapCH(X^n ⊗ f(n))
   rw [Finsupp.sum, map_sum]
   simp only [coordMapCH, TensorProduct.lift.tmul, LinearMap.coe_mk, AddHom.coe_mk,
-    Polynomial.toFinsupp_X_pow, AddMonoidAlgebra.coeff_single,
+    Polynomial.X_pow_eq_monomial, Polynomial.coeff_monomial,
     Finsupp.mapRange_single, one_smul,
-    Finsupp.finsetSum_apply, Finsupp.single_apply]
+    sum_apply, Finsupp.single_apply]
   rw [Finset.sum_eq_single k
-    (fun n _ hne => ite_eq_right hne)
+    (fun n _ hne => ite_eq_right (Ne.symm hne))
     (fun h => by simp [Finsupp.mem_support_iff, not_not] at h; simp [h])]
   exact ite_eq_left rfl
 

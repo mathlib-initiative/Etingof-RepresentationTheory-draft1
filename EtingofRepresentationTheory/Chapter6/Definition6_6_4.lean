@@ -614,7 +614,7 @@ theorem Etingof.reflFunctorMinus_mapLinear_ne_eq
         (RHSmap ((Etingof.reflFunctorMinus_equivAt_ne hi ρ a ha) w)) := by
     rw [hRHS]
     unfold Etingof.reflFunctorMinus_mkQ
-    rw [LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_coe]
+    rw [LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
   rw [hRHSeq]
   -- `equivAt_eq.symm q ≅ q`, and `mapLinear ... e w ≅ q`; conclude by `eq_of_heq`.
   -- For `x := equivAt_eq.symm q : F⁻ᵢ(ρ).obj i`, the forward map is heterogeneously the

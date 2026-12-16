@@ -93,7 +93,7 @@ private lemma map_add_expansion
     PiTensorProduct.map (fun i => f i + g i) =
       ∑ S : Finset (Fin n),
         PiTensorProduct.map (S.piecewise f g) := by
-  have h := (PiTensorProduct.mapMultilinear k
+  have h := (PiTensorProduct.mapMultilinear (σ₁₂ := RingHom.id k) k
     (fun (_ : Fin n) => V) (fun (_ : Fin n) => V)).map_add_univ f g
   simp only [PiTensorProduct.mapMultilinear_apply] at h
   exact h
@@ -117,17 +117,16 @@ private lemma map_piecewise_smul_factor
     · simp [Finset.piecewise, hi]
     · simp [Finset.piecewise, hi]
   rw [hfun]
-  have h := (PiTensorProduct.mapMultilinear k
+  have h := (PiTensorProduct.mapMultilinear (σ₁₂ := RingHom.id k) k
     (fun (_ : Fin n) => V) (fun (_ : Fin n) => V)).map_smul_univ
     (fun i => S.piecewise (fun _ => (1 : k)) (fun _ => t) i)
     (fun i => S.piecewise (fun _ => f) (fun _ => LinearMap.id) i)
-  simp only [PiTensorProduct.mapMultilinear_apply] at h
+  simp only [PiTensorProduct.mapMultilinear_apply, RingHom.id_apply] at h
   rw [h]
   congr 1
   -- Use prod_piecewise to split the product over S and its complement
   rw [Finset.prod_piecewise]
-  simp [Finset.prod_const, Finset.inter_eq_right.mpr (Finset.subset_univ S),
-    Finset.sdiff_eq_filter]
+  simp [Finset.prod_const, Finset.sdiff_eq_filter]
 
 omit [Infinite k] [Module.Finite k V] in
 /-- The full expansion: `(f + t • id)⊗ⁿ = ∑_S t^|Sᶜ| • map(piecewise f id)`. -/

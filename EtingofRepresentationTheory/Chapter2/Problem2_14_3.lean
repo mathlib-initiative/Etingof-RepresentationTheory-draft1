@@ -60,13 +60,13 @@ noncomputable def dualHomEquiv :
         induction t using TensorProduct.inductionOn with
         | tmul u φ =>
           ext w
-          simp only [LinearMap.toFun_eq_coe, LinearEquiv.coe_coe, LinearEquiv.trans_apply,
+          simp only [LinearMap.toFun_eq_coe, LinearEquiv.coe_toLinearMap, LinearEquiv.trans_apply,
             TensorProduct.LieModule.lie_tmul_right, map_add, TensorProduct.comm_tmul,
             dualTensorHomEquiv, LinearEquiv.ofBijective_apply, dualTensorHom_apply,
             LinearMap.add_apply, Module.Dual.lie_apply, LieHom.lie_apply, lie_smul, neg_smul]
           abel
         | add a b ha hb =>
-          simp only [LinearMap.toFun_eq_coe, LinearEquiv.coe_coe] at ha hb ⊢
+          simp only [LinearMap.toFun_eq_coe, LinearEquiv.coe_toLinearMap] at ha hb ⊢
           simp only [lie_add, map_add, ha, hb] }
 
 /-- Postcomposition by a Lie-module equivalence `d : B ≃ₗ⁅k,L⁆ C` induces a `k`-linear equivalence

@@ -160,7 +160,7 @@ theorem homTransportPlusEquivReducedEquiv_symm_apply_app_ne
   ext x
   simp only [Etingof.homTransportPlusEquivReducedEquiv, ne_eq, LinearEquiv.trans_symm,
     eq_mpr_eq_cast, cast_eq, Equiv.symm_mk, Equiv.coe_fn_mk, hv, ↓reduceDIte,
-    LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply, LinearEquiv.trans_apply]
+    LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply, LinearEquiv.trans_apply]
   change _ = (reflectionPlusTransportEquiv hi W v hv).symm (r.h v hv x)
   rfl
 

@@ -132,9 +132,9 @@ private lemma Etingof.idempotent_eq_one_of_cornerSubmodule_eq_top
 /-- When e = 1, the corner ring CornerRing(A, 1) is isomorphic to A as a k-algebra. -/
 private noncomputable def Etingof.cornerRingAlgEquivOfUnit
     {A : Type u} [Ring A] [Algebra k A] (he : IsIdempotentElem (1 : A)) :
-    @AlgEquiv k (Etingof.CornerRing (k := k) (1 : A)) A _
-      (Etingof.CornerRing.instRing he).toSemiring _
-      (@Etingof.CornerRing.instAlgebra k _ A _ _ 1 he) _ := by
+    @AlgEquiv k (Etingof.CornerRing (k := k) (1 : A)) A (Etingof.CornerRing.instRing he).toAdd _
+      (Etingof.CornerRing.instRing he).toMul _
+      (@Etingof.CornerRing.instAlgebra k _ A _ _ 1 he).toSMul _ := by
   letI : Ring (Etingof.CornerRing (k := k) (1 : A)) := Etingof.CornerRing.instRing he
   letI : Algebra k (Etingof.CornerRing (k := k) (1 : A)) :=
     @Etingof.CornerRing.instAlgebra k _ A _ _ 1 he
@@ -147,11 +147,7 @@ private noncomputable def Etingof.cornerRingAlgEquivOfUnit
     right_inv := fun _ => rfl
     map_mul' := fun _ _ => rfl
     map_add' := fun _ _ => rfl
-    commutes' := fun r => by
-      -- algebraMap k (CornerRing 1) r = r • 1_corner, coercion to A gives r • 1
-      -- algebraMap k A r = r • 1
-      simp only [Algebra.algebraMap_eq_smul_one]
-      rfl
+    map_smul' := fun _ _ => rfl
   }
 
 /-! ## Main results -/

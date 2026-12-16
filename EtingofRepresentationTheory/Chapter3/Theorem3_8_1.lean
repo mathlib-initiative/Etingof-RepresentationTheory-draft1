@@ -367,7 +367,7 @@ private lemma krull_schmidt_find_iso_summand (k : Type*) (A : Type*) (V : Type*)
       exact iSup_le fun i => by
         rcases eq_or_ne i i₀ with rfl | h
         · exact le_sup_left
-        · exact le_sup_of_le_right (le_biSup _ h)
+        · exact le_sup_of_le_right (le_iSup₂_of_le _ h le_rfl)
   -- α : W' j₀ → W i₀ is bijective, so W' j₀ is also a complement of C
   -- Construct projection g : V → W' j₀ with g ∘ subtype = id
   -- g = α⁻¹ ∘ π₀, where α : W' j₀ → W i₀ is the bijection via projection
@@ -523,7 +523,7 @@ private lemma krull_schmidt_uniqueness_aux (k : Type*) (A : Type*) [Field k] [Ri
           rw [← hW'_sup]; exact iSup_le fun j => by
             rcases eq_or_ne j j₀ with rfl | h
             · exact le_sup_left
-            · exact le_sup_of_le_right (le_biSup _ h)))⟩
+            · exact le_sup_of_le_right (le_iSup₂_of_le _ h le_rfl)))⟩
       -- Step 3: C ≃ₗ[A] D (both are complements of W' j₀)
       obtain ⟨eCD⟩ := isCompl_equiv_of_isCompl hIsCompl_j₀_C hIsCompl_j₀_D
       -- Step 4: Apply IH to C
@@ -541,7 +541,21 @@ private lemma krull_schmidt_uniqueness_aux (k : Type*) (A : Type*) [Field k] [Ri
         ⟨hW_ind i₀, codisjoint_iff.mpr
           (top_le_iff.mp (hW_sup ▸ iSup_le fun i =>
             (eq_or_ne i i₀).elim (· ▸ le_sup_left)
-              (fun h => le_sup_of_le_right (le_biSup _ h))))⟩
+              (fun h => le_sup_of_le_right (le_iSup₂_of_le _ h le_rfl))))⟩
+      have hC_lt : C < ⊤ := lt_top_iff_ne_top.mpr fun h =>
+        hW_ne i₀ (by
+          have := hIsCompl_W0_C.disjoint.eq_bot
+          rw [h, inf_top_eq] at this; exact this)
+      have hW_le_C : ∀ i, i ≠ i₀ → W i ≤ C :=
+        fun i hi => le_iSup₂_of_le _ hi le_rfl
+      have hW'_le_D : ∀ j, j ≠ j₀ → W' j ≤ D :=
+        fun j hj => le_iSup₂_of_le _ hj le_rfl
+      have hC_ne : C.restrictScalars k ≠ ⊤ := by
+        rw [Ne, ← Submodule.restrictScalars_top k A V, Submodule.restrictScalars_inj]
+        exact hC_lt.ne
+      have h1 : Module.finrank k ↥C < Module.finrank k V := by
+        have h := Submodule.finrank_lt hC_ne
+        rwa [((Submodule.restrictScalarsEquiv k A V C).restrictScalars k).finrank_eq] at h
       have : FiniteDimensional k ↥C :=
         Module.Finite.of_injective
           (C.subtype.restrictScalars k) Subtype.val_injective
@@ -549,21 +563,7 @@ private lemma krull_schmidt_uniqueness_aux (k : Type*) (A : Type*) [Field k] [Ri
         Module.Finite.of_injective
           (D.subtype.restrictScalars k) Subtype.val_injective
       have hC_dim : Module.finrank k ↥C ≤ d := by
-        have hC_lt : C < ⊤ := lt_top_iff_ne_top.mpr fun h =>
-          hW_ne i₀ (by
-            have := hIsCompl_W0_C.disjoint.eq_bot
-            rw [h, inf_top_eq] at this; exact this)
-        have h1 : Module.finrank k ↥C < Module.finrank k V := by
-          calc Module.finrank k ↥C
-              < Module.finrank k ↥(⊤ : Submodule A V) :=
-                Submodule.finrank_lt_finrank_of_lt
-                  ((Submodule.restrictScalars_lt (S := k)).mpr hC_lt)
-            _ = Module.finrank k V := finrank_top k V
         omega
-      have hW_le_C : ∀ i, i ≠ i₀ → W i ≤ C :=
-        fun i hi => le_biSup _ hi
-      have hW'_le_D : ∀ j, j ≠ j₀ → W' j ≤ D :=
-        fun j hj => le_biSup _ hj
       -- Indexing maps
       let succMap : Fin (n - 1) → Fin n :=
         fun i => ⟨i.val + 1, by omega⟩
@@ -640,7 +640,7 @@ private lemma krull_schmidt_uniqueness_aux (k : Type*) (A : Type*) [Field k] [Ri
           · exact iSup₂_le fun i hi => by
               obtain ⟨j, hj⟩ := succMap_surj i hi
               exact hj ▸ le_iSup (fun i => W (succMap i)) j
-          · exact iSup_le fun i => le_biSup W (succMap_ne i)
+          · exact iSup_le fun i => le_iSup₂_of_le (f := fun i _ => W i) _ (succMap_ne i) le_rfl
         rw [eq_top_iff]; intro ⟨x, hxC⟩ _
         -- We use: ⨆ i, map f (S i) = map f (⨆ S) for subtype
         -- then comap_iSup_map_of_injective
@@ -660,7 +660,7 @@ private lemma krull_schmidt_uniqueness_aux (k : Type*) (A : Type*) [Field k] [Ri
         suffices x = (0 : V) by exact Subtype.val_injective this
         have hx1 : x ∈ W (succMap i) := hxi
         have hx2 : x ∈ ⨆ j, ⨆ (_ : j ≠ i), W (succMap j) :=
-          (iSup₂_le fun j hj => Submodule.comap_mono (le_biSup (W ∘ succMap) hj) :
+          (iSup₂_le fun j hj => Submodule.comap_mono (le_iSup₂_of_le (f := fun i _ => (W ∘ succMap) i) _ hj le_rfl) :
             ⨆ j, ⨆ (_ : j ≠ i), WC j ≤
               (⨆ j, ⨆ (_ : j ≠ i), W (succMap j)).comap C.subtype) hxrest
         exact (Submodule.mem_bot A).mp
@@ -695,7 +695,7 @@ private lemma krull_schmidt_uniqueness_aux (k : Type*) (A : Type*) [Field k] [Ri
           · exact iSup₂_le fun j hj => by
               obtain ⟨i, hi⟩ := skipJ₀_surj j hj
               exact hi ▸ le_iSup (fun i => W' (skipJ₀ i)) i
-          · exact iSup_le fun i => le_biSup W' (skipJ₀_ne i)
+          · exact iSup_le fun i => le_iSup₂_of_le (f := fun i _ => W' i) _ (skipJ₀_ne i) le_rfl
         rw [eq_top_iff]; intro ⟨x, hxD⟩ _
         have key : (⨆ i, (W'D i).map D.subtype).comap D.subtype = iSup W'D :=
           Submodule.comap_iSup_map_of_injective Subtype.val_injective W'D
@@ -711,7 +711,7 @@ private lemma krull_schmidt_uniqueness_aux (k : Type*) (A : Type*) [Field k] [Ri
         suffices x = (0 : V) by exact Subtype.val_injective this
         have hx1 : x ∈ W' (skipJ₀ i) := hxi
         have hx2 : x ∈ ⨆ j, ⨆ (_ : j ≠ i), W' (skipJ₀ j) :=
-          (iSup₂_le fun j hj => Submodule.comap_mono (le_biSup (W' ∘ skipJ₀) hj) :
+          (iSup₂_le fun j hj => Submodule.comap_mono (le_iSup₂_of_le (f := fun i _ => (W' ∘ skipJ₀) i) _ hj le_rfl) :
             ⨆ j, ⨆ (_ : j ≠ i), W'D j ≤
               (⨆ j, ⨆ (_ : j ≠ i), W' (skipJ₀ j)).comap D.subtype) hxrest
         exact (Submodule.mem_bot A).mp

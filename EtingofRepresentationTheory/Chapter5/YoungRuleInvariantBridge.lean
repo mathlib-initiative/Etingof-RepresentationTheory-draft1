@@ -202,10 +202,7 @@ private theorem rowInvariantHom_apply_identity (n : ℕ) (mu nu : Nat.Partition 
       (v.1 : SymGroupAlgebra n)) = (v.1 : SymGroupAlgebra n)
   rw [one_smul]
   apply v.2
-  have hEq : (QuotientGroup.mk (1 : G n) : Q n mu) =
-      QuotientGroup.mk (Quotient.out (QuotientGroup.mk (1 : G n) : Q n mu)) :=
-    (QuotientGroup.out_eq' _).symm
-  simpa using QuotientGroup.eq.mp hEq
+  simp
 
 /-- **Frobenius reciprocity for the concrete Young permutation module.** Evaluation at the
 identity coset is a linear equivalence from the Young-rule Hom space to the row-invariant

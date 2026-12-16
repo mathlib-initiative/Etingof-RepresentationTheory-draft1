@@ -107,7 +107,7 @@ span of the tensors `T` fixed by some transposition. -/
 abbrev ExtPow (n : ℕ) : Type _ := TensorPow k V n ⧸ extRelSubmodule k V n
 
 /-- The canonical multilinear map `V^n → S^n V`, `f ↦ [f 0 ⊗ ⋯ ⊗ f (n-1)]`. -/
-def symTprod (n : ℕ) : MultilinearMap k (fun _ : Fin n => V) (SymPow k V n) :=
+def symTprod (n : ℕ) : MultilinearMap (RingHom.id k) (fun _ : Fin n => V) (SymPow k V n) :=
   (symRelSubmodule k V n).mkQ.compMultilinearMap (PiTensorProduct.tprod k)
 
 /-- The canonical symmetric tensor map is the quotient map applied to a pure tensor. -/
@@ -365,11 +365,11 @@ lemma piTensorProduct_repr_permAct {I : Type*} (b : Module.Basis I k V) {n : ℕ
       = (_root_.Basis.piTensorProduct fun _ : Fin n => b).repr T (g ∘ σ) := by
   induction T using PiTensorProduct.induction_on with
   | smul_tprod r f =>
-      simp only [map_smul, permAct_tprod, Finsupp.smul_apply,
+      simp only [map_smul, permAct_tprod, smul_apply,
         _root_.Basis.piTensorProduct_repr_tprod_apply, Function.comp_apply]
       exact congrArg (r • ·)
         (Fintype.prod_equiv σ _ _ fun l => by rw [Equiv.symm_apply_apply]).symm
-  | add x y hx hy => simp only [map_add, Finsupp.add_apply, hx, hy]
+  | add x y hx hy => simp only [map_add, add_apply, hx, hy]
 
 /-- **The key step, valid in every characteristic.** A tensor fixed by a transposition maps to
 zero in Mathlib's exterior power.

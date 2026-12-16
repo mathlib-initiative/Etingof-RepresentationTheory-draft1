@@ -185,7 +185,7 @@ theorem Etingof.Proposition5_25_1
     intro g hg
     rw [MonoidHom.mem_range]
     have hdet : g ∈ (Matrix.GeneralLinearGroup.det).ker :=
-      Abelianization.commutator_subset_ker _ hg
+      Group.Abelianization.commutator_le_ker _ hg
     rw [MonoidHom.mem_ker] at hdet
     exact ⟨⟨g, Units.ext_iff.mp hdet⟩, Units.ext rfl⟩
   · -- ⊇: SL ≤ [GL, GL]

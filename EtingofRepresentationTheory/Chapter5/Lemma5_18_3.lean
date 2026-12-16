@@ -35,7 +35,7 @@ variable (k : Type) [Field k]
 
 /-- The set of n-fold diagonal symmetric tensors u^⊗n for u ∈ U.
 These are elements of S^n U of the form u ⊗ u ⊗ ... ⊗ u (n times). -/
-def diagonalTensors : Set (Sym[k]^n U) :=
+noncomputable def diagonalTensors : Set (Sym[k]^n U) :=
   Set.range (fun u : U => SymmetricPower.tprod k (fun (_ : Fin n) => u))
 
 /-- Alternating sum of (-1)^|S| over subsets of a nonempty finset is zero.
@@ -434,7 +434,8 @@ private lemma diag_le_fullDiag [CharZero k] :
   · subst hn; simp [Finset.sum_empty]
   · push Not at hn; have hn' : 0 < n := Nat.pos_of_ne_zero hn
     -- Use the multilinear map
-    let mm := PiTensorProduct.mapMultilinear k (fun _ : Fin n => V) (fun _ => V)
+    let mm := PiTensorProduct.mapMultilinear (σ₁₂ := RingHom.id k) k (fun _ : Fin n => V)
+      (fun _ => V)
     -- Define coefficients grouped by subset cardinality
     set a : Fin (n + 1) → Module.End k (⨂[k] (_ : Fin n), V) :=
       fun m => ∑ S ∈ (Finset.univ : Finset (Finset (Fin n))).filter
@@ -455,7 +456,7 @@ private lemma diag_le_fullDiag [CharZero k] :
       apply Finset.sum_congr rfl; intro S _
       set base := S.piecewise (fun _ : Fin n => LinearMap.id) (fun _ => b)
       have h2 := mm.map_piecewise_smul (fun _ => ((j : ℕ) : k)) base S
-      simp only [Finset.prod_const] at h2
+      simp only [Finset.prod_const, RingHom.id_apply] at h2
       rw [← h2]
       congr 1; funext i
       simp only [Finset.piecewise, base]
@@ -757,7 +758,7 @@ private lemma tensor_diag_le_fullDiag [CharZero k] :
     exact Subalgebra.zero_mem _
   · have hn' : 0 < n := Nat.pos_of_ne_zero hn
     -- The multilinear map `tprod`
-    set mm := (tprod k : MultilinearMap k (fun _ : Fin n => A) (⨂[k] (_ : Fin n), A))
+    set mm := (tprod k : MultilinearMap (RingHom.id k) (fun _ : Fin n => A) (⨂[k] (_ : Fin n), A))
       with hmm
     -- Coefficients grouped by subset cardinality
     set a : Fin (n + 1) → ⨂[k] (_ : Fin n), A :=
@@ -779,7 +780,7 @@ private lemma tensor_diag_le_fullDiag [CharZero k] :
       apply Finset.sum_congr rfl; intro S _
       set base := S.piecewise (fun _ : Fin n => (1 : A)) (fun _ => b)
       have h2 := mm.map_piecewise_smul (fun _ => ((j : ℕ) : k)) base S
-      simp only [Finset.prod_const] at h2
+      simp only [Finset.prod_const, RingHom.id_apply] at h2
       rw [← h2]
       congr 1; funext i
       simp only [Finset.piecewise, base]

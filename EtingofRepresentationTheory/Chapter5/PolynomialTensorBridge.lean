@@ -339,7 +339,7 @@ lemma tgtGLAction_seqTensor (g : Matrix (Fin N) (Fin N) k) (f : Fin n → Fin N 
   rw [MultilinearMap.map_sum (PiTensorProduct.tprod k)
         (g := fun (l : Fin n) (b : Fin N) => g b (f l).2 • stdBasis k N b)]
   -- Each summand factors a scalar product out of `tprod` via `map_smul_univ`.
-  simp_rw [MultilinearMap.map_smul_univ (PiTensorProduct.tprod k)]
+  simp_rw [MultilinearMap.map_smul_univ (PiTensorProduct.tprod k), RingHom.id_apply]
   -- Distribute the smul through the tensor product.
   rw [TensorProduct.sum_tmul]
   refine Finset.sum_congr rfl ?_

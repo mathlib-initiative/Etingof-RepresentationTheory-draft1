@@ -155,7 +155,7 @@ lemma coboundaryOf_apply (X : Module.End k V) (a : A) :
     coboundaryOf k A V V X a = baseRho k A V a * X - X * baseRho k A V a := by
   ext w
   simp only [coboundaryOf, LinearMap.sub_apply, LinearMap.comp_apply, LinearMap.llcomp_apply,
-    LinearMap.flip_apply, AlgHom.toLinearMap_apply, Algebra.lsmul_coe, Module.End.mul_apply,
+    LinearMap.flip_apply, AlgHom.toLinearMap_apply, Algebra.lsmul_coe, mul_apply_eq_comp,
     baseRho]
 
 lemma coboundaryOf_add (X Y : Module.End k V) :

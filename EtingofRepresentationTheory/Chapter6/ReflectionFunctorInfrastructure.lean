@@ -316,7 +316,7 @@ private theorem Etingof.reflFunctorMinus_equivAt_eq_mkQ
   let : AddCommGroup (DirectSum (Etingof.ArrowsOutOf Q i) (fun a => ρ.obj a.1)) :=
     Etingof.addCommGroupOfRing (k := k)
   unfold Etingof.reflFunctorMinus_mkQ
-  rw [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply]
+  rw [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply]
 
 /-- Heterogeneous congruence for applying a `LinearEquiv`: from type/instance equalities,
 `HEq` of two `LinearEquiv` objects, and `HEq` of inputs, conclude `HEq` of the outputs. -/

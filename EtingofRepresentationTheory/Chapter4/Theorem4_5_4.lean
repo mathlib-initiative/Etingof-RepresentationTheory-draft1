@@ -261,7 +261,7 @@ theorem trace_mulLeftRight_monoidAlgebra (g h : G) :
     rw [show b.repr (MonoidAlgebra.single (g * x * h⁻¹) 1) x =
         if g * x * h⁻¹ = x then 1 else 0 from by
       change (LinearEquiv.refl k (G →₀ k) (Finsupp.single (g * x * h⁻¹) 1)) x = _
-      simp [Finsupp.single_apply]]
+      simp [Finsupp.single_apply, eq_comm]]
   trans ↑(∑ x : G, if g * x * h⁻¹ = x then (1 : ℕ) else 0)
   · push_cast; rfl
   rw [Finset.sum_boole (fun x => g * x * h⁻¹ = x) Finset.univ,

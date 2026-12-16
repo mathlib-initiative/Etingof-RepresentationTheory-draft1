@@ -94,7 +94,7 @@ theorem IsAlgebraicCoefficientFamily.detTwist {k : Type*} [Field k] {N : ℕ}
       (fun g => (Matrix.GeneralLinearGroup.det g : k) • ρ g) := by
   obtain ⟨m, b, P, hP⟩ := h
   refine ⟨m, b, fun a c => detPolyGL k N * P a c, fun g a c => ?_⟩
-  rw [LinearMap.smul_apply, map_smul, Finsupp.smul_apply, smul_eq_mul, hP g a c,
+  rw [LinearMap.smul_apply, map_smul, smul_apply, smul_eq_mul, hP g a c,
     evalAtGL_mul, evalAtGL_detPolyGL]
 
 /-! ### Algebraicity is preserved by restriction to an invariant submodule -/

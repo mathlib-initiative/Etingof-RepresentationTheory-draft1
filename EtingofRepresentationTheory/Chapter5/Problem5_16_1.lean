@@ -75,12 +75,14 @@ lemma fullCycleType_permEmb (n : ℕ) (σ : Equiv.Perm (Fin n)) :
   have hct : (permEmb n σ).cycleType = σ.cycleType := by
     rw [permEmb, Equiv.Perm.viaEmbeddingHom_apply, Equiv.Perm.viaEmbedding]
     simp only [Equiv.Perm.cycleType_extendDomain]
-  have hsupp : (permEmb n σ).support.card = σ.support.card := by
+  have hsupp : (permEmb n σ).supportFinset.card = σ.supportFinset.card := by
     rw [permEmb, Equiv.Perm.viaEmbeddingHom_apply, Equiv.Perm.viaEmbedding]
-    simp only [Equiv.Perm.card_support_extend_domain]
-  have hle : σ.support.card ≤ n := σ.support.card_le_univ.trans_eq (Fintype.card_fin n)
+    simp only [Equiv.Perm.card_supportFinset_extend_domain]
+  have hle : σ.supportFinset.card ≤ n :=
+    σ.supportFinset.card_le_univ.trans_eq (Fintype.card_fin n)
   unfold fullCycleType
-  rw [hct, hsupp, show n + 1 - σ.support.card = (n - σ.support.card) + 1 from by omega,
+  rw [hct, hsupp,
+    show n + 1 - σ.supportFinset.card = (n - σ.supportFinset.card) + 1 from by omega,
     Multiset.replicate_succ, Multiset.add_cons]
 
 /-- The power-sum polynomial of the embedded permutation factors out `∑ⱼ Xⱼ = psum 1`. -/
@@ -334,7 +336,7 @@ lemma res_charValue_sum (n : ℕ) (bpμ : BoundedPartition (n + 1) (n + 1)) (ν 
     intro j
     have hL : (D - Finsupp.single i (1 : ℕ)) j
         = bpμ.parts j + (n - j.val) - (if i = j then 1 else 0) := by
-      rw [Finsupp.tsub_apply, hDval, Finsupp.single_apply]
+      rw [Finsupp.tsub_apply, hDval, Finsupp.single_apply]; simp only [eq_comm (a := j)]
     have hR : (Finsupp.equivFunOnFinite.symm (shiftedExps (n + 1) (bpd i hleg).parts)) j
         = (if j = i then bpμ.parts j - 1 else bpμ.parts j) + (n - j.val) := by
       rw [Finsupp.coe_equivFunOnFinite_symm, shiftedExps_val, hbpd_parts]
@@ -389,7 +391,7 @@ lemma res_charValue_sum (n : ℕ) (bpμ : BoundedPartition (n + 1) (n + 1)) (ν 
       have hij0 : i ≠ j0 := by rw [Ne, Fin.ext_iff]; omega
       have hdeq : (D - Finsupp.single i (1 : ℕ)) i = (D - Finsupp.single i (1 : ℕ)) j0 := by
         rw [Finsupp.tsub_apply, Finsupp.tsub_apply, hDval, hDval, Finsupp.single_apply,
-          Finsupp.single_apply, ite_eq_left rfl, ite_eq_right hij0, haieq]
+          Finsupp.single_apply, ite_eq_left rfl, ite_eq_right (Ne.symm hij0), haieq]
         omega
       exact coeff_zero_of_antisym_repeated (i := i) (j := j0) g hanti (D - Finsupp.single i (1 : ℕ))
         hij0 hdeq

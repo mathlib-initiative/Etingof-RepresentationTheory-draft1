@@ -358,7 +358,7 @@ lemma evenSum_halfVec_iff (s) : EvenSum (halfVec s) ↔ Even (numTrue s) := by
   have hz : (numTrue s : ℤ) = 2 * m + 4 := by
     have : (numTrue s : ℚ) = 2 * (m : ℚ) + 4 := by linarith [hm]
     exact_mod_cast this
-  exact (Int.even_coe_nat _).1 ⟨m + 2, by rw [hz]; ring⟩
+  exact (Int.even_natCast _).1 ⟨m + 2, by rw [hz]; ring⟩
 
 /-! ### Injectivity and disjointness of the two families -/
 

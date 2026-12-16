@@ -257,7 +257,7 @@ private lemma minor00_isRelPrime (n : ℕ) (ih' : Irreducible (det (genMatrix (n
           (1 : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ) := by
         ext i j
         simp [RingHom.mapMatrix_apply, Matrix.map_apply, submatrix_apply, genMatrix_apply,
-          MvPolynomial.eval_X, g₁, Fin.succAbove_zero, Fin.succ_inj, one_apply]
+          MvPolynomial.eval_X, g₁, Fin.succAbove_zero, Fin.succ_inj, Matrix.one_apply]
       rw [this, det_one]
     -- eval g₂ gives 0 (first row is all zeros)
     have hev0 : MvPolynomial.eval g₂
@@ -331,5 +331,5 @@ theorem Etingof.Lemma4_10_3 (n : ℕ) (hn : 0 < n) :
       -- Prove via det_succ_row_zero
       rw [det_succ_row_zero, Fin.sum_univ_succ]
       simp only [genMatrix_apply, Fin.val_zero, pow_zero, one_mul]
-      congr 1
-      · ring
+      refine congrArg₂ (· + ·) (by ring) ?_
+      exact Finset.sum_congr rfl fun j _ => by rw [Fin.val_succ, pow_succ]

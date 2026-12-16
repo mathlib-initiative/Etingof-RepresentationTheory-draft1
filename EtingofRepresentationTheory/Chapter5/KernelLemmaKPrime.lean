@@ -97,7 +97,7 @@ noncomputable def quotDetRep (k : Type*) [CommRing k] (N : ℕ) :
     refine LinearMap.ext fun x => ?_
     obtain ⟨a, rfl⟩ := Submodule.Quotient.mk_surjective _ x
     rw [Submodule.mapQ_apply, map_mul]
-    simp only [Module.End.mul_apply, Submodule.mapQ_apply]
+    simp only [mul_apply_eq_comp, Submodule.mapQ_apply]
 
 @[simp] theorem quotDetRep_mk (g : Matrix.GeneralLinearGroup (Fin N) k)
     (f : MvPolynomial (Fin N × Fin N) k) :

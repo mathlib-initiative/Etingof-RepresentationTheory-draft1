@@ -46,7 +46,7 @@ theorem piMap_mul (f g : ∀ i, Module.End ℂ (W i)) :
     LinearMap.piMap f * LinearMap.piMap g
       = LinearMap.piMap (fun i => f i * g i) := by
   apply LinearMap.ext; intro v; funext j
-  simp only [Module.End.mul_apply, LinearMap.coe_piMap, Pi.map_apply]
+  simp only [mul_apply_eq_comp, LinearMap.coe_piMap, Pi.map_apply]
 
 /-- A power of a block-diagonal operator is the block-diagonal operator of the powers. -/
 theorem piMap_pow (f : ∀ i, Module.End ℂ (W i)) (k : ℕ) :
@@ -54,7 +54,7 @@ theorem piMap_pow (f : ∀ i, Module.End ℂ (W i)) (k : ℕ) :
   induction k with
   | zero =>
     apply LinearMap.ext; intro v; funext j
-    simp only [pow_zero, Module.End.one_apply, LinearMap.coe_piMap, Pi.map_apply]
+    simp only [pow_zero, one_apply_eq_self, LinearMap.coe_piMap, Pi.map_apply]
   | succ k ih =>
     rw [pow_succ, ih, piMap_mul]
     simp only [pow_succ]

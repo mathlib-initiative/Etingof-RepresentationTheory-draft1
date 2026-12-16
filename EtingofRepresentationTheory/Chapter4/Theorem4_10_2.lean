@@ -85,7 +85,7 @@ private lemma Algebra.norm_pi {ι : Type*} [Fintype ι] [DecidableEq ι]
     -- Build AlgEquiv for (∀ i : Option ι', A i) ≃ₐ[R] A none × (∀ i, A (some i))
     let e : (∀ i : Option ι', A i) ≃ₐ[R] A none × (∀ i, A (some i)) :=
       { RingEquiv.piOptionEquivProd with
-        commutes' := fun r => by
+        map_smul' := fun r x => by
           ext i
           · simp [RingEquiv.piOptionEquivProd, Equiv.piOptionEquivProd]
           · simp [RingEquiv.piOptionEquivProd, Equiv.piOptionEquivProd] }
@@ -447,7 +447,8 @@ private lemma genDet_irreducible (k' : Type*) [Field k'] (n : ℕ) (hn : 0 < n) 
                 (1 : Matrix (Fin (n + 1)) (Fin (n + 1)) k') := by
               ext i j
               simp only [RingHom.mapMatrix_apply, Matrix.map_apply, submatrix_apply,
-                hM_def, mvPolynomialX_apply, MvPolynomial.eval_X, Fin.succAbove_zero, one_apply]
+                hM_def, mvPolynomialX_apply, MvPolynomial.eval_X, Fin.succAbove_zero,
+                Matrix.one_apply]
               simp only [g₁, Fin.succ_inj]
             rw [this, det_one]
           have hev0 : MvPolynomial.eval g₂
@@ -567,13 +568,13 @@ lemma IrrepDecomp.blockPoly_totalDegree [NeZero (Nat.card G : k)]
           ext a b
           simp only [RingHom.mapMatrix_apply, Matrix.map_apply, of_apply,
             map_sum, map_mul, MvPolynomial.eval_C, MvPolynomial.eval_X,
-            one_apply]
+            Matrix.one_apply]
           simp only [mul_ite, mul_one, mul_zero, Finset.sum_ite_eq',
             Finset.mem_univ, ite_true]
           have : D.projRingHom i (MonoidAlgebra.of k G 1) = 1 := by
             have h1 : MonoidAlgebra.of k G (1 : G) = 1 := map_one _
             rw [h1, map_one]
-          rw [this]; simp [one_apply]
+          rw [this, Matrix.one_apply]
         rw [hmat, det_one]
       rw [h, map_zero] at heval; exact one_ne_zero heval.symm
     -- Step 4: combine
@@ -868,8 +869,8 @@ private lemma IrrepDecomp.n_eq_card_conjClasses [NeZero (Nat.card G : k)]
       | smul r b hb => rw [Algebra.mul_smul_comm, Algebra.smul_mul_assoc, hb]
     let fwd : ↥(Subalgebra.center k (MonoidAlgebra k G)) →ₗ[k] (ConjClasses G → k) :=
       { toFun := fun a C => (a : MonoidAlgebra k G) (Quotient.out C)
-        map_add' := fun _ _ => funext fun _ => Finsupp.add_apply _ _ _
-        map_smul' := fun _ _ => funext fun _ => Finsupp.smul_apply _ _ _ }
+        map_add' := fun _ _ => funext fun _ => _root_.add_apply _ _ _
+        map_smul' := fun _ _ => funext fun _ => _root_.smul_apply _ _ _ }
     let bwd : (ConjClasses G → k) →ₗ[k] ↥(Subalgebra.center k (MonoidAlgebra k G)) :=
       { toFun := fun f => ⟨MonoidAlgebra.ofCoeff (Finsupp.onFinset Finset.univ
             (fun g => f (ConjClasses.mk g)) (fun _ _ => Finset.mem_univ _)),

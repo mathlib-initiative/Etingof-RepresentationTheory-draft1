@@ -70,7 +70,7 @@ theorem coeff_alternant_mul_eq_alternating_sum (N : ℕ) (e : Fin N →₀ ℕ)
        else 0) := by
   -- Expand the determinant via Leibniz formula and distribute over f
   rw [Matrix.det_apply, Finset.sum_mul]
-  simp only [MvPolynomial.coeff_sum, smul_mul_assoc, MvPolynomial.coeff_smul]
+  simp only [MvPolynomial.coeff_sum, smul_mul_assoc, AddMonoidAlgebra.coeff_smul_apply]
   -- Each permutation term: ∏_j alternantMatrix(σ j, j) = monomial(vandermondeExps ∘ σ⁻¹) 1
   simp_rw [show ∀ σ : Equiv.Perm (Fin N), ∏ j, alternantMatrix N (vandermondeExps N) (σ j) j =
       monomial (Finsupp.equivFunOnFinite.symm (vandermondeExps N ∘ ⇑σ.symm)) 1 from fun σ => by

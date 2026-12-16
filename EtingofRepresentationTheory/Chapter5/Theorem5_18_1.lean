@@ -91,7 +91,7 @@ lemma endOfSimpleEquivAlgClosed_symm_smul_apply
     rw [Algebra.linearMap_apply, Algebra.algebraMap_eq_smul_one] at hrw
     exact hrw
   have := LinearMap.congr_fun hφ' v
-  simpa [LinearMap.smul_apply, Module.End.one_apply] using this
+  simpa [LinearMap.smul_apply, one_apply_eq_self] using this
 
 /-- Post-composition equivalence: an `A`-linear equivalence of the codomain
 induces a `k`-linear equivalence of hom-spaces. This works even when `A` is
@@ -112,7 +112,7 @@ noncomputable def homCongrRightOverSubring
   map_add' f g := by ext; simp
   map_smul' c f := by
     ext v
-    simp [LinearMap.smul_apply, LinearMap.comp_apply, LinearEquiv.coe_coe]
+    simp [LinearMap.smul_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
 
 /-- The curry equivalence: a map into a product of copies of `V` is the same
 as a product of maps into `V`. This is `k`-linear since `k` acts through
@@ -517,13 +517,13 @@ noncomputable def postCompCentralizerMonoidHom
   map_one' := by
     ext l v
     simp only [LinearMap.coe_mk, AddHom.coe_mk, LinearMap.comp_apply,
-      Module.End.one_apply]
+      one_apply_eq_self]
     change (centralizerToEndA k E A 1) (l v) = l v
     rw [map_one]; rfl
   map_mul' b₁ b₂ := by
     ext l v
     simp only [LinearMap.coe_mk, AddHom.coe_mk, LinearMap.comp_apply,
-      Module.End.mul_apply]
+      mul_apply_eq_comp]
     change (centralizerToEndA k E A (b₁ * b₂)) (l v) = _
     rw [map_mul]; rfl
 

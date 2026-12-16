@@ -168,7 +168,7 @@ theorem injective_iff_rows_linearIndependent (r n : ℕ)
         rw [apply_eq_sum]; simp [LinearMap.pi_apply]
       rw [LinearMap.comp_apply, this]
       have h0 := LinearMap.congr_fun (hc j) v
-      simpa [LinearMap.sum_apply, Module.End.mul_apply] using h0
+      simpa [LinearMap.sum_apply, mul_apply_eq_comp] using h0
     have := H _ hg
     intro i
     have := congrArg (fun g : V →ₗ[A] (Fin r → V) => LinearMap.proj i ∘ₗ g) this
@@ -181,7 +181,7 @@ theorem injective_iff_rows_linearIndependent (r n : ℕ)
       have hfg := LinearMap.congr_fun hg v
       have : (∑ i, homMatrixEquiv r n f i j * c i) v
           = ∑ i, homMatrixEquiv r n f i j (g v i) := by
-        simp [LinearMap.sum_apply, Module.End.mul_apply, hc]
+        simp [LinearMap.sum_apply, mul_apply_eq_comp, hc]
       rw [this, ← apply_eq_sum]
       simpa using congrFun hfg j
     have hc0 := H c hcsum

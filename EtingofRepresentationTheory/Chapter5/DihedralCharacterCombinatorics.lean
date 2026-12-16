@@ -96,7 +96,7 @@ theorem two_dvd_card_ne_of_involutive {α : Type*} [Fintype α] [DecidableEq α]
     2 ∣ Fintype.card {a // f a ≠ a} := by
   set e : Equiv.Perm α := Function.Involutive.toPerm f hf with he
   have he2 : e ^ 2 = 1 := by ext a; simp [he, pow_two, Equiv.Perm.mul_apply, hf a]
-  have hcard : Fintype.card {a // f a ≠ a} = e.support.card := by
+  have hcard : Fintype.card {a // f a ≠ a} = e.supportFinset.card := by
     rw [Fintype.card_subtype]; congr 1
   rw [hcard, ← Equiv.Perm.sum_cycleType]
   apply Multiset.dvd_sum

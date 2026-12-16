@@ -101,8 +101,7 @@ theorem isSemisimpleRing_of_traceForm_nondegenerate
   rw [hsymm]
   -- `y * x` lies in the (nilpotent) Jacobson radical, so it is a nilpotent element.
   have hyx : y * x ∈ Ring.jacobson A := (Ring.jacobson A).mul_mem_left y hx
-  obtain ⟨n, hn⟩ := IsArtinianRing.isNilpotent_jacobson_bot (R := A)
-  rw [Ideal.jacobson_bot] at hn
+  obtain ⟨n, hn⟩ := IsArtinianRing.isNilpotent_jacobson (R := A)
   have hnil : IsNilpotent (y * x) := by
     refine ⟨n, ?_⟩
     have hmem : (y * x) ^ n ∈ (Ring.jacobson A) ^ n := Ideal.pow_mem_pow hyx n
@@ -411,7 +410,7 @@ theorem tr_mulLeft_e (hv : B.IsOrthoᵢ v) (R : Finset (Fin N)) :
   · rw [ite_eq_right hR]
     refine Finset.sum_eq_zero (fun T _ => ?_)
     obtain ⟨c, hc⟩ := Submodule.mem_span_singleton.mp (e_mul_mem B v hv R T)
-    rw [← hc, ← cliffBasis_apply B v hv (R ∆ T), map_smul, Finsupp.smul_apply,
+    rw [← hc, ← cliffBasis_apply B v hv (R ∆ T), map_smul, smul_apply,
       Module.Basis.repr_self_apply, ite_eq_right, smul_zero]
     intro h
     exact hR (by rw [← Finset.bot_eq_empty]; exact symmDiff_eq_right.mp h)
@@ -493,7 +492,7 @@ theorem isSemisimpleRing_of_nondegenerate
   apply (cliffBasis B v hv).repr.injective
   rw [map_zero]
   ext T
-  rw [hcoord T, Finsupp.zero_apply]
+  rw [hcoord T, zero_apply]
 
 /-!
 ### The center of `Cl(V)` in the even nondegenerate case
@@ -654,7 +653,7 @@ theorem center_le_bot (hv : B.IsOrthoᵢ v) (hnd : B.Nondegenerate) (hN : Even N
     intro S hS
     obtain ⟨i, hodd⟩ : ∃ i, Odd (S.erase i).card := by
       rcases Nat.even_or_odd S.card with hpar | hpar
-      · obtain ⟨i, hi⟩ := Finset.nonempty_iff_ne_empty.mpr hS
+      · obtain ⟨i, hi⟩ := Finset.ne_empty_iff_nonempty.mp hS
         refine ⟨i, ?_⟩
         rw [Finset.card_erase_of_mem hi]
         obtain ⟨k, hk⟩ := hpar
@@ -758,7 +757,7 @@ theorem center_le_span_eUniv (hv : B.IsOrthoᵢ v) (hnd : B.Nondegenerate) :
     intro S hS hSu
     obtain ⟨i, hodd⟩ : ∃ i, Odd (S.erase i).card := by
       rcases Nat.even_or_odd S.card with hpar | hpar
-      · obtain ⟨i, hi⟩ := Finset.nonempty_iff_ne_empty.mpr hS
+      · obtain ⟨i, hi⟩ := Finset.ne_empty_iff_nonempty.mp hS
         refine ⟨i, ?_⟩
         rw [Finset.card_erase_of_mem hi]
         obtain ⟨k, hk⟩ := hpar
@@ -795,7 +794,7 @@ theorem finrank_center_odd (hv : B.IsOrthoᵢ v) (hnd : B.Nondegenerate) (hN : O
   set idx : Fin 2 → Finset (Fin N) := ![∅, Finset.univ] with hidx
   have hidxinj : Function.Injective idx := by
     intro a b hab
-    fin_cases a <;> fin_cases b <;> simp_all
+    fin_cases a <;> fin_cases b <;> first | rfl | exact absurd hab hne | exact absurd hab.symm hne
   set w : Fin 2 → CliffAlg B := fun i => e B v (idx i) with hwdef
   have hwli : LinearIndependent ℂ w := by
     have hb := ((cliffBasis B v hv).linearIndependent).comp idx hidxinj
@@ -968,7 +967,7 @@ theorem even_isMatrixAlgebra
   -- With one factor, `Cl(V) ≃ₐ M_{d 0}(ℂ) ≃ₐ End ℂ (Fin (d 0) → ℂ)`.
   set k := d default with hkdef
   let piU : P ≃ₐ[ℂ] Matrix (Fin k) (Fin k) ℂ :=
-    AlgEquiv.ofRingEquiv (f := RingEquiv.piUnique fun i : Fin 1 =>
+    AlgEquiv.ofCommutes (e := RingEquiv.piUnique fun i : Fin 1 =>
       Matrix (Fin (d i)) (Fin (d i)) ℂ) (fun r => rfl)
   let mEnd : Matrix (Fin k) (Fin k) ℂ ≃ₐ[ℂ] Module.End ℂ (Fin k → ℂ) :=
     LinearMap.toMatrixAlgEquiv'.symm
@@ -1176,7 +1175,7 @@ theorem odd_isSumMatrixAlgebra
   have hidxinj : Function.Injective
       (![(∅ : Finset (Fin (Module.finrank ℂ V))), Finset.univ]) := by
     intro x y hxy
-    fin_cases x <;> fin_cases y <;> simp_all
+    fin_cases x <;> fin_cases y <;> first | rfl | exact absurd hxy hne | exact absurd hxy.symm hne
   have hli : LinearIndependent ℂ ![(1 : CliffAlg B), e B v Finset.univ] := by
     have hcomp : ![(1 : CliffAlg B), e B v Finset.univ]
         = ⇑(cliffBasis B v hv) ∘ ![(∅ : Finset (Fin (Module.finrank ℂ V))), Finset.univ] := by
@@ -1302,7 +1301,7 @@ theorem odd_isSumMatrixAlgebra
   have hmap : Submodule.map (ψ.toLinearEquiv : P →ₗ[ℂ] P) I0 = I1 := by
     rw [hI0, hI1]
     ext y
-    simp only [Submodule.mem_map, LinearMap.mem_range, LinearEquiv.coe_coe,
+    simp only [Submodule.mem_map, LinearMap.mem_range, LinearEquiv.coe_toLinearMap,
       AlgEquiv.coe_toLinearEquiv, LinearMap.mulLeft_apply]
     constructor
     · rintro ⟨x, ⟨q, rfl⟩, rfl⟩
@@ -1332,7 +1331,7 @@ theorem odd_isSumMatrixAlgebra
   have hd1k : d 1 = 2 ^ n := by rw [← hd01]; exact hk
   -- Assemble `P ≃ₐ M_{2ⁿ}(ℂ) × M_{2ⁿ}(ℂ) ≃ₐ End(S) × End(S)`.
   let pf2 : P ≃ₐ[ℂ] Matrix (Fin (d 0)) (Fin (d 0)) ℂ × Matrix (Fin (d 1)) (Fin (d 1)) ℂ :=
-    AlgEquiv.ofRingEquiv (f := RingEquiv.piFinTwo
+    AlgEquiv.ofCommutes (e := RingEquiv.piFinTwo
       (fun i : Fin 2 => Matrix (Fin (d i)) (Fin (d i)) ℂ)) (fun _ => rfl)
   let r0 : Matrix (Fin (d 0)) (Fin (d 0)) ℂ ≃ₐ[ℂ] Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ :=
     Matrix.reindexAlgEquiv ℂ ℂ (finCongr hk)

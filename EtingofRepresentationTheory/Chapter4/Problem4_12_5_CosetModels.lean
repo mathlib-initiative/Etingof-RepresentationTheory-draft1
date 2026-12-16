@@ -152,8 +152,8 @@ def quotStabToFin : (A5 ⧸ stabSub act i₀) → Fin N := fun x =>
 
 lemma quotStabToFin_injective : Function.Injective (quotStabToFin act i₀) := by
   intro x y h
-  induction x using Quotient.inductionOn' with | _ a =>
-  induction y using Quotient.inductionOn' with | _ b =>
+  induction x using Quotient.inductionOn with | _ a =>
+  induction y using Quotient.inductionOn with | _ b =>
   have h' : act a i₀ = act b i₀ := h
   refine QuotientGroup.eq.mpr ?_
   change act (a⁻¹ * b) i₀ = i₀
@@ -179,7 +179,7 @@ def quotStabEquivFin (htrans : ∀ j : Fin N, ∃ x : A5, act x i₀ = j) :
 lemma quotStabEquivFin_smul (htrans : ∀ j : Fin N, ∃ x : A5, act x i₀ = j)
     (g : A5) (x : A5 ⧸ stabSub act i₀) :
     quotStabEquivFin act i₀ htrans (g • x) = act g (quotStabEquivFin act i₀ htrans x) := by
-  induction x using Quotient.inductionOn' with | _ a =>
+  induction x using Quotient.inductionOn with | _ a =>
   change act (g * a) i₀ = act g (act a i₀)
   rw [map_mul, Equiv.Perm.mul_apply]
 
@@ -213,11 +213,11 @@ def quotientEquivOfConjSubgroup {H₁ H₂ : Subgroup A5} (c : A5)
     rw [show (a * c)⁻¹ * (b * c) = c⁻¹ * (a⁻¹ * b) * c by group]
     exact hmem
   left_inv x := by
-    induction x using Quotient.inductionOn' with | _ a =>
+    induction x using Quotient.inductionOn with | _ a =>
     change ((a * c⁻¹ * c : A5) : A5 ⧸ H₁) = (a : A5 ⧸ H₁)
     rw [inv_mul_cancel_right]
   right_inv x := by
-    induction x using Quotient.inductionOn' with | _ a =>
+    induction x using Quotient.inductionOn with | _ a =>
     change ((a * c * c⁻¹ : A5) : A5 ⧸ H₂) = (a : A5 ⧸ H₂)
     rw [mul_inv_cancel_right]
 
@@ -228,7 +228,7 @@ def quotientEquivOfConjSubgroup {H₁ H₂ : Subgroup A5} (c : A5)
 lemma quotientEquivOfConjSubgroup_smul {H₁ H₂ : Subgroup A5} (c : A5)
     (hc : ∀ y : A5, y ∈ H₂ ↔ c⁻¹ * y * c ∈ H₁) (g : A5) (x : A5 ⧸ H₁) :
     quotientEquivOfConjSubgroup c hc (g • x) = g • quotientEquivOfConjSubgroup c hc x := by
-  induction x using Quotient.inductionOn' with | _ a =>
+  induction x using Quotient.inductionOn with | _ a =>
   change ((g * a * c⁻¹ : A5) : A5 ⧸ H₂) = ((g * (a * c⁻¹) : A5) : A5 ⧸ H₂)
   rw [mul_assoc]
 

@@ -101,6 +101,8 @@ private lemma monoidHom_mul_inv_eq_one {A : Type} [Monoid A] (α β : A →* ℂ
     simp
 
 open Classical in
+set_option maxHeartbeats 400000 in
+-- The assembled classification proof elaborates many FDRep isomorphisms in one declaration.
 /-- Exercise 5.27.3. Given the semidirect-product setup of Theorem 5.27.1 (the dual `G`-action
 `dualSmul` on `Â`, the stabilizer subgroups `stab χ`, the construction `V χ U`, and the transport
 map `transport`) together with the character formula **(iv)**, the classification properties
@@ -921,7 +923,7 @@ theorem Exercise5_27_3
     -- Within the orbit: `g ∈ stab (χω ω)`, and `transport g χ χ` is a self-conjugation, so
     -- `transport g χ χ hg (colU i) ≅ colU i`; hence `colU i' ≅ colU i` and `i' = i`.
     have hg_mem : g ∈ stab (χω ω) := (_hstab (χω ω) g).mpr hg
-    set ge : ↥(stab (χω ω)) := ⟨g, hg_mem⟩ with hge
+    obtain ⟨ge, hge⟩ : ∃ ge : ↥(stab (χω ω)), ge = ⟨g, hg_mem⟩ := ⟨_, rfl⟩
     have hchar : ∀ s : ↥(stab (χω ω)),
         (transport g (χω ω) (χω ω) hg ((Dω ω).columnFDRep i)).character s
           = ((Dω ω).columnFDRep i).character s := by

@@ -72,7 +72,7 @@ theorem Etingof.mem_Definition5_8_1_functionSpace
     (ρ : Representation ℂ H V) (f : G → V) :
     f ∈ Representation.coindV H.subtype ρ ↔
       ∀ (h : H) (x : G), f (h * x) = ρ h (f x) :=
-  Representation.mem_coindV H.subtype ρ f
+  Representation.mem_coindV
 
 /-- Membership in the function-space model is exactly the covariance equation from the book. -/
 theorem Etingof.Definition5_8_1_functionSpace_condition

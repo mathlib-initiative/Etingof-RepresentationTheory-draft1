@@ -105,7 +105,7 @@ theorem Etingof.Theorem5_4_3
           S.card_eq_multiplicity]
       exact one_lt_pow₀ hs.one_lt hfact_pos.ne'
     -- Z(S) is nontrivial (S is a p-group)
-    have := IsPGroup.center_nontrivial S.isPGroup'
+    have := IsPGroup.center_nontrivial S.isPGroup
     -- Pick g ∈ Z(S), g ≠ 1
     obtain ⟨⟨⟨g_sub, hg_mem⟩, hg_center⟩, hg_ne⟩ := exists_ne (1 : Subgroup.center S.1)
     set g : H := g_sub

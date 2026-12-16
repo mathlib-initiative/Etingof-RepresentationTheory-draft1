@@ -128,7 +128,7 @@ theorem principalSeries_character_apply [Fintype (GaloisField p n)]
     change ((Etingof.GL2.psEquiv p n chi1 chi2).symm (Pi.single i 1) : GL2 p n → ℂ)
       (Etingof.GL2.cosetRep p n i * g) = _
     rw [Etingof.GL2.psEquiv_symm_apply]
-  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe] at hval ⊢
+  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap] at hval ⊢
   rw [hval, Etingof.GL2.mkCovariantFun, Pi.single_apply]
   by_cases h : Etingof.GL2.cosetIndex p n (Etingof.GL2.cosetRep p n i * g) = i <;> simp [h]
 

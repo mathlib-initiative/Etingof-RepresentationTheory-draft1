@@ -25,15 +25,17 @@ theorem hyperbolicQ_separatingLeft (n : ℕ) :
   · apply LinearMap.ext
     intro v
     have h := hx (0, v)
-    simpa [hyperbolicQ, QuadraticMap.associated_apply,
-      QuadraticForm.dualProd, LinearMap.dualProd] using h
+    simp only [QuadraticMap.associated_apply, Module.End.smul_def,
+      QuadraticMap.half_moduleEnd_apply_eq_half_smul] at h
+    simpa [hyperbolicQ, QuadraticForm.dualProd, LinearMap.dualProd] using h
   · apply funext
     intro i
     let g : Module.Dual ℂ (Fin n → ℂ) :=
       LinearMap.proj i
     have h := hx (g, 0)
-    simpa [g, hyperbolicQ, QuadraticMap.associated_apply,
-      QuadraticForm.dualProd, LinearMap.dualProd] using h
+    simp only [QuadraticMap.associated_apply, Module.End.smul_def,
+      QuadraticMap.half_moduleEnd_apply_eq_half_smul] at h
+    simpa [g, hyperbolicQ, QuadraticForm.dualProd, LinearMap.dualProd] using h
 
 /-- A noncanonical isometry from an arbitrary nondegenerate even-dimensional
 complex quadratic space to the standard hyperbolic space. -/
@@ -164,9 +166,9 @@ theorem evenSpinA_pair_evenSpinB
         if i = j then (2 : ℂ)⁻¹ else 0 := by
   rw [evenSpinIsometry_pairing B hsymm hnd n hdim]
   simp only [evenSpinA, evenSpinB,
-    QuadraticMap.IsometryEquiv.apply_symm_apply]
-  simp [evenSpinStandardVector, evenSpinStandardCovector,
-    hyperbolicQ, QuadraticMap.associated_apply, QuadraticForm.dualProd]
+    QuadraticMap.IsometryEquiv.apply_symm_apply, QuadraticMap.associated_apply,
+    Module.End.smul_def, QuadraticMap.half_moduleEnd_apply_eq_half_smul]
+  simp [evenSpinStandardVector, evenSpinStandardCovector, hyperbolicQ, QuadraticForm.dualProd]
 
 /-- The explicit spinor representation transported to `(V, B)`. -/
 noncomputable def evenSpinRep

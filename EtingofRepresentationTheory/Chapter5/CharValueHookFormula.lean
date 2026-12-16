@@ -384,7 +384,7 @@ private lemma coeff_sum_X_pow_eq_multinomial (N n : ℕ) (γ : Fin N → ℕ)
           = MvPolynomial.C ((Nat.multinomial Finset.univ k : ℚ)) from
         (map_natCast MvPolynomial.C _).symm,
       MvPolynomial.coeff_C_mul, prod_X_pow_eq_monomial', MvPolynomial.coeff_monomial,
-      ite_eq_right (fun h => hkne (Finsupp.equivFunOnFinite.symm.injective h)), mul_zero]
+      ite_eq_right (fun h => hkne (Finsupp.equivFunOnFinite.symm.injective h.symm)), mul_zero]
   · intro hmem
     exact absurd (Finset.mem_piAntidiag.mpr ⟨hγ, fun i _ => Finset.mem_univ i⟩) hmem
 
@@ -474,7 +474,7 @@ theorem charValue_trivialCycleType_eq_descPochhammer_det
   refine Finset.sum_congr rfl (fun σ _ => ?_)
   rw [smul_mul_assoc]
   change AddMonoidAlgebra.coeff ((Equiv.Perm.sign σ : ℚ) • _) _ = _
-  rw [MvPolynomial.coeff_smul, MvPolynomial.coeff_monomial_mul', one_mul,
+  rw [AddMonoidAlgebra.coeff_smul_apply, MvPolynomial.coeff_monomial_mul', one_mul,
       mul_smul_comm]
   congr 1
   by_cases H : ∀ i, e (σ.symm i) ≤ β i

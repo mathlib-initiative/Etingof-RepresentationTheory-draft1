@@ -234,7 +234,7 @@ private lemma deriv_mul_polyMulX :
   apply LinearMap.ext; intro p
   change Polynomial.derivative (polyMulX k p) =
     polyMulX k (Polynomial.derivative p) + (1 : Module.End k (Polynomial k)) p
-  simp only [polyMulX_apply, Module.End.one_apply]
+  simp only [polyMulX_apply, one_apply_eq_self]
   rw [Polynomial.derivative_mul, Polynomial.derivative_X, one_mul, add_comm]
 
 /-- Generator assignment: `x ↦ (X * ·)`, `y ↦ d/dX`. -/
@@ -279,14 +279,14 @@ private lemma polyMulX_pow_apply (i : ℕ) (p : Polynomial k) :
   induction i generalizing p with
   | zero => simp
   | succ n ih =>
-    rw [pow_succ, Module.End.mul_apply, ih, polyMulX_apply, ← mul_assoc, ← pow_succ]
+    rw [pow_succ, mul_apply_eq_comp, ih, polyMulX_apply, ← mul_assoc, ← pow_succ]
 
 /-- Key computation: `ρ(xⁱyʲ)(X^n) = n.descFactorial(j) * X^(i + (n - j))`. -/
 private lemma polyRep_monomial_apply (i j n : ℕ) :
     polyRep k (WeylAlgebra.monomial k i j) (Polynomial.X ^ n) =
     Polynomial.C (↑(n.descFactorial j) : k) * Polynomial.X ^ (i + (n - j)) := by
   simp only [WeylAlgebra.monomial, map_mul, map_pow, polyRep_x, polyRep_y]
-  rw [Module.End.mul_apply, Module.End.pow_apply (Polynomial.derivative (R := k)) j,
+  rw [mul_apply_eq_comp, pow_apply_eq_iterate (Polynomial.derivative (R := k)) j,
     Polynomial.iterate_derivative_X_pow_eq_C_mul, polyMulX_pow_apply]
   ring
 
@@ -331,16 +331,16 @@ private lemma polyImage_linearIndep [CharZero k] [NoZeroDivisors k] :
         g r • (polyRep k (WeylAlgebra.monomial k r.1 r.2) (Polynomial.X ^ n)) := by
       intro r
       rw [Algebra.smul_def, map_mul, AlgHom.commutes]
-      simp [Module.End.mul_apply, Algebra.smul_def]
+      simp [mul_apply_eq_comp, Algebra.smul_def]
     rw [map_sum] at h1
     simp only [LinearMap.coe_sum, Finset.sum_apply] at h1
     simp_rw [h2] at h1
     -- Extract coeff m from the polynomial equation
     have hc : (∑ r ∈ s, g r •
         (polyRep k (WeylAlgebra.monomial k r.1 r.2) (Polynomial.X ^ n))).coeff m = 0 :=
-      congr_arg (Polynomial.coeff · m) h1
+      congr_arg (fun p : Polynomial _ => p.coeff m) h1
     rw [Polynomial.finsetSum_coeff] at hc
-    simp only [Polynomial.coeff_smul, smul_eq_mul] at hc
+    simp only [AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul] at hc
     exact hc
   -- Key claim by strong induction on j
   suffices key : ∀ j i, (i, j) ∈ s → g (i, j) = 0 by
@@ -446,7 +446,7 @@ theorem WeylAlgebra.polyRep_y_pow_eq_zero (p : ℕ) [Fact p.Prime] [CharP k p] :
   rw [map_pow, polyRep_y]
   apply LinearMap.ext
   intro Q
-  rw [Module.End.pow_apply, LinearMap.zero_apply]
+  rw [pow_apply_eq_iterate, LinearMap.zero_apply]
   exact iterate_derivative_eq_zero_of_charP k p Q
 
 /-- **Proposition 2.7.1 (i)**: The standard monomials `{xⁱyʲ : i, j ≥ 0}` form a basis

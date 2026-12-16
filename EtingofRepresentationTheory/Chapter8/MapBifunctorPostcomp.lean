@@ -103,7 +103,7 @@ noncomputable def postcompX (j : J) :
 @[simp]
 lemma postcompX_inv (j : J) :
     (postcompX (c := c) K₁ K₂ F G j).inv = Limits.sigmaComparison G (postcompFam (c := c) K₁ K₂ F j) :=
-  PreservesCoproduct.inv_hom G _
+  PreservesCoproduct.iso_inv G _
 
 /-- Summand compatibility (inverse form): the `j`-summand inclusion of the postcomposed total
 complex, followed by `(postcompX j).inv`, is `G` applied to the corresponding inclusion. -/

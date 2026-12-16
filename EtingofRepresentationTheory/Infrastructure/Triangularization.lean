@@ -118,7 +118,7 @@ theorem exists_basis_blockTriangular_of_splits_minpoly (k : Type u) [Field k] :
         intro n
         induction n with
         | zero => intro x; simp
-        | succ n ihn => intro x; simp only [pow_succ, Module.End.mul_apply, hstep, ihn]
+        | succ n ihn => intro x; simp only [pow_succ, mul_apply_eq_comp, hstep, ihn]
       have haeval : ∀ (q : k[X]) (x : V),
           (Polynomial.aeval A' q) (S.mkQ x) = S.mkQ ((Polynomial.aeval A q) x) := by
         intro q
@@ -127,7 +127,7 @@ theorem exists_basis_blockTriangular_of_splits_minpoly (k : Type u) [Field k] :
         | monomial n a =>
             intro x
             simp only [Polynomial.aeval_monomial, Module.algebraMap_end_eq_smul_id,
-              Module.End.mul_apply, LinearMap.smul_apply, LinearMap.id_coe, id_eq, hpow, map_smul]
+              mul_apply_eq_comp, LinearMap.smul_apply, LinearMap.id_coe, id_eq, hpow, map_smul]
       have hA'zero : Polynomial.aeval A' (minpoly k A) = 0 := by
         refine LinearMap.ext fun w => ?_
         obtain ⟨x, rfl⟩ := S.mkQ_surjective w

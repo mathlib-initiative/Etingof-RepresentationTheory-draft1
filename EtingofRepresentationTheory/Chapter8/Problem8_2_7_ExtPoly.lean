@@ -38,6 +38,10 @@ entry at `f ≠ 0`, `g = 0` breaks the pattern: `Hom(k[x] ⧸ (f), k[x]) = 0` wh
 
 universe u
 
+-- Under Mathlib v4.37 the project-wide `respectTransparency false` makes the `k[X]` PID
+-- instance search time out; this file elaborates with it on.
+set_option backward.isDefEq.respectTransparency true
+
 namespace Etingof
 
 open CategoryTheory Limits Polynomial

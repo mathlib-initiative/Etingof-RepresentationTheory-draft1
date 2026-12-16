@@ -134,7 +134,7 @@ theorem polyLeftRep_commute_polyRightRep (g h : Matrix.GeneralLinearGroup (Fin N
       = polyRightRep k N h * polyLeftRep k N g := by
     apply LinearMap.ext
     intro f
-    rw [Module.End.mul_apply, Module.End.mul_apply, polyLeftRep_apply,
+    rw [mul_apply_eq_comp, mul_apply_eq_comp, polyLeftRep_apply,
       polyRightRep_apply, polyRightRep_apply, polyLeftRep_apply]
     have h2 := AlgHom.congr_fun (lTransAlgHom_comp_rTransAlgHom (↑g) (↑h)) f
     rw [AlgHom.comp_apply, AlgHom.comp_apply] at h2

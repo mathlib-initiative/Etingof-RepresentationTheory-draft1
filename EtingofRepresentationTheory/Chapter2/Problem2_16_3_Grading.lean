@@ -87,13 +87,14 @@ noncomputable def scaleHom :
 
 /-- The `k`-linear functional picking out the coefficient of the monomial `degMon p`. -/
 noncomputable def coeffAt (p : ℕ × ℕ) : degAlg k →ₗ[k] k :=
-  Finsupp.lapply p ∘ₗ (AddMonoidAlgebra.coeffLinearEquiv k).toLinearMap
+  FunLike.evalLinearMap k (ℕ × ℕ →₀ k) p ∘ₗ (AddMonoidAlgebra.coeffLinearEquiv k).toLinearMap
 
 /-- Coefficient or grading formula for `coeffAt_degMon`. -/
 theorem coeffAt_degMon (p q : ℕ × ℕ) :
     coeffAt k p (degMon k q) = if q = p then 1 else 0 := by
   classical
-  simp [coeffAt, degMon, AddMonoidAlgebra.coeffLinearEquiv_apply, Finsupp.single_apply]
+  simp [coeffAt, degMon, AddMonoidAlgebra.coeffLinearEquiv_apply, Finsupp.single_apply,
+    FunLike.evalLinearMap_apply, eq_comm]
 
 /-- Coefficient extraction on `degAlg k ⊗[k] FreeLieAlgebra k (Fin 2)`. -/
 noncomputable def tCoeff (p : ℕ × ℕ) :

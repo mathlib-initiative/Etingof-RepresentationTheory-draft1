@@ -238,7 +238,7 @@ private theorem koszulSES_shortExact {R : Type u} [CommRing R]
           ((ModuleCat.restrictScalars.{u} (Polynomial.C (R := R))).obj
             (ModuleCat.of (Polynomial R) (Polynomial R))).isModule
         simp only [coordMapCH, TensorProduct.lift.tmul, LinearMap.coe_mk,
-          AddHom.coe_mk, Finsupp.mapRange_apply, Finsupp.sub_apply]
+          AddHom.coe_mk, Finsupp.mapRange_apply, sub_apply]
         erw [TensorProduct.lift.tmul, TensorProduct.lift.tmul]
         simp only [LinearMap.coe_mk, AddHom.coe_mk, Finsupp.mapRange_apply]
         -- Goal: (X • p).toFinsupp(k+1) • m - p.toFinsupp(k+1) • xAct(m)
@@ -250,10 +250,10 @@ private theorem koszulSES_shortExact {R : Type u} [CommRing R]
         · -- xAct(r • m) = r • xAct(m) by map_smul
           exact (map_smul (xActionAsRLinear M).hom _ _).symm
       · intro s₁ s₂ ih₁ ih₂
-        simp only [map_add, Finsupp.add_apply] at ih₁ ih₂ ⊢
+        simp only [map_add, add_apply] at ih₁ ih₂ ⊢
         simp only [ih₁, ih₂]; abel
     have h1 := hshift_gen t
-    simp only [hdt, map_zero, Finsupp.zero_apply] at h1
+    simp only [hdt, map_zero, zero_apply] at h1
     -- h1 : 0 = f k - xAct(f(k+1))
     exact sub_eq_zero.mp h1.symm
   -- Prove epi (surjectivity of ε')
@@ -298,7 +298,7 @@ private theorem koszulSES_shortExact {R : Type u} [CommRing R]
         ((ModuleCat.restrictScalars.{u} (Polynomial.C (R := R))).obj
           (ModuleCat.of (Polynomial R) (Polynomial R))).isModule
       simp only [coordMapCH, TensorProduct.lift.tmul, LinearMap.coe_mk,
-        AddHom.coe_mk, Finsupp.mapRange_apply, Finsupp.sub_apply]
+        AddHom.coe_mk, Finsupp.mapRange_apply, sub_apply]
       erw [TensorProduct.lift.tmul, TensorProduct.lift.tmul]
       simp only [LinearMap.coe_mk, AddHom.coe_mk, Finsupp.mapRange_apply]
       congr 1
@@ -306,7 +306,7 @@ private theorem koszulSES_shortExact {R : Type u} [CommRing R]
         exact Polynomial.coeff_X_mul (show Polynomial R from p) k
       · exact (map_smul xAct _ _).symm
     · intro s₁ s₂ ih₁ ih₂
-      simp only [map_add, Finsupp.add_apply] at ih₁ ih₂ ⊢
+      simp only [map_add, add_apply] at ih₁ ih₂ ⊢
       simp only [ih₁, ih₂]; abel
   -- Index-0 relation: coordMapCH(d'(s))(0) = -xAct(coordMapCH(s)(0))
   have hshift_zero : ∀ (s : ↑FGM'),
@@ -331,18 +331,18 @@ private theorem koszulSES_shortExact {R : Type u} [CommRing R]
         ((ModuleCat.restrictScalars.{u} (Polynomial.C (R := R))).obj
           (ModuleCat.of (Polynomial R) (Polynomial R))).isModule
       simp only [coordMapCH, TensorProduct.lift.tmul, LinearMap.coe_mk,
-        AddHom.coe_mk, Finsupp.mapRange_apply, Finsupp.sub_apply]
+        AddHom.coe_mk, Finsupp.mapRange_apply, sub_apply]
       erw [TensorProduct.lift.tmul, TensorProduct.lift.tmul]
       simp only [LinearMap.coe_mk, AddHom.coe_mk, Finsupp.mapRange_apply]
       -- LHS: (X • p).toFinsupp 0 • m - p.toFinsupp 0 • xAct(m)
       -- (X • p).toFinsupp 0 = coeff(X * p, 0) = 0
-      have h_zero : ((Polynomial.X : Polynomial R) • (p : _)).toFinsupp.coeff 0 = 0 := by
-        change Polynomial.coeff ((Polynomial.X : Polynomial R) * (show Polynomial R from p)) 0 = _
+      have h_zero : ((Polynomial.X : Polynomial R) • (p : _)).coeff 0 = 0 := by
+        change ((Polynomial.X : Polynomial R) * (show Polynomial R from p)).coeff 0 = _
         exact Polynomial.coeff_X_mul_zero _
       rw [h_zero, zero_smul, zero_sub, neg_inj]
       exact (map_smul xAct _ _).symm
     · intro s₁ s₂ ih₁ ih₂
-      simp only [map_add, Finsupp.add_apply, map_add, neg_add] at ih₁ ih₂ ⊢
+      simp only [map_add, add_apply, map_add, neg_add] at ih₁ ih₂ ⊢
       rw [ih₁, ih₂]
   -- Construct g: g(k) = Σ_{j≥0} xAct^j(f(k+1+j)), a finite sum since f has finite support
   -- This satisfies g(k) = f(k+1) + xAct(g(k+1))
@@ -536,9 +536,9 @@ killed by x (since x acts as 0 on R), hence zero, contradicting surjectivity. -/
 private theorem Polynomial.X_mul_eq_zero {R : Type u} [CommRing R] {p : R[X]} (h : X * p = 0) :
     p = 0 := by
   ext n
-  have h1 := congr_arg (Polynomial.coeff · (n + 1)) h
+  have h1 := congr_arg (fun q : R[X] => q.coeff (n + 1)) h
   simp only [coeff_X_mul, coeff_zero] at h1
-  exact h1
+  simpa using h1
 
 /-- The polynomial ring over a nontrivial commutative ring has global dimension ≥ 1.
 Equivalently, it is not semisimple: the augmentation module is not projective. -/
@@ -621,7 +621,7 @@ private theorem polynomial_X_mul_mono_extendScalars (R : Type u) [CommRing R]
   -- divX(C(r) * q) = C(r) * divX(q) for q : R[X], cast to S'
   have divX_C_mul : ∀ (r : R) (q : Polynomial R),
       Polynomial.divX (Polynomial.C r * q) = Polynomial.C r * Polynomial.divX q := by
-    intro r q; apply Polynomial.ext; intro n
+    intro r q; ext n
     simp [Polynomial.coeff_divX, Polynomial.coeff_C_mul]
   let g : TensorProduct R (S' : Type u) (M : Type u) →ₗ[R]
       TensorProduct R (S' : Type u) (M : Type u) :=

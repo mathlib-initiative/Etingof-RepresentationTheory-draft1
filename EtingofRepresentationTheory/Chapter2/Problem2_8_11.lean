@@ -138,7 +138,7 @@ free algebra. -/
 noncomputable def freeAlgebraDegreePiece (k : Type*) [Field k] (m n : ℕ) :
     Submodule k (MonoidAlgebra k (FreeMonoid (Fin m))) :=
   Submodule.map (MonoidAlgebra.coeffLinearEquiv k).symm.toLinearMap
-    (Finsupp.supported k k {w : FreeMonoid (Fin m) | w.length = n})
+    (Finsupp.supported k k {w : FreeMonoid (Fin m) | w.toList.length = n})
 
 /-- **(b)** The number of words of length `n` in `m` letters is `mⁿ`; this is the dimension of the
 length-`n` graded piece of the free algebra `k⟨x₁,…,x_m⟩` (whose basis is the set of words).
@@ -156,18 +156,20 @@ theorem card_words_length (m n : ℕ) :
 `k⟨x₁,…,x_m⟩` is `freeAlgebraDegreePiece`, and its dimension is `mⁿ`. -/
 theorem finrank_freeAlgebra_degreePiece (k : Type*) [Field k] (m n : ℕ) :
     Module.finrank k (freeAlgebraDegreePiece k m n) = m ^ n := by
-  let b : Module.Basis {w : FreeMonoid (Fin m) // w.length = n} k
+  let b : Module.Basis {w : FreeMonoid (Fin m) // w.toList.length = n} k
       (freeAlgebraDegreePiece k m n) :=
     (Finsupp.basisSingleOne.map
       (Finsupp.supportedEquivFinsupp (R := k)
-        {w : FreeMonoid (Fin m) | w.length = n}).symm).map
+        {w : FreeMonoid (Fin m) | w.toList.length = n}).symm).map
       ((MonoidAlgebra.coeffLinearEquiv k).symm.submoduleMap
-        (Finsupp.supported k k {w : FreeMonoid (Fin m) | w.length = n}))
+        (Finsupp.supported k k {w : FreeMonoid (Fin m) | w.toList.length = n}))
   calc
     Module.finrank k (freeAlgebraDegreePiece k m n) =
-        Nat.card {w : FreeMonoid (Fin m) // w.length = n} :=
+        Nat.card {w : FreeMonoid (Fin m) // w.toList.length = n} :=
       Module.finrank_eq_nat_card_basis b
-    _ = m ^ n := card_words_length m n
+    _ = m ^ n := by
+      rw [← card_words_length m n]
+      exact Nat.card_congr (FreeMonoid.toListEquiv.subtypeEquiv fun _ => Iff.rfl)
 
 /-- **(b)**, generating-function form: the Hilbert series of `k⟨x₁,…,x_m⟩` is `1/(1-mt)`,
 expressed as the power-series identity `(1 - m·t) · h_A = 1`. -/

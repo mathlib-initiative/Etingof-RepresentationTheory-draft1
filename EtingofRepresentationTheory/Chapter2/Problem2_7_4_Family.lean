@@ -147,7 +147,7 @@ theorem famRel (α c : k) :
     Ylin k p c * Xlin k p α = Xlin k p α * Ylin k p c + 1 := by
   refine LinearMap.ext fun f => ?_
   funext j
-  simp only [Module.End.mul_apply, LinearMap.add_apply, Module.End.one_apply, Pi.add_apply,
+  simp only [mul_apply_eq_comp, LinearMap.add_apply, one_apply_eq_self, Pi.add_apply,
     Xlin_apply, Ylin_apply, add_sub_cancel_right]
   have hX : wY k p j * wX k p α (j + 1) = wY k p j := wY_mul_wX_succ k p α j
   have hY : wX k p α j * wY k p (j - 1) = wY k p (j - 1) := wX_mul_wY_pred k p α j
@@ -230,7 +230,7 @@ private theorem Xlin_pow_apply (α : k) (m : ℕ) (f : Fin p → k) (j : Fin p) 
           = wX k p α ((j - 1) - (t : Fin p)))]
       simp only [Nat.cast_zero, sub_zero]
       ring
-    rw [pow_succ', Module.End.mul_apply, Xlin_apply, ih (j - 1), hprod, hshift m]
+    rw [pow_succ', mul_apply_eq_comp, Xlin_apply, ih (j - 1), hprod, hshift m]
     ring
 
 omit [CharP k p] in
@@ -240,7 +240,7 @@ theorem Xlin_pow_char (α : k) : Xlin k p α ^ p = α • 1 := by
   funext j
   rw [Xlin_pow_apply]
   have hself : j - ((p : ℕ) : Fin p) = j := by simp
-  rw [hself, LinearMap.smul_apply, Module.End.one_apply, Pi.smul_apply, smul_eq_mul]
+  rw [hself, LinearMap.smul_apply, one_apply_eq_self, Pi.smul_apply, smul_eq_mul]
   congr 1
   have hsingle : ∀ t ∈ range p, t ≠ (j : ℕ) → wX k p α (j - (t : Fin p)) = 1 := by
     intro t ht hne
@@ -271,7 +271,7 @@ private theorem Ylin_zero_pow_apply (m : ℕ) (f : Fin p → k) (j : Fin p) :
           = wY k p ((j + 1) + (t : Fin p)))]
       simp only [Nat.cast_zero, add_zero]
       ring
-    rw [pow_succ', Module.End.mul_apply, Ylin_apply, ih (j + 1), hprod, hshift m]
+    rw [pow_succ', mul_apply_eq_comp, Ylin_apply, ih (j + 1), hprod, hshift m]
     ring
 
 omit [CharP k p] in
@@ -295,7 +295,7 @@ theorem Ylin_pow_char (c : k) : Ylin k p c ^ p = (c ^ p) • 1 := by
   have hsplit : Ylin k p c = c • (1 : Module.End k (Fin p → k)) + Ylin k p 0 := by
     refine LinearMap.ext fun f => ?_
     funext j
-    simp only [Ylin_apply, LinearMap.add_apply, LinearMap.smul_apply, Module.End.one_apply,
+    simp only [Ylin_apply, LinearMap.add_apply, LinearMap.smul_apply, one_apply_eq_self,
       Pi.add_apply, Pi.smul_apply, smul_eq_mul, zero_mul, zero_add]
   have : Nontrivial (Fin p → k) := by
     have : Nonempty (Fin p) := ⟨⟨0, p_pos p⟩⟩
@@ -423,7 +423,7 @@ theorem famRep_y_sub (α c : k) :
   rw [map_sub, map_smul, map_one, famRep_y]
   refine LinearMap.ext fun f => ?_
   funext j
-  simp only [LinearMap.sub_apply, LinearMap.smul_apply, Module.End.one_apply, Pi.sub_apply,
+  simp only [LinearMap.sub_apply, LinearMap.smul_apply, one_apply_eq_self, Pi.sub_apply,
     Pi.smul_apply, smul_eq_mul, Ylin_apply, zero_mul, zero_add]
   ring
 
@@ -569,7 +569,7 @@ theorem famEquiv_nonempty_iff (α c α' c' : k) :
     -- `yᵖ` acts by `cᵖ` on the source and by `c'ᵖ` on the target.
     have hy := famEquiv_intertwines e (WeylAlgebra.y k ^ p) f
     simp only [map_pow, famRep_x, famRep_y, Xlin_pow_char, Ylin_pow_char, LinearMap.smul_apply,
-      Module.End.one_apply, famEquiv_map_smul_field e] at hx hy
+      one_apply_eq_self, famEquiv_map_smul_field e] at hx hy
     refine ⟨?_, pow_char_inj k p ?_⟩
     · have := congrFun hx j
       simpa only [Pi.smul_apply, smul_eq_mul] using mul_right_cancel₀ hj this

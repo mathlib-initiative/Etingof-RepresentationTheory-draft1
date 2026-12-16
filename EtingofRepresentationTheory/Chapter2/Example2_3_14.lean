@@ -131,7 +131,7 @@ lemma shift_pow_apply (n j : ℕ) (v : Fin n → k) (i : Fin n) :
   induction j generalizing v with
   | zero => simp
   | succ j ih =>
-    rw [pow_succ, Module.End.mul_apply, ih (shift n v)]
+    rw [pow_succ, mul_apply_eq_comp, ih (shift n v)]
     by_cases h : (i : ℕ) + (j + 1) < n
     · have h1 : (i : ℕ) + j < n := by omega
       rw [dite_eq_left h1]
@@ -222,7 +222,7 @@ lemma exists_mem_ker_of_isNilpotent {N : Type*} [AddCommGroup N] [Module k N] [N
     | succ j ih =>
       rw [pow_succ]
       intro a b hab
-      exact hinj (ih (by simpa only [Module.End.mul_apply] using hab))
+      exact hinj (ih (by simpa only [mul_apply_eq_comp] using hab))
   have hzero := hpow m
   rw [hm] at hzero
   obtain ⟨a, b, hab⟩ := exists_pair_ne N

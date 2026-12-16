@@ -161,13 +161,13 @@ theorem YoungSymmetrizerZ_apply_one (n : ℕ) (la : Nat.Partition n) :
     · intro ⟨p, hp⟩ hne
       rw [ite_eq_right]
       intro hp1
-      exact hne (Subtype.ext (by simpa using hp1))
+      exact hne (Subtype.ext (by simpa using hp1.symm))
   · intro ⟨q, hq⟩ hne
     apply Fintype.sum_eq_zero
     intro ⟨p, hp⟩
     rw [ite_eq_right]
     intro hqp
-    have heq : q = p⁻¹ := mul_eq_one_iff_eq_inv.mp hqp
+    have heq : q = p⁻¹ := mul_eq_one_iff_eq_inv.mp hqp.symm
     have hq_in_P : q ∈ RowSubgroup n la := heq ▸ (RowSubgroup n la).inv_mem hp
     exact hne (Subtype.ext (row_col_preserving_eq_one n la q hq_in_P hq))
 
@@ -321,7 +321,7 @@ def schurModuleRep (k : Type*) [Field k] (N : ℕ) (lam : Fin N → ℕ) :
     -- h_mul : (glTensorRep (g₁ * g₂)) v = (glTensorRep g₁ * glTensorRep g₂) v
     --       = (glTensorRep g₁) ((glTensorRep g₂) v)
     -- Goal: coercion of restrict(g₁*g₂) = coercion of (restrict(g₁) * restrict(g₂))
-    simp only [LinearMap.coe_restrict_apply, Module.End.mul_apply] at h_mul ⊢
+    simp only [LinearMap.coe_restrict_apply, mul_apply_eq_comp] at h_mul ⊢
     exact h_mul
 
 /-- The Schur module submodule is finite-dimensional. -/
@@ -545,7 +545,7 @@ theorem formalCharacter_coeff (N : ℕ)
     split_ifs with h
     · rw [Finset.sum_eq_single μ]
       · simp
-      · intro ν _ hne; exact ite_eq_right hne
+      · intro ν _ hne; exact ite_eq_right (Ne.symm hne)
       · intro h'; exact absurd h h'
     · exact Finset.sum_eq_zero fun ν hν => by
         rw [ite_eq_right]; exact fun heq => h (heq ▸ hν)
@@ -660,7 +660,7 @@ theorem youngSymEndomorphism_range_eq_sq_range (k : Type*) [Field k] (N : ℕ) (
   unfold SchurModuleSubmodule
   rw [show youngSymEndomorphism k N lam * youngSymEndomorphism k N lam =
     α • youngSymEndomorphism k N lam from youngSymEndomorphism_sq_scalar k N lam α hα_sq]
-  ext v; simp [LinearMap.mem_range, LinearMap.smul_apply]
+  ext v; simp
   constructor
   · rintro ⟨w, rfl⟩; exact ⟨α⁻¹ • w, by rw [map_smul, smul_comm, inv_smul_smul₀ hα]⟩
   · rintro ⟨w, rfl⟩; exact ⟨α • w, by rw [map_smul]⟩
@@ -886,7 +886,7 @@ theorem youngSymEndomorphism_restrict_sq_scalar
       α • youngSymEndomorphism k N lam :=
     youngSymEndomorphism_sq_scalar k N lam α hα_sq
   have h_pt := LinearMap.ext_iff.mp h_sq v.val
-  simp only [Module.End.mul_apply, LinearMap.smul_apply,
+  simp only [mul_apply_eq_comp, LinearMap.smul_apply,
     LinearMap.restrict_apply, SetLike.val_smul_of_tower]
   exact h_pt
 
@@ -1349,7 +1349,7 @@ lemma prod_X_eq_monomial_tensorWeight (N : ℕ) {n : ℕ} (f : Fin n → Fin N) 
 /-- The coefficient of `x^μ` in a monomial `x^w` is `1` if `w = μ` and `0` otherwise. -/
 private lemma coeff_monomial_one (N : ℕ) (w μ : Fin N →₀ ℕ) :
     (MvPolynomial.monomial w (1 : ℚ)).coeff μ = if w = μ then 1 else 0 := by
-  simp [MvPolynomial.coeff_monomial]
+  simp [MvPolynomial.coeff_monomial, eq_comm]
 
 /-- The coefficient of `x^μ` in `permTracePoly N σ` equals the number of `σ`-fixed
 colorings `f : Fin n → Fin N` with `tensorWeight N f = μ`. -/
@@ -1402,7 +1402,7 @@ private lemma youngSym_diagonal_entry (k' : Type*) [Field k'] (N : ℕ) (lam : F
   simp only [← LinearEquiv.coe_toLinearMap]
   rw [LinearMap.sum_apply]
   simp only [LinearMap.smul_apply, LinearEquiv.coe_toLinearMap, map_sum, map_smul,
-    Finsupp.coe_smul, Pi.smul_apply,
+    FunLike.coe_smul, Pi.smul_apply,
     Finsupp.coe_finsetSum, Finset.sum_apply]
   -- Apply symGroupAction_tensorStdBasis via conv
   conv_lhs =>
@@ -1430,8 +1430,8 @@ private lemma youngSym_diagonal_entry (k' : Type*) [Field k'] (N : ℕ) (lam : F
         exact h (σ.symm j) |>.symm.trans (by simp [Equiv.apply_symm_apply])
     split_ifs with h1 h2 h2
     · ring
-    · exact absurd (hiff.mp h1) h2
-    · exact absurd (hiff.mpr h2) h1
+    · exact absurd (hiff.mp h1.symm) h2
+    · exact absurd (hiff.mpr h2).symm h1
     · ring
   · intro σ _ hmem
     simp only [Finsupp.mem_support_iff, not_not] at hmem
@@ -1470,7 +1470,7 @@ lemma glTensorRep_diagUnit_basis (N n : ℕ) (i : Fin N) (t : kˣ)
     (fun j => Pi.basisFun k (Fin N) (f j))]
   congr 1
   -- ∏ j, update 1 i t (f j) = t ^ #{j : f j = i}
-  simp only [Function.update_apply, Pi.one_apply]
+  simp only [RingHom.id_apply, Function.update_apply, Pi.one_apply]
   rw [Finset.prod_ite, Finset.prod_const_one, mul_one, Finset.prod_const]
 
 /-! #### Infrastructure for weight-restricted trace formula -/
@@ -1508,7 +1508,7 @@ private lemma repr_symGroupAction {N n : ℕ}
     simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, Finsupp.lapply_apply]
     rw [symGroupAction_tensorStdBasis k' N _ σ f]
     rw [B.repr_self, Finsupp.single_apply, B.repr_self, Finsupp.single_apply]
-    simp only [Equiv.comp_symm_eq]
+    exact if_congr (by rw [eq_comm, Equiv.comp_symm_eq, eq_comm]) rfl rfl
   exact LinearMap.ext_iff.mp h v
 
 /-- The RHS sum can be expressed as `∑_{f:wt=μ} diag_entry(E, f)` by swapping
@@ -1568,11 +1568,11 @@ lemma repr_glTensorRep_diagUnit (N n : ℕ) (i : Fin N) (t : kˣ)
   have hbasis : ∀ f, B.repr (glTensorRep k N n (diagUnit k N i t) (B f)) g =
       ((t : k) ^ (Finset.univ.filter (fun j => g j = i)).card) * B.repr (B f) g := by
     intro f
-    rw [glTensorRep_diagUnit_basis k N n i t, LinearEquiv.map_smul, Finsupp.smul_apply,
+    rw [glTensorRep_diagUnit_basis k N n i t, LinearEquiv.map_smul, smul_apply,
       smul_eq_mul, B.repr_self, Finsupp.single_apply]
     by_cases hfg : f = g
     · subst hfg; simp
-    · simp [hfg]
+    · simp [Ne.symm hfg]
   -- Use linearity: suffices is a special case of linear map extensionality
   set L := ((Finsupp.lapply g).comp B.repr.toLinearMap).comp
     (glTensorRep k N n (diagUnit k N i t))
@@ -1605,7 +1605,7 @@ private lemma youngSym_repr_zero_of_ne_weight (k' : Type*) [Field k'] (N : ℕ) 
     rw [MonoidAlgebra.lift_apply]; rfl
   rw [hE, Finsupp.sum, LinearMap.sum_apply, map_sum, Finsupp.finsetSum_apply]
   apply Finset.sum_eq_zero; intro σ _
-  simp only [LinearMap.smul_apply, map_smul, Finsupp.smul_apply, smul_eq_mul]
+  simp only [LinearMap.smul_apply, map_smul, smul_apply, smul_eq_mul]
   -- After simp, need: c σ * B.repr(σ·(B f))(g) = 0
   -- The ↑ coercion from LinearEquiv to function is transparent
   change c σ * B.repr ((symGroupAction k' (Fin N → k') (∑ i, lam i) σ) (B f)) g = 0
@@ -1615,7 +1615,8 @@ private lemma youngSym_repr_zero_of_ne_weight (k' : Type*) [Field k'] (N : ℕ) 
   rw [B.repr_self, Finsupp.single_apply]
   split_ifs with h
   · -- f = g ∘ σ, so wt(f) = wt(g∘σ) = wt(g), contradiction
-    exact absurd (by rw [h, tensorWeight_comp_equiv] : tensorWeight N f = tensorWeight N g).symm hne
+    exact absurd (by rw [← h, tensorWeight_comp_equiv] :
+      tensorWeight N f = tensorWeight N g).symm hne
   · ring
 
 -- Raise the heartbeat budget for this core structural lemma.
@@ -1695,6 +1696,7 @@ private lemma finrank_glWeightSpace_eq_restricted_trace
     -- (B.coord f)(B g) = (B.repr (B g)) f = δ_{f,g}
     have hcoord : ∀ f, (B.coord f) (B g) = if g = f then 1 else 0 := by
       intro f; change (B.repr (B g)) f = _; rw [B.repr_self, Finsupp.single_apply]
+      exact if_congr eq_comm rfl rfl
     split_ifs with hg
     · rw [Finset.sum_eq_single g]
       · rw [hcoord, ite_eq_left rfl, one_smul]
@@ -1786,7 +1788,7 @@ private lemma finrank_glWeightSpace_eq_restricted_trace
       repr_glTensorRep_diagUnit k N n i t g v
     have h3b : B.repr (glTensorRep k N n (diagUnit k N i t) v) g =
         (t : k) ^ (μ i : ℕ) * B.repr v g := by
-      rw [hval, LinearEquiv.map_smul, Finsupp.smul_apply, smul_eq_mul]
+      rw [hval, LinearEquiv.map_smul, smul_apply, smul_eq_mul]
     have h4 : ((t : k) ^ (Finset.univ.filter fun j => g j = i).card -
         (t : k) ^ (μ i : ℕ)) * B.repr v g = 0 := by
       rw [sub_mul, sub_eq_zero]; exact h3a.symm.trans h3b
@@ -1851,7 +1853,7 @@ private lemma finrank_glWeightSpace_eq_restricted_trace
               simp only [I_μ, LinearMap.sum_apply, LinearMap.smulRight_apply]
               rw [map_sum, Finsupp.finsetSum_apply]
               apply Finset.sum_eq_zero; intro f hf
-              rw [map_smul, Finsupp.smul_apply, smul_eq_mul,
+              rw [map_smul, smul_apply, smul_eq_mul,
                 B.repr_self, Finsupp.single_apply]
               split_ifs with hfg
               · exact absurd (hfg ▸ (Finset.mem_filter.mp hf).2) hg
@@ -1929,8 +1931,8 @@ private lemma finrank_glWeightSpace_eq_restricted_trace
     simp only [LinearMap.toMatrix_apply]
     -- Expand Φ (B g) = (β:k)⁻¹ • E_k (I_μ (B g))
     have hΦ_expand : ∀ x, B.repr (Φ (B x)) x = (↑β)⁻¹ * B.repr (E_k (I_μ (B x))) x := by
-      intro x; rw [hΦ_def, LinearMap.smul_apply, Module.End.mul_apply, map_smul,
-        Finsupp.smul_apply, smul_eq_mul]
+      intro x; rw [hΦ_def, LinearMap.smul_apply, mul_apply_eq_comp, map_smul,
+        smul_apply, smul_eq_mul]
     conv_lhs => arg 2; ext x; rw [hΦ_expand x]
     rw [← Finset.mul_sum]
     -- Prove the sum equality separately to avoid congr timeout
@@ -3012,13 +3014,12 @@ private lemma coeff_restrictLastVar (N : ℕ) (p : MvPolynomial (Fin (N + 1)) �
     simp only [restrictLastVar, MvPolynomial.aeval_C]
     change (MvPolynomial.C a).coeff g = _
     rw [MvPolynomial.coeff_C, MvPolynomial.coeff_C]
-    simp only [eq_comm (a := (0 : _ →₀ ℕ))]
     congr 1; ext1; constructor
     · rintro rfl; ext i; simp [ext_e, Finsupp.equivFunOnFinite]
     · intro h; ext j; have := DFunLike.congr_fun h (Fin.castSucc j)
       simp [ext_e, Finsupp.equivFunOnFinite, j.isLt] at this; exact this
   | add p q hp hq =>
-    intro g; simp only [map_add, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, hp, hq]
+    intro g; simp only [map_add, AddMonoidAlgebra.coeff_add, add_apply, hp, hq]
   | mul_X p i hp =>
     intro g
     simp only [restrictLastVar] at hp ⊢
@@ -3041,7 +3042,7 @@ private lemma coeff_restrictLastVar (N : ℕ) (p : MvPolynomial (Fin (N + 1)) �
           subst hj_eq
           rw [hext_last, hext_last]
           have : ¬(i = Fin.last N) := by intro h; simp [h, Fin.val_last] at hi
-          simp [this]
+          simp
       · rfl
     · -- f(i) = 0
       rw [dite_eq_right hi, mul_zero, AddMonoidAlgebra.coeff_zero]
@@ -3932,7 +3933,7 @@ theorem finrank_schurModule_eq_eval_one (N : ℕ) (lam : Fin N → ℕ)
           rw [map_smul, hint] at h1
           exact h1
         have hrepr := congrArg (fun w => (tensorStdBasis k N n).repr w g₀) hcoeq
-        simp only [repr_glTensorRep_diagUnit, map_smul, Finsupp.coe_smul, Pi.smul_apply,
+        simp only [repr_glTensorRep_diagUnit, map_smul, FunLike.coe_smul, Pi.smul_apply,
           smul_eq_mul] at hrepr
         -- hrepr : t^{#i in g₀} * repr v g₀ = c (i,t) * repr v g₀
         have hcancel := mul_right_cancel₀ hg₀ hrepr

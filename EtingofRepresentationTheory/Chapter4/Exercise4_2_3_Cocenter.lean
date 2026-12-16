@@ -75,7 +75,7 @@ lemma classCoeff_single (g : G) (c : k) :
   rw [Finset.sum_eq_single g]
   · rw [MonoidAlgebra.coeff_single, Finsupp.single_apply, ite_eq_left rfl]
   · intro b _ hbg
-    rw [MonoidAlgebra.coeff_single, Finsupp.single_apply, ite_eq_right (Ne.symm hbg), ite_self]
+    rw [MonoidAlgebra.coeff_single, Finsupp.single_apply, ite_eq_right hbg, ite_self]
   · intro hg; exact absurd (Finset.mem_univ g) hg
 
 /-- The class-coefficient map is a trace: `φ (x*y) = φ (y*x)`. This is the algebraic

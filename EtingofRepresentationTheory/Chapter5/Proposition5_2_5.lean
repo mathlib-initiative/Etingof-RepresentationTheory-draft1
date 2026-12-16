@@ -17,7 +17,8 @@ This is `isIntegral_iff` or related results in `Mathlib.RingTheory.Algebraic`.
 Equivalently, Ā ∩ ℚ = ℤ. (Etingof Proposition 5.2.5) -/
 theorem Etingof.Proposition5_2_5 (q : ℚ) :
     IsIntegral ℤ (algebraMap ℚ ℂ q) ↔ ∃ n : ℤ, q = n := by
-  rw [isIntegral_algebraMap_iff]
+  rw [show IsIntegral ℤ (algebraMap ℚ ℂ q) ↔ IsIntegral ℤ q from
+    isIntegral_algHom_iff (IsScalarTower.toAlgHom ℤ ℚ ℂ) (algebraMap ℚ ℂ).injective]
   constructor
   · intro hq
     have := IsIntegrallyClosed.isIntegral_iff.mp hq

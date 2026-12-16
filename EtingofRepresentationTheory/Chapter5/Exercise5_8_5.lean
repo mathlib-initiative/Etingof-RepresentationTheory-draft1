@@ -155,7 +155,7 @@ private noncomputable def fwd :
     (by
       intro k
       refine TensorProduct.ext' (fun a z => ?_)
-      simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, indRep, Representation.tprod_apply,
+      simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, indRep, Representation.tprod_apply,
         TensorProduct.map_tmul, TensorProduct.rid_tmul, chiRep_apply, MonoidHom.comp_apply,
         smul_eq_mul, map_smul]
       rw [mul_comm ((χ k : ℂˣ) : ℂ) z, ← smul_smul, fwdFin_leftRegular])
@@ -164,7 +164,7 @@ private noncomputable def fwd :
 private lemma fwd_mk (h : G) (z : ℂ) :
     fwd K χ (Representation.IndV.mk K.subtype (chiRep K χ) h z)
       = z • (MonoidAlgebra.of ℂ G h⁻¹ * idempotentOfChar K χ) := by
-  simp only [fwd, Representation.IndV.mk, LinearMap.comp_apply, LinearEquiv.coe_coe,
+  simp only [fwd, Representation.IndV.mk, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     TensorProduct.mk_apply, Coinvariants.lift_mk, TensorProduct.rid_tmul, map_smul,
     fwdFin_single, one_smul]
 

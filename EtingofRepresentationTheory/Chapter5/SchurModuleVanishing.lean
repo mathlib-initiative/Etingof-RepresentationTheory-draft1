@@ -365,7 +365,7 @@ def schurModulePRep (N : ℕ) {n : ℕ} (la : Nat.Partition n) :
   map_mul' g₁ g₂ := by
     ext ⟨v, hv⟩
     have h_mul := LinearMap.ext_iff.mp (map_mul (glTensorRep k N n) g₁ g₂) v
-    simp only [LinearMap.coe_restrict_apply, Module.End.mul_apply] at h_mul ⊢
+    simp only [LinearMap.coe_restrict_apply, mul_apply_eq_comp] at h_mul ⊢
     exact h_mul
 
 instance schurModulePSubmodule_finite (N : ℕ) {n : ℕ} (la : Nat.Partition n) :

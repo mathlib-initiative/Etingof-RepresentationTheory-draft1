@@ -155,7 +155,7 @@ theorem renormCharElt_apply (V : FDRep ℂ G) (z : G) :
       (∑ g : G, (V.character g • single g (1 : ℂ)).coeff) = V.character z
     rw [map_sum]
     simp [MonoidAlgebra.coeff_smul_apply, MonoidAlgebra.coeff_single,
-      Finsupp.single_apply]
+      Finsupp.single_apply, Finsupp.applyAddHom_apply]
   -- the outer scalar multiplication
   have : ((V.character 1 / (Fintype.card G : ℂ)) • ∑ g : G, V.character g • single g (1 : ℂ)) z
       = (V.character 1 / (Fintype.card G : ℂ)) * (∑ g : G, V.character g • single g (1 : ℂ)) z := by
@@ -259,7 +259,7 @@ private lemma exists_scalar_of_invariant (V : FDRep ℂ G) [Simple V]
     have : (Module.finrank ℂ V : ℂ) = 0 := by
       rw [← LinearMap.trace_id (R := ℂ) (M := V), h, map_zero]
     exact hdim_ne this
-  obtain ⟨c, hc⟩ := ((finrank_eq_one_iff_of_nonzero'
+  obtain ⟨c, hc⟩ := ((finrank_eq_one_iff_of_ne_zero'
     (⟨LinearMap.id, hid_mem⟩ : (Representation.linHom V.ρ V.ρ).invariants) hid_ne).mp h1dim)
     ⟨T, hT⟩
   refine ⟨c, ?_⟩
@@ -527,7 +527,7 @@ theorem sum_renormChar_eq_one [NeZero (Nat.card G₀ : ℂ)] (D : IrrepDecomp �
         _ = ((∑ i : Fin D.n, (D.d i) ^ 2 : ℕ) : ℂ) /
             (Fintype.card G₀ : ℂ) := by push_cast; rfl
         _ = 1 := by rw [D.sum_sq_eq_card]; simp
-    · rw [ite_eq_right (fun h => hg h.symm)]
+    · rw [ite_eq_right (fun h => hg h)]
       have hsum := sum_dim_character_eq_zero D D.columnFDRep
         D.columnFDRep_simple D.columnFDRep_injective g hg
       rw [show (∑ i : Fin D.n,

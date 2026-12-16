@@ -68,7 +68,7 @@ def permRep {G : Type*} [Group G] {n : ℕ} (act : G →* Equiv.Perm (Fin n)) :
     simp
   map_mul' g h := by
     ext f i
-    simp [LinearMap.funLeft_apply, Module.End.mul_apply, mul_inv_rev, map_mul]
+    simp [LinearMap.funLeft_apply, mul_inv_rev, map_mul]
 
 /-- The character of the subrepresentation of `ρ` carried by a `G`-invariant submodule `S`:
 the trace of `ρ g` restricted to `S`. -/
@@ -115,7 +115,7 @@ instance instFiniteAsModule {n : ℕ} (ρ : Representation ℂ A5 (Fin n → ℂ
 lemma permRep_eq_toLin' {n : ℕ} (act : A5 →* Equiv.Perm (Fin n)) (g : A5) :
     (permRep act g) = (((act g⁻¹).permMatrix ℂ).toLin') := by
   apply LinearMap.ext; intro f; funext a
-  rw [Matrix.toLin'_apply, Matrix.permMatrix_mulVec]
+  rw [Matrix.toLin'_apply', Matrix.mulVecLin_apply, Matrix.permMatrix_mulVec]
   rfl
 
 /-- **Fixed-point character formula.** The trace of `permRep act g` on `Fin n → ℂ` equals the
@@ -123,7 +123,8 @@ number of fixed points of `act g`. -/
 lemma permRep_trace_eq_fixCard {n : ℕ} (act : A5 →* Equiv.Perm (Fin n)) (g : A5) :
     LinearMap.trace ℂ (Fin n → ℂ) (permRep act g)
       = ((Finset.univ.filter (fun i : Fin n => act g i = i)).card : ℂ) := by
-  rw [permRep_eq_toLin', Matrix.trace_toLin'_eq, Matrix.trace_permutation]
+  rw [permRep_eq_toLin', Matrix.toLin'_apply', Matrix.trace_mulVecLin_eq,
+    Matrix.trace_permutation]
   have hset : Function.fixedPoints (⇑(act g⁻¹ : Equiv.Perm (Fin n)))
       = (↑(Finset.univ.filter (fun i : Fin n => act g i = i)) : Set (Fin n)) := by
     ext a
@@ -384,7 +385,7 @@ theorem exists_typed_isotypic_decomposition {n : ℕ} (act : A5 →* Equiv.Perm 
   rw [hcard]
   -- Pull the scalar out, swap the order of summation, factor, and fold in `hperm`.
   rw [← Finset.smul_sum, Finset.sum_comm]
-  congr 1
+  refine congrArg (_ • ·) ?_
   refine Finset.sum_congr rfl fun g _ => ?_
   rw [hperm g, Finset.sum_mul]
 
@@ -699,12 +700,12 @@ lemma ord_cr2 : orderOf (classRepA5 2) = 2 := by
 
 lemma fact5 : (Nat.card A5).factorization 5 = 1 := by
   rw [card_A5, show (60 : ℕ) = 5 * 12 by norm_num,
-    Nat.factorization_mul (by norm_num) (by norm_num), Finsupp.add_apply,
+    Nat.factorization_mul (by norm_num) (by norm_num), add_apply,
     Nat.Prime.factorization_self (by norm_num), Nat.factorization_eq_zero_of_not_dvd (by norm_num)]
 
 lemma fact3 : (Nat.card A5).factorization 3 = 1 := by
   rw [card_A5, show (60 : ℕ) = 3 * 20 by norm_num,
-    Nat.factorization_mul (by norm_num) (by norm_num), Finsupp.add_apply,
+    Nat.factorization_mul (by norm_num) (by norm_num), add_apply,
     Nat.Prime.factorization_self (by norm_num), Nat.factorization_eq_zero_of_not_dvd (by norm_num)]
 
 /-! ### Twisted counts (`decide` over `A₅`) -/

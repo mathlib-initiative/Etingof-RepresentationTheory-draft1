@@ -44,8 +44,8 @@ theorem regularCharacter_ne_one [Finite G] (g : G) (hg : g ≠ 1) :
     rw [Finsupp.single_apply, ite_eq_right]
     intro heq
     rw [smul_eq_mul] at heq
-    -- heq : h = g⁻¹ * h, need g = 1
-    exact hg (inv_eq_one.mp (mul_right_cancel (show g⁻¹ * h = 1 * h by rw [one_mul, ← heq])))
+    -- heq : g⁻¹ * h = h, need g = 1
+    exact hg (inv_eq_one.mp (mul_right_cancel (show g⁻¹ * h = 1 * h by rw [one_mul, heq])))
   rw [LinearMap.trace_eq_matrix_trace k (MonoidAlgebra.basis G k)]
   simp only [Matrix.trace, Matrix.diag_apply, LinearMap.toMatrix_apply]
   apply Finset.sum_eq_zero
@@ -146,7 +146,7 @@ private lemma columnFDRep_character_eq [Fintype G] [IsAlgClosed k] [NeZero (Nat.
     (D.columnFDRep i).character g =
       Matrix.trace (D.projRingHom i (MonoidAlgebra.of k G g)) := by
   change LinearMap.trace k (Fin (D.d i) → k) (Matrix.mulVecLin _) = _
-  rw [← Matrix.toLin'_apply']; exact Matrix.trace_toLin'_eq _
+  rw [← Matrix.toLin'_apply']; exact Matrix.trace_mulVecLin_eq _
 
 /-! #### Main theorem -/
 
@@ -210,12 +210,12 @@ private theorem regTrace_eq_card_mul [Fintype G]
       (LinearMap.trace k (MonoidAlgebra k G)).comp
         (Algebra.lmul k (MonoidAlgebra k G)).toLinearMap =
       (Fintype.card G : k) •
-        ((Finsupp.lapply (1 : G)).comp (MonoidAlgebra.coeffLinearEquiv k).toLinearMap) by
+        ((FunLike.evalLinearMap k (G →₀ k) (1 : G)).comp (MonoidAlgebra.coeffLinearEquiv k).toLinearMap) by
     exact LinearMap.ext_iff.mp h_eq γ
   apply (MonoidAlgebra.basis G k).ext
   intro g
   simp only [LinearMap.comp_apply, AlgHom.toLinearMap_apply,
-    LinearMap.smul_apply, smul_eq_mul, Finsupp.lapply_apply]
+    LinearMap.smul_apply, smul_eq_mul, FunLike.evalLinearMap_apply]
   -- LHS: trace(lmul(single g 1)) = trace(mulLeft(single g 1))
   change LinearMap.trace k (MonoidAlgebra k G) (LinearMap.mulLeft k _) = _
   have := regularCharacter_eq (k := k) g

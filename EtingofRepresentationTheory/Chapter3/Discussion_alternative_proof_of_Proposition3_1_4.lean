@@ -107,7 +107,7 @@ theorem restrictScalars_eq (f : V →ₗ[A] U) :
     have heU : (evalDirectSumEquiv k A X U hpair hcU)
         (DirectSum.lof k ι (fun i => (X i →ₗ[A] U) ⊗[k] X i) i ((f ∘ₗ g) ⊗ₜ[k] x)) = (f ∘ₗ g) x :=
       evalDirectSum_lof_tmul k A X U i (f ∘ₗ g) x
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearMap.coe_restrictScalars,
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearMap.coe_restrictScalars,
       DirectSum.lmap_lof, LinearMap.rTensor_tmul, postcompHom_apply, heV, heU]
   rw [← LinearMap.comp_assoc, LinearEquiv.eq_comp_toLinearMap_symm, H]
 
@@ -129,7 +129,7 @@ theorem mem_ker_iff_components (f : V →ₗ[A] U) (v : V) :
             ((evalDirectSumEquiv k A X V hpair hcV).symm v)) := by
     have h := LinearMap.congr_fun (restrictScalars_eq k A X V U hpair hcV hcU f) v
     simpa only [LinearMap.comp_apply, LinearMap.coe_restrictScalars,
-      LinearEquiv.coe_coe] using h
+      LinearEquiv.coe_toLinearMap] using h
   rw [hfacv]
   constructor
   · intro hzero i
@@ -196,7 +196,7 @@ theorem postcompHom_surjective :
   -- its value on `g x`
   have hfk_gen : ∀ i (g : X i →ₗ[A] V) (x : X i), fk (g x) = (φ i g) x := by
     intro i g x
-    simp only [hfkdef, LinearMap.comp_apply, LinearEquiv.coe_coe]
+    simp only [hfkdef, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
     rw [heVsymm i g x, hTdef, DirectSum.lmap_lof, LinearMap.rTensor_tmul]
     exact heU i (φ i g) x
   -- `fk` is A-linear, checked on the spanning set `{g x}` of `V`
@@ -256,7 +256,7 @@ theorem injective_iff (f : V →ₗ[A] U) :
   classical
   rw [show Function.Injective f ↔ Function.Injective ⇑(f.restrictScalars k) from Iff.rfl,
     restrictScalars_eq k A X V U hpair hcV hcU f]
-  simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, EquivLike.comp_injective,
+  simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, EquivLike.comp_injective,
     EquivLike.injective_comp, DirectSum.lmap_injective]
   refine forall_congr' fun i => ?_
   have : Nontrivial (X i) := IsSimpleModule.nontrivial (R := A) (M := X i)
@@ -273,7 +273,7 @@ theorem surjective_iff (f : V →ₗ[A] U) :
   classical
   rw [show Function.Surjective f ↔ Function.Surjective ⇑(f.restrictScalars k) from Iff.rfl,
     restrictScalars_eq k A X V U hpair hcV hcU f]
-  simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, EquivLike.comp_surjective,
+  simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, EquivLike.comp_surjective,
     EquivLike.surjective_comp, DirectSum.lmap_surjective]
   refine forall_congr' fun i => ?_
   have : Nontrivial (X i) := IsSimpleModule.nontrivial (R := A) (M := X i)

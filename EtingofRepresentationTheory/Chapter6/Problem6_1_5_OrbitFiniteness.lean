@@ -88,7 +88,7 @@ theorem exists_point_areIsomorphic_of_obj_equiv (m : Fin n → ℕ)
   refine ⟨fun i => (e i).symm, ?_⟩
   intro a b f
   ext y
-  simp [repOfPoint_mapLinear, Matrix.toLin'_toMatrix']
+  simp [repOfPoint_mapLinear, LinearMap.mulVecLin_toMatrix']
 
 /-! ## Finiteness bookkeeping for `directSumList` -/
 
@@ -258,7 +258,7 @@ theorem orbitRel_quotient_finite_of_finite_reps (m : Fin n → ℕ)
       Quotient.mk'' (realizePoint m (directSumList (l.1.map Subtype.val)))) ?_
   -- Surjectivity.
   intro q
-  induction q using Quotient.inductionOn' with
+  induction q using Quotient.inductionOn with
   | _ x =>
     -- Decompose `repOfPoint x` into indecomposables.
     have : ∀ v, Module.Finite k ((repOfPoint m x).obj v) := fun v => by

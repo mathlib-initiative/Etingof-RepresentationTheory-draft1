@@ -1632,7 +1632,7 @@ theorem sigInv_eq_twMat_iff (P : Matrix (Fin 3) (Fin 3) (Polynomial k)) :
   constructor
   · intro h n
     ext a b
-    have hab := congrArg (fun p : Polynomial k => Polynomial.coeff p n)
+    have hab := congrArg (fun p : Polynomial k => p.coeff n)
       (congrFun (congrFun h a) b)
     simpa [twMat, AlgHom.mapMatrix_apply, twPoly_coeff, Matrix.smul_apply] using hab
   · intro h
@@ -1869,14 +1869,14 @@ noncomputable def loopCoord (I : LoopIdx) :
     Matrix (Fin 3) (Fin 3) (Polynomial k) →ₗ[k] k where
   toFun P := (P I.pos.1 I.pos.2).coeff I.deg
   map_add' P Q := by simp [Matrix.add_apply]
-  map_smul' c P := by simp [Matrix.smul_apply, Polynomial.coeff_smul]
+  map_smul' c P := by simp [Matrix.smul_apply]
 
 /-- The loop coordinate map recovers the coefficient of a loop vector. -/
 theorem loopCoord_loopVec (I J : LoopIdx) :
     loopCoord k I (loopVec k J) = if I = J then 1 else 0 := by
   have hL : loopCoord k I (loopVec k J)
       = if J.deg = I.deg then (J.mat k) I.pos.1 I.pos.2 else 0 := by
-    simp [loopCoord, loopVec, Polynomial.coeff_monomial]
+    simp [loopCoord, loopVec, Polynomial.coeff_monomial, Finsupp.single_apply, eq_comm]
   rw [hL]
   by_cases h : I = J
   · subst h

@@ -46,7 +46,7 @@ noncomputable def WeylAlgebra.pbwBasis :
 
 /-- The PBW coefficient at a lexicographically indexed monomial. -/
 noncomputable def WeylAlgebra.pbwCoeff (p : ℕ ×ₗ ℕ) : WeylAlgebra k →ₗ[k] k :=
-  (Finsupp.lapply p).comp (WeylAlgebra.pbwBasis k).repr.toLinearMap
+  (FunLike.evalLinearMap k (ℕ ×ₗ ℕ →₀ k) p).comp (WeylAlgebra.pbwBasis k).repr.toLinearMap
 
 @[simp] theorem WeylAlgebra.pbwCoeff_basis (p q : ℕ ×ₗ ℕ) :
     WeylAlgebra.pbwCoeff k p (WeylAlgebra.pbwBasis k q) = if q = p then 1 else 0 := by

@@ -167,7 +167,7 @@ lemma orbitCovector_comp (x g : G) :
   change (orbitCovector ρ u x) (ρ g v) = (orbitCovector ρ u (g⁻¹ * x)) v
   simp only [orbitCovector, Representation.dual_apply, Module.Dual.transpose_apply,
     LinearMap.comp_apply]
-  rw [← Module.End.mul_apply, ← map_mul, mul_inv_rev, inv_inv]
+  rw [← mul_apply_eq_comp, ← map_mul, mul_inv_rev, inv_inv]
 
 /-- The assembled orbit-evaluation map `E : (⨁ n, Sym[ℂ]^n V) →ₗ[ℂ] (G → ℂ)`,
 `E t g = ∑ₙ evalAt (p g) n (t n)`. -/
@@ -204,7 +204,7 @@ lemma orbitCovector_injective (hρ : Function.Injective ρ)
       rw [map_mul]; rfl
     rw [this, show (Representation.dual ρ) x u = orbitCovector ρ u x from rfl, hxy]
     change (Representation.dual ρ) y⁻¹ ((Representation.dual ρ) y u) = u
-    rw [← Module.End.mul_apply, ← map_mul, inv_mul_cancel, map_one, Module.End.one_apply]
+    rw [← mul_apply_eq_comp, ← map_mul, inv_mul_cancel, map_one, one_apply_eq_self]
   have := hu _ h1
   rw [inv_mul_eq_one] at this
   exact this.symm

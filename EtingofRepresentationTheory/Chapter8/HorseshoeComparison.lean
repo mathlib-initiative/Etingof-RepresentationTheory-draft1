@@ -263,7 +263,7 @@ lemma horseshoeComparisonMiddleF_comm (n : ℕ) :
     simp [horseshoeComparisonOffDiag_comm, horseshoeComparisonStep,
       HomologicalComplex.Hom.comm, Category.assoc,
       Preadditive.add_comp, Preadditive.comp_add]
-  all_goals abel
+  abel
 
 /-- The strict middle chain map between the two horseshoe complexes. -/
 noncomputable def horseshoeComparisonMiddle :

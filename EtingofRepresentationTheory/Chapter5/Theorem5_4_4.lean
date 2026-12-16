@@ -78,7 +78,7 @@ private lemma character_eigenvalue_decomposition
     have hpow_v : ∀ k : ℕ, (f ^ k) v = (μ ^ k) • v := by
       intro k; induction k with
       | zero => simp
-      | succ k ih => rw [pow_succ, Module.End.mul_apply, hv.apply_eq_smul,
+      | succ k ih => rw [pow_succ, mul_apply_eq_comp, hv.apply_eq_smul,
           map_smul, ih, smul_smul, ← pow_succ']
     have h1 : v = (μ ^ orderOf g) • v := by
       rw [← hpow_v, hf_pow]; simp
@@ -227,7 +227,7 @@ private lemma class_sum_scalar_isIntegral
       rw [map_sum]
       -- Goal: ∑_h V.ρ h (V.ρ a v) = ∑_h V.ρ a (V.ρ h v)
       -- Rewrite using V.ρ h (V.ρ a v) = V.ρ (h * a) v and V.ρ a (V.ρ h v) = V.ρ (a * h) v
-      simp_rw [← Module.End.mul_apply, ← map_mul]
+      simp_rw [← mul_apply_eq_comp, ← map_mul]
       -- Goal: ∑_h V.ρ (h * a) v = ∑_h V.ρ (a * h) v
       -- Conjugation by a⁻¹ is bijection on conjugacy class: e(h) = a⁻¹ha, so a·e(h) = h·a
       let e : { h : G // IsConj g h } ≃ { h : G // IsConj g h } :=
@@ -248,7 +248,7 @@ private lemma class_sum_scalar_isIntegral
     -- 𝟙 V is nonzero
     have hid_ne : (𝟙 V : V ⟶ V) ≠ 0 := by
       intro h
-      apply id_nonzero V
+      apply id_ne_zero V
       exact_mod_cast h
     -- Build Action.Hom from σ
     let σ_hom : V ⟶ V :=
@@ -257,7 +257,7 @@ private lemma class_sum_scalar_isIntegral
           ext v
           exact congr_fun (congr_arg DFunLike.coe (hσ_comm g)) v }
     -- Every element of End_G(V) is a scalar multiple of 𝟙 V
-    obtain ⟨c, hc_eq⟩ := (finrank_eq_one_iff_of_nonzero' (𝟙 V) hid_ne).mp hrank σ_hom
+    obtain ⟨c, hc_eq⟩ := (finrank_eq_one_iff_of_ne_zero' (𝟙 V) hid_ne).mp hrank σ_hom
     refine ⟨c, ?_⟩
     -- Extract: from hc_eq (categorical), get linear map equality
     have h1 : σ_hom.hom = (c • 𝟙 V).hom := congr_arg Action.Hom.hom hc_eq.symm
@@ -347,7 +347,7 @@ private lemma character_div_dim_isIntegral
     push Not at h
     have h0 : Module.finrank ℂ V = 0 := by omega
     have : Subsingleton V.V.obj := Module.finrank_zero_iff.1 h0
-    apply id_nonzero V
+    apply id_ne_zero V
     ext x
     exact Subsingleton.elim _ _
   have hdim_ne : (Module.finrank ℂ V : ℂ) ≠ 0 :=
@@ -409,7 +409,7 @@ theorem Etingof.Theorem5_4_4
     push Not at h
     have h0 : Module.finrank ℂ V = 0 := by omega
     have : Subsingleton V.V.obj := Module.finrank_zero_iff.1 h0
-    apply id_nonzero V
+    apply id_ne_zero V
     ext x
     exact Subsingleton.elim _ _
   -- Step 1: Decompose character as sum of roots of unity with scalar action guarantee

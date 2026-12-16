@@ -183,7 +183,7 @@ theorem famRel (hqorder : orderOf q = N) :
     (Ylin q β N) * (Xlin α N) = (q : ℂ) • ((Xlin α N) * (Ylin q β N)) := by
   refine LinearMap.ext fun f => ?_
   funext k
-  simp only [Module.End.mul_apply, LinearMap.smul_apply, Xlin, Ylin, wY, LinearMap.coe_mk,
+  simp only [mul_apply_eq_comp, LinearMap.smul_apply, Xlin, Ylin, wY, LinearMap.coe_mk,
     AddHom.coe_mk, Pi.smul_apply, smul_eq_mul]
   rw [q_pow_val_sub_one q N hqorder k]; ring
 
@@ -281,7 +281,7 @@ theorem Xlin_pow_apply (m : ℕ) (f : Fin N → ℂ) (k : Fin N) :
   induction m generalizing f with
   | zero => simp
   | succ m ih =>
-    rw [pow_succ, Module.End.mul_apply, ih (Xlin α N f), Finset.prod_range_succ]
+    rw [pow_succ, mul_apply_eq_comp, ih (Xlin α N f), Finset.prod_range_succ]
     simp only [Xlin, LinearMap.coe_mk, AddHom.coe_mk, smul_eq_mul]
     rw [succ_nsmul, ← sub_sub]
     ring
@@ -301,7 +301,7 @@ theorem Ylin_pow_apply (m : ℕ) (f : Fin N → ℂ) (k : Fin N) :
   induction m generalizing f with
   | zero => simp
   | succ m ih =>
-    rw [pow_succ, Module.End.mul_apply, ih (Ylin q β N f)]
+    rw [pow_succ, mul_apply_eq_comp, ih (Ylin q β N f)]
     simp only [Ylin, LinearMap.coe_mk, AddHom.coe_mk, smul_eq_mul, pow_succ]
     ring
 

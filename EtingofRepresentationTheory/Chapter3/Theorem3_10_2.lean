@@ -77,7 +77,7 @@ private theorem pure_tensors_mem_of_stable
       ((TensorProduct.equivFinsuppOfBasisLeft bV).symm_apply_apply u).symm
     rw [this, h, map_zero]
   obtain ⟨i₀, hi₀⟩ := Finsupp.ne_iff.mp hcoeffs_ne
-  simp only [Finsupp.zero_apply] at hi₀
+  simp only [zero_apply] at hi₀
   -- w₀ is the nonzero W-coefficient at index i₀
   set w₀ := coeffs i₀ with hw₀_def
   -- Choose φ = bV.coord i₀ and find ψ with ψ(w₀) ≠ 0
@@ -86,7 +86,7 @@ private theorem pure_tensors_mem_of_stable
   have hrepr_ne : bW.repr w₀ ≠ 0 :=
     fun h => hw₀_ne (bW.repr.injective (show _ = _ by simp [h]))
   obtain ⟨j₀, hj₀⟩ := Finsupp.ne_iff.mp hrepr_ne
-  simp only [Finsupp.zero_apply] at hj₀
+  simp only [zero_apply] at hj₀
   -- The bilinear contraction c = ψ(w₀) ≠ 0
   -- where φ = bV.coord i₀, ψ = bW.coord j₀
   -- Use the general formula: map (φ.smulRight v) (ψ.smulRight w) u = c • (v ⊗ w)
@@ -113,7 +113,7 @@ private theorem pure_tensors_mem_of_stable
     -- The sum collapses to the i₀ term
     rw [Finset.sum_eq_single i₀]
     · simp [hw₀_def]
-    · intro i _ hi; simp [hi]
+    · intro i _ hi; simp [hi, Ne.symm hi]
     · intro h; exact absurd (Finsupp.mem_support_iff.mpr hi₀) h
   -- Since c ≠ 0 and c • (v ⊗ w) ∈ U, deduce v ⊗ w ∈ U
   have := U.smul_mem c⁻¹ h_mem
@@ -334,7 +334,7 @@ theorem Etingof.tensor_product_irreducible_classification.{u}
       intro h; exact ht_ne ((TensorProduct.equivFinsuppOfBasisLeft bV).injective
         (show _ = _ by rw [h, map_zero]))
     obtain ⟨j, hj⟩ := Finsupp.ne_iff.mp ht_ne'
-    simp only [Finsupp.zero_apply] at hj
+    simp only [zero_apply] at hj
     -- wⱼ ≠ 0, so ∃ v with wⱼ(v) ≠ 0
     obtain ⟨v, hv⟩ : ∃ v, (TensorProduct.equivFinsuppOfBasisLeft bV t) j v ≠ 0 := by
       by_contra h; push Not at h
@@ -518,7 +518,7 @@ private theorem exists_functional_ne_zero {k V : Type*} [Field k]
   let bV := Module.finBasis k V
   have hrepr : bV.repr v ≠ 0 := fun h => hv (bV.repr.injective (by simp [h]))
   obtain ⟨i, hi⟩ := Finsupp.ne_iff.mp hrepr
-  simp only [Finsupp.zero_apply] at hi
+  simp only [zero_apply] at hi
   exact ⟨bV.coord i, by simpa [Module.Basis.coord_apply] using hi⟩
 
 /-- A nonzero pure tensor of two nonzero vectors over a field. -/
@@ -551,13 +551,13 @@ private theorem exists_contraction_ne_zero {k V W : Type*} [Field k]
       ((TensorProduct.equivFinsuppOfBasisLeft bV).symm_apply_apply t).symm
     rw [this, h, map_zero]
   obtain ⟨i₀, hi₀⟩ := Finsupp.ne_iff.mp hcoeffs_ne
-  simp only [Finsupp.zero_apply] at hi₀
+  simp only [zero_apply] at hi₀
   set w₀ := coeffs i₀ with hw₀_def
   let bW := Module.finBasis k W
   have hrepr_ne : bW.repr w₀ ≠ 0 :=
     fun h => hi₀ (bW.repr.injective (by simp [h]))
   obtain ⟨j₀, hj₀⟩ := Finsupp.ne_iff.mp hrepr_ne
-  simp only [Finsupp.zero_apply] at hj₀
+  simp only [zero_apply] at hj₀
   refine ⟨bV.coord i₀, bW.coord j₀, ?_⟩
   suffices hc : TensorProduct.lid k k (TensorProduct.map (bV.coord i₀) (bW.coord j₀) t)
       = (bW.repr w₀) j₀ by rw [hc]; exact hj₀
@@ -569,7 +569,7 @@ private theorem exists_contraction_ne_zero {k V W : Type*} [Field k]
     Module.Basis.coord_apply, Module.Basis.repr_self, Finsupp.single_apply]
   rw [Finset.sum_eq_single i₀]
   · simp [hw₀_def]
-  · intro i _ hi; simp [hi]
+  · intro i _ hi; simp [hi, Ne.symm hi]
   · intro h; exact absurd (Finsupp.mem_support_iff.mpr hi₀) h
 
 /-- Contraction by `φ` of a right-partial contraction by `ψ` equals the full contraction. -/

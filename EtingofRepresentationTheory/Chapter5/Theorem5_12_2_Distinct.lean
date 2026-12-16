@@ -137,8 +137,8 @@ private lemma finrank_center_monoidAlgebra_le_card_conjClasses
   -- Inject center into (ConjClasses G → ℂ) by evaluating at representatives
   let f : ↥(Subalgebra.center ℂ (MonoidAlgebra ℂ G)) →ₗ[ℂ] (ConjClasses G → ℂ) :=
     { toFun := fun a C => (a : MonoidAlgebra ℂ G) (Quotient.out C)
-      map_add' := fun _ _ => funext fun _ => Finsupp.add_apply _ _ _
-      map_smul' := fun _ _ => funext fun _ => Finsupp.smul_apply _ _ _ }
+      map_add' := fun _ _ => funext fun _ => add_apply _ _ _
+      map_smul' := fun _ _ => funext fun _ => smul_apply _ _ _ }
   have hf : Function.Injective f := by
     intro ⟨a, ha⟩ ⟨b, hb⟩ hab
     ext g

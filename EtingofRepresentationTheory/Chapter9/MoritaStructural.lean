@@ -536,7 +536,7 @@ private theorem simple_of_equiv_inverse
       intro h; apply hne; rw [← F.functor.map_zero] at h
       exact F.functor.map_injective h
     have : Mono (F.functor.map f) := inferInstance
-    have : IsIso (F.functor.map f) := isIso_of_mono_of_nonzero hFf_ne
+    have : IsIso (F.functor.map f) := isIso_of_mono_of_ne_zero hFf_ne
     exact isIso_of_reflects_iso f F.functor
 
 -- Helper 5d: Classification of semisimple modules by Hom finranks.
@@ -1086,7 +1086,7 @@ private noncomputable def equivEndAlgEquiv [IsAlgClosed k]
     eB₁.symm.trans (fRing.trans (αRing.trans eB₂))
   -- Upgrade to AlgEquiv: re preserves algebraMap k.
   -- Chain: algebraMap c = c • 1 ↦ c • 𝟙 X ↦ c • 𝟙 (F.obj X) ↦ c • 𝟙 Y ↦ c • 1
-  exact AlgEquiv.ofRingEquiv (f := re) (fun c => by
+  exact AlgEquiv.ofCommutes (e := re) (fun c => by
     -- re c = eB₂ (αRing (fRing (eB₁.symm c)))
     -- eB₁.symm (algebraMap k _ c) = algebraMap k _ c (as categorical endo)
     -- which is c • 𝟙 X in the k-linear category
@@ -1236,9 +1236,8 @@ theorem MoritaStructural [IsAlgClosed k]
     (_hB : Etingof.IsBasicAlgebraSplit.{u, u, u} k B)
     (h : KLinearMoritaEquivalent k A B) :
     ∃ (e : A) (he : IsIdempotentElem e),
-      Nonempty (@AlgEquiv k B (CornerRing (k := k) e) _ _
-        (CornerRing.instRing he).toSemiring
-        _ (@CornerRing.instAlgebra k _ A _ _ e he)) := by
+      Nonempty (@AlgEquiv k B (CornerRing (k := k) e) _ (CornerRing.instRing he).toAdd
+        _ (CornerRing.instRing he).toMul _ (@CornerRing.instAlgebra k _ A _ _ e he).toSMul) := by
   -- Step 1: Get a full idempotent e whose corner ring eAe is basic
   obtain ⟨e, he_full, hbasic_corner, _⟩ := exists_full_idempotent_basic_corner k A
   refine ⟨e, he_full.1, ?_⟩

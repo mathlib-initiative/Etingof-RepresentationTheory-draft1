@@ -91,7 +91,7 @@ theorem hyperbolicAction_sq (n : ℕ) (x : HyperbolicSpace n) :
   rcases x with ⟨f, u⟩
   change ((contraction n f + creation n u) *
       (contraction n f + creation n u)) y = f u • y
-  simp only [Module.End.mul_apply, LinearMap.add_apply]
+  simp only [mul_apply_eq_comp, LinearMap.add_apply]
   have hc := LinearMap.congr_fun (creation_sq_zero n u) y
   have ha := LinearMap.congr_fun (contraction_sq_zero n f) y
   change creation n u (creation n u y) = 0 at hc
@@ -208,8 +208,10 @@ private theorem hyperbolicB_nondegenerate (n : ℕ) :
     intro x y
     rcases x with ⟨f, u⟩
     rcases y with ⟨g, v⟩
-    simp [hyperbolicQ, QuadraticMap.associated_apply,
-      QuadraticForm.dualProd, LinearMap.dualProd]
+    rw [QuadraticMap.associated_apply, Module.End.smul_def,
+      QuadraticMap.half_moduleEnd_apply_eq_half_smul]
+    simp [hyperbolicQ, QuadraticForm.dualProd, LinearMap.dualProd, LinearMap.smul_apply,
+      smul_eq_mul]
     ring
   change (QuadraticMap.associated (R := ℂ) (hyperbolicQ n)).Nondegenerate
   rw [(QuadraticForm.associated_isSymm ℂ

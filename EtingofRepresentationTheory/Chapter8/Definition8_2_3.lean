@@ -3,6 +3,7 @@ import Mathlib.Algebra.Category.ModuleCat.Abelian
 import Mathlib.Algebra.Category.ModuleCat.Projective
 import Mathlib.Algebra.Category.Grp.Abelian
 import Mathlib.LinearAlgebra.TensorProduct.Basic
+import Mathlib.LinearAlgebra.TensorProduct.Map
 import Mathlib.GroupTheory.QuotientGroup.Defs
 import Mathlib.Algebra.Module.Opposite
 

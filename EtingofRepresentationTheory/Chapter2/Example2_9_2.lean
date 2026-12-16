@@ -123,7 +123,7 @@ def Der : LieSubalgebra k (Module.End k A) where
     simp only [LinearMap.smul_apply, h a b, smul_add, smul_mul_assoc, mul_smul_comm]
   lie_mem' {D₁ D₂} h₁ h₂ a b := by
     change ⁅D₁, D₂⁆ (a * b) = ⁅D₁, D₂⁆ a * b + a * ⁅D₁, D₂⁆ b
-    simp only [LieRing.of_associative_ring_bracket, LinearMap.sub_apply, Module.End.mul_apply,
+    simp only [LieRing.of_associative_ring_bracket, LinearMap.sub_apply, mul_apply_eq_comp,
       h₁ a b, h₂ a b, map_add, h₁ (D₂ a) b, h₁ a (D₂ b), h₂ (D₁ a) b, h₂ a (D₁ b)]
     noncomm_ring
 

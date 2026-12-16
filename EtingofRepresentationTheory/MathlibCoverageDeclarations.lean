@@ -226,7 +226,7 @@ Each `#check` makes a direct or related Mathlib declaration pointer compiler-ver
 -- Nilpotent ideals and nilpotency: a nilpotent ideal I satisfies I^n = 0 for some n; properties of
 -- nilpotent elements in algebras
 #check @Ideal.IsNilpotent.induction_on
-#check @IsArtinianRing.isNilpotent_jacobson_bot
+#check @IsArtinianRing.isNilpotent_jacobson
 
 -- Dimension counting arguments: if V = W ⊕ W' as vector spaces then dim V = dim W + dim W'; rank-
 -- nullity theorem

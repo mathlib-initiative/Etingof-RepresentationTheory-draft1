@@ -90,7 +90,7 @@ noncomputable def coindVEquivPi (H : Subgroup G) (ρ : Representation ℂ H V) :
     -- `f g = ρ (cosetTwist H g) (f x_σ)` by equivariance of `f`.
     change ρ (cosetTwist H g)
         (f.1 (Quotient.mk'' g : Quotient (QuotientGroup.rightRel H)).out) = f.1 g
-    have hf := (Representation.mem_coindV H.subtype ρ f.1).mp f.2
+    have hf := (Representation.mem_coindV (φ := H.subtype) (σ := ρ) (f := f.1)).mp f.2
         (cosetTwist H g) (Quotient.mk'' g : Quotient (QuotientGroup.rightRel H)).out
     have heq : H.subtype (cosetTwist H g)
         * (Quotient.mk'' g : Quotient (QuotientGroup.rightRel H)).out = g := by

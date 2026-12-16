@@ -64,14 +64,14 @@ private lemma toGroupAlgebra_injective (f : G → k) (h : toGroupAlgebra f = 0) 
   have heval : (toGroupAlgebra f).coeff g⁻¹ = 0 := by rw [h]; rfl
   simp only [toGroupAlgebra] at heval
   rw [MonoidAlgebra.coeff_sum] at heval
-  change Finsupp.applyAddHom g⁻¹
+  change FunLike.evalAddMonoidHom (G →₀ k) g⁻¹
       (∑ x : G, (MonoidAlgebra.single x⁻¹ (f x)).coeff) = 0 at heval
   rw [map_sum] at heval
   rw [Finset.sum_eq_single g] at heval
-  · simpa [Finsupp.single_apply] using heval
+  · simpa [Finsupp.single_apply, FunLike.evalAddMonoidHom_apply] using heval
   · intro b _ hb
-    simp only [Finsupp.applyAddHom_apply, MonoidAlgebra.coeff_single]
-    rw [Finsupp.single_apply, ite_eq_right (show b⁻¹ ≠ g⁻¹ from fun h => hb (inv_injective h))]
+    simp only [FunLike.evalAddMonoidHom_apply, MonoidAlgebra.coeff_single]
+    rw [Finsupp.single_apply, ite_eq_right (show g⁻¹ ≠ b⁻¹ from fun h => hb (inv_injective h).symm)]
   · intro h; exact absurd (Finset.mem_univ g) h
 
 /-! ### Step 2: Centrality of toGroupAlgebra for class functions -/
@@ -170,7 +170,7 @@ private lemma classFunction_eq_zero_of_orthogonal_simples
         simp only [Representation.asAlgebraHom, MonoidAlgebra.lift_of]; rfl
       | add a b ha hb => simp only [map_add, ha, hb]
       | smul r a ha => simp only [map_smul, projRingHom_smul', ha]
-    rw [← Matrix.trace_toLin'_eq, Matrix.toLin'_apply', ← hrepr]
+    rw [← Matrix.trace_mulVecLin_eq, ← hrepr]
     -- Goal: LinearMap.trace k _ (asAlgebraHom (columnRep i) α) = 0
     -- Use trace_toGroupAlgebra_action: this gives the sum = ∑ g, f g * χ_i(g⁻¹)
     have key := trace_toGroupAlgebra_action f (D.columnFDRep i)

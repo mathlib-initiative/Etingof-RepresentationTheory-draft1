@@ -233,30 +233,32 @@ private lemma repr_adx_apply (a : WeylAlgebra k) (i j : ℕ) :
     (monBasis k).repr (adx k a) (i, j)
       = -((j : k) + 1) * (monBasis k).repr a (i, j + 1) := by
   have key :
-      (Finsupp.lapply (i, j)).comp (((monBasis k).repr.toLinearMap).comp (adx k))
+      (FunLike.evalLinearMap k (ℕ × ℕ →₀ k) (i, j)).comp
+        (((monBasis k).repr.toLinearMap).comp (adx k))
         = (-((j : k) + 1)) •
-            (Finsupp.lapply (i, j + 1)).comp ((monBasis k).repr.toLinearMap) := by
+            (FunLike.evalLinearMap k (ℕ × ℕ →₀ k) (i, j + 1)).comp
+              ((monBasis k).repr.toLinearMap) := by
     apply (monBasis k).ext
     rintro ⟨i', j'⟩
     simp only [LinearMap.smul_apply, LinearMap.coe_comp, Function.comp_apply,
-      LinearEquiv.coe_coe, Finsupp.lapply_apply, smul_eq_mul]
+      LinearEquiv.coe_toLinearMap, FunLike.evalLinearMap_apply, smul_eq_mul]
     rw [monBasis_apply k (i', j'), repr_monomial]
     cases j' with
     | zero =>
       rw [adx_monomial_zero, map_zero]
       simp [Prod.ext_iff]
     | succ n =>
-      rw [adx_monomial_succ, map_smul, repr_monomial, Finsupp.smul_apply,
+      rw [adx_monomial_succ, map_smul, repr_monomial, smul_apply,
         Finsupp.single_apply, Finsupp.single_apply, smul_eq_mul]
       by_cases h : (i', n) = (i, j)
       · obtain ⟨rfl, rfl⟩ := Prod.mk.injEq _ _ _ _ ▸ h
         simp
-      · rw [ite_eq_right h]
+      · rw [ite_eq_right (by simp only [Prod.ext_iff] at h ⊢; omega)]
         rw [ite_eq_right (by simp only [Prod.ext_iff] at h ⊢; omega)]
         ring
   have := LinearMap.congr_fun key a
   simpa only [LinearMap.smul_apply, LinearMap.coe_comp, Function.comp_apply,
-    LinearEquiv.coe_coe, Finsupp.lapply_apply, smul_eq_mul] using this
+    LinearEquiv.coe_toLinearMap, FunLike.evalLinearMap_apply, smul_eq_mul] using this
 
 /-- Coordinate formula for `ad_y` in the monomial basis: the `(i, j)` coordinate of `ad_y a`
 is `(i+1)` times the `(i+1, j)` coordinate of `a`. -/
@@ -264,30 +266,32 @@ private lemma repr_ady_apply (a : WeylAlgebra k) (i j : ℕ) :
     (monBasis k).repr (ady k a) (i, j)
       = ((i : k) + 1) * (monBasis k).repr a (i + 1, j) := by
   have key :
-      (Finsupp.lapply (i, j)).comp (((monBasis k).repr.toLinearMap).comp (ady k))
+      (FunLike.evalLinearMap k (ℕ × ℕ →₀ k) (i, j)).comp
+        (((monBasis k).repr.toLinearMap).comp (ady k))
         = (((i : k) + 1)) •
-            (Finsupp.lapply (i + 1, j)).comp ((monBasis k).repr.toLinearMap) := by
+            (FunLike.evalLinearMap k (ℕ × ℕ →₀ k) (i + 1, j)).comp
+              ((monBasis k).repr.toLinearMap) := by
     apply (monBasis k).ext
     rintro ⟨i', j'⟩
     simp only [LinearMap.smul_apply, LinearMap.coe_comp, Function.comp_apply,
-      LinearEquiv.coe_coe, Finsupp.lapply_apply, smul_eq_mul]
+      LinearEquiv.coe_toLinearMap, FunLike.evalLinearMap_apply, smul_eq_mul]
     rw [monBasis_apply k (i', j'), repr_monomial]
     cases i' with
     | zero =>
       rw [ady_monomial_zero, map_zero]
       simp [Prod.ext_iff]
     | succ m =>
-      rw [ady_monomial_succ, map_smul, repr_monomial, Finsupp.smul_apply,
+      rw [ady_monomial_succ, map_smul, repr_monomial, smul_apply,
         Finsupp.single_apply, Finsupp.single_apply, smul_eq_mul]
       by_cases h : (m, j') = (i, j)
       · obtain ⟨rfl, rfl⟩ := Prod.mk.injEq _ _ _ _ ▸ h
         simp
-      · rw [ite_eq_right h]
+      · rw [ite_eq_right (by simp only [Prod.ext_iff] at h ⊢; omega)]
         rw [ite_eq_right (by simp only [Prod.ext_iff] at h ⊢; omega)]
         ring
   have := LinearMap.congr_fun key a
   simpa only [LinearMap.smul_apply, LinearMap.coe_comp, Function.comp_apply,
-    LinearEquiv.coe_coe, Finsupp.lapply_apply, smul_eq_mul] using this
+    LinearEquiv.coe_toLinearMap, FunLike.evalLinearMap_apply, smul_eq_mul] using this
 
 /-- The `y`-degree of an element: the largest `y`-exponent appearing in its basis expansion. -/
 private noncomputable def yDeg (a : WeylAlgebra k) : ℕ :=
@@ -400,7 +404,7 @@ private lemma one_mem_of_yDeg_zero (I : TwoSidedIdeal (WeylAlgebra k)) :
         rw [Finsupp.single_apply]
         by_cases hp : p = (0, 0)
         · rw [hp, ite_eq_left rfl]
-        · rw [ite_eq_right (Ne.symm hp), Finsupp.notMem_support_iff.mp (fun h => hp (hsupp p h))]
+        · rw [ite_eq_right hp, Finsupp.notMem_support_iff.mp (fun h => hp (hsupp p h))]
       have hone : monBasis k (0, 0) = (1 : WeylAlgebra k) := by
         rw [monBasis_apply, WeylAlgebra.monomial]; simp
       have ha1 : a = c • (1 : WeylAlgebra k) := by
@@ -445,7 +449,7 @@ theorem isSimpleRing_charZero : IsSimpleRing (WeylAlgebra k) := by
     have h2 := congrArg (polyRep k) h
     rw [map_zero, map_one] at h2
     have h3 := congrArg (fun f : Module.End k (Polynomial k) => f Polynomial.X) h2
-    simp only [LinearMap.zero_apply, Module.End.one_apply] at h3
+    simp only [LinearMap.zero_apply, one_apply_eq_self] at h3
     exact Polynomial.X_ne_zero h3.symm
   have : Nontrivial (WeylAlgebra k) := ⟨0, 1, hnt⟩
   apply IsSimpleRing.of_eq_bot_or_eq_top
@@ -453,7 +457,8 @@ theorem isSimpleRing_charZero : IsSimpleRing (WeylAlgebra k) := by
   rw [or_iff_not_imp_left]
   intro hI
   obtain ⟨a, haI, ha⟩ :=
-    IsConcreteLE.exists_of_lt (bot_lt_iff_ne_bot.mpr hI : (⊥ : TwoSidedIdeal (WeylAlgebra k)) < I)
+    exists_mem_notMem_of_lt
+      (bot_lt_iff_ne_bot.mpr hI : (⊥ : TwoSidedIdeal (WeylAlgebra k)) < I)
   rw [TwoSidedIdeal.mem_bot] at ha
   exact (I.one_mem_iff).mp (one_mem_of_mem k I (yDeg k a) a rfl haI ha)
 
@@ -526,30 +531,32 @@ private lemma repr_adx_applyP (a : WeylAlgebra k) (i j : ℕ) :
     (monBasisP k).repr (adx k a) (i, j)
       = -((j : k) + 1) * (monBasisP k).repr a (i, j + 1) := by
   have key :
-      (Finsupp.lapply (i, j)).comp (((monBasisP k).repr.toLinearMap).comp (adx k))
+      (FunLike.evalLinearMap k (ℕ × ℕ →₀ k) (i, j)).comp
+        (((monBasisP k).repr.toLinearMap).comp (adx k))
         = (-((j : k) + 1)) •
-            (Finsupp.lapply (i, j + 1)).comp ((monBasisP k).repr.toLinearMap) := by
+            (FunLike.evalLinearMap k (ℕ × ℕ →₀ k) (i, j + 1)).comp
+              ((monBasisP k).repr.toLinearMap) := by
     apply (monBasisP k).ext
     rintro ⟨i', j'⟩
     simp only [LinearMap.smul_apply, LinearMap.coe_comp, Function.comp_apply,
-      LinearEquiv.coe_coe, Finsupp.lapply_apply, smul_eq_mul]
+      LinearEquiv.coe_toLinearMap, FunLike.evalLinearMap_apply, smul_eq_mul]
     rw [monBasisP_apply k (i', j'), repr_monomialP]
     cases j' with
     | zero =>
       rw [adx_monomial_zero, map_zero]
       simp [Prod.ext_iff]
     | succ n =>
-      rw [adx_monomial_succ, map_smul, repr_monomialP, Finsupp.smul_apply,
+      rw [adx_monomial_succ, map_smul, repr_monomialP, smul_apply,
         Finsupp.single_apply, Finsupp.single_apply, smul_eq_mul]
       by_cases h : (i', n) = (i, j)
       · obtain ⟨rfl, rfl⟩ := Prod.mk.injEq _ _ _ _ ▸ h
         simp
-      · rw [ite_eq_right h]
+      · rw [ite_eq_right (by simp only [Prod.ext_iff] at h ⊢; omega)]
         rw [ite_eq_right (by simp only [Prod.ext_iff] at h ⊢; omega)]
         ring
   have := LinearMap.congr_fun key a
   simpa only [LinearMap.smul_apply, LinearMap.coe_comp, Function.comp_apply,
-    LinearEquiv.coe_coe, Finsupp.lapply_apply, smul_eq_mul] using this
+    LinearEquiv.coe_toLinearMap, FunLike.evalLinearMap_apply, smul_eq_mul] using this
 
 /-- Coordinate formula for `ad_y` in the char-free monomial basis: the `(i, j)` coordinate of
 `ad_y a` is `(i+1)` times the `(i+1, j)` coordinate of `a`. -/
@@ -557,30 +564,32 @@ private lemma repr_ady_applyP (a : WeylAlgebra k) (i j : ℕ) :
     (monBasisP k).repr (ady k a) (i, j)
       = ((i : k) + 1) * (monBasisP k).repr a (i + 1, j) := by
   have key :
-      (Finsupp.lapply (i, j)).comp (((monBasisP k).repr.toLinearMap).comp (ady k))
+      (FunLike.evalLinearMap k (ℕ × ℕ →₀ k) (i, j)).comp
+        (((monBasisP k).repr.toLinearMap).comp (ady k))
         = (((i : k) + 1)) •
-            (Finsupp.lapply (i + 1, j)).comp ((monBasisP k).repr.toLinearMap) := by
+            (FunLike.evalLinearMap k (ℕ × ℕ →₀ k) (i + 1, j)).comp
+              ((monBasisP k).repr.toLinearMap) := by
     apply (monBasisP k).ext
     rintro ⟨i', j'⟩
     simp only [LinearMap.smul_apply, LinearMap.coe_comp, Function.comp_apply,
-      LinearEquiv.coe_coe, Finsupp.lapply_apply, smul_eq_mul]
+      LinearEquiv.coe_toLinearMap, FunLike.evalLinearMap_apply, smul_eq_mul]
     rw [monBasisP_apply k (i', j'), repr_monomialP]
     cases i' with
     | zero =>
       rw [ady_monomial_zero, map_zero]
       simp [Prod.ext_iff]
     | succ m =>
-      rw [ady_monomial_succ, map_smul, repr_monomialP, Finsupp.smul_apply,
+      rw [ady_monomial_succ, map_smul, repr_monomialP, smul_apply,
         Finsupp.single_apply, Finsupp.single_apply, smul_eq_mul]
       by_cases h : (m, j') = (i, j)
       · obtain ⟨rfl, rfl⟩ := Prod.mk.injEq _ _ _ _ ▸ h
         simp
-      · rw [ite_eq_right h]
+      · rw [ite_eq_right (by simp only [Prod.ext_iff] at h ⊢; omega)]
         rw [ite_eq_right (by simp only [Prod.ext_iff] at h ⊢; omega)]
         ring
   have := LinearMap.congr_fun key a
   simpa only [LinearMap.smul_apply, LinearMap.coe_comp, Function.comp_apply,
-    LinearEquiv.coe_coe, Finsupp.lapply_apply, smul_eq_mul] using this
+    LinearEquiv.coe_toLinearMap, FunLike.evalLinearMap_apply, smul_eq_mul] using this
 
 end CharPCenter
 
@@ -606,7 +615,7 @@ theorem center_charP (k : Type*) [Field k] (p : ℕ) [Fact (Nat.Prime p)] [CharP
       intro i j hj
       obtain ⟨j, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : j ≠ 0)
       have h := repr_adx_applyP k z i j
-      rw [hadx, map_zero, Finsupp.zero_apply] at h
+      rw [hadx, map_zero, zero_apply] at h
       have h2 : ((j : k) + 1) * c (i, j + 1) = 0 :=
         neg_eq_zero.mp (by rw [← neg_mul]; exact h.symm)
       rw [show ((j + 1 : ℕ) : k) = (j : k) + 1 by push_cast; ring]
@@ -616,7 +625,7 @@ theorem center_charP (k : Type*) [Field k] (p : ℕ) [Fact (Nat.Prime p)] [CharP
       intro i j hi
       obtain ⟨i, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : i ≠ 0)
       have h := repr_ady_applyP k z i j
-      rw [hady, map_zero, Finsupp.zero_apply] at h
+      rw [hady, map_zero, zero_apply] at h
       have h2 : ((i : k) + 1) * c (i + 1, j) = 0 := by rw [← h]
       rw [show ((i + 1 : ℕ) : k) = (i : k) + 1 by push_cast; ring]
       exact h2
@@ -787,30 +796,30 @@ theorem exists_normalForm (k : Type*) [Field k] [IsAlgClosed k] (p : ℕ)
   set N : Module.End k V := Algebra.lsmul k k V (WeylAlgebra.y k) - lam • 1 with hN
   have hNstep : ∀ i : ℕ, N (w (i + 1)) = ((i + 1 : ℕ) : k) • w i := by
     intro i
-    rw [hwv (i + 1), hN, LinearMap.sub_apply, LinearMap.smul_apply, Module.End.one_apply,
+    rw [hwv (i + 1), hN, LinearMap.sub_apply, LinearMap.smul_apply, one_apply_eq_self,
       Algebra.lsmul_apply, ← mul_smul, y_mul_x_pow_succ k i, add_smul, mul_smul, hyv,
       smul_comm (WeylAlgebra.x k ^ (i + 1)) lam v,
       ← Nat.cast_smul_eq_nsmul k (i + 1) (WeylAlgebra.x k ^ i), smul_assoc, hwv i]
     abel
   have hN0 : N (w 0) = 0 := by
-    rw [hwv, hN, LinearMap.sub_apply, LinearMap.smul_apply, Module.End.one_apply,
+    rw [hwv, hN, LinearMap.sub_apply, LinearMap.smul_apply, one_apply_eq_self,
       Algebra.lsmul_apply, pow_zero, one_smul, hyv, sub_self]
   have hkill1 : ∀ i : ℕ, (N ^ (i + 1)) (w i) = 0 := by
     intro i
     induction i with
     | zero => rw [pow_one]; exact hN0
-    | succ n ih => rw [pow_succ, Module.End.mul_apply, hNstep, map_smul, ih, smul_zero]
+    | succ n ih => rw [pow_succ, mul_apply_eq_comp, hNstep, map_smul, ih, smul_zero]
   have hval : ∀ i : ℕ, (N ^ i) (w i) = ((i.factorial : ℕ) : k) • v := by
     intro i
     induction i with
-    | zero => rw [pow_zero, Module.End.one_apply, hw0, Nat.factorial_zero, Nat.cast_one, one_smul]
+    | zero => rw [pow_zero, one_apply_eq_self, hw0, Nat.factorial_zero, Nat.cast_one, one_smul]
     | succ n ih =>
-      rw [pow_succ, Module.End.mul_apply, hNstep, map_smul, ih, smul_smul, ← Nat.cast_mul,
+      rw [pow_succ, mul_apply_eq_comp, hNstep, map_smul, ih, smul_smul, ← Nat.cast_mul,
         ← Nat.factorial_succ]
   have hkill_gen : ∀ (m j : ℕ), j < m → (N ^ m) (w j) = 0 := by
     intro m j hjm
     obtain ⟨t, ht⟩ : ∃ t, m = t + (j + 1) := ⟨m - (j + 1), by omega⟩
-    rw [ht, pow_add, Module.End.mul_apply, hkill1, map_zero]
+    rw [ht, pow_add, mul_apply_eq_comp, hkill1, map_zero]
   -- The `p` vectors `w 0, …, w (p-1)` are linearly independent.
   have hli : ∀ n : ℕ, n ≤ p → LinearIndependent k (fun i : Fin n => w (i : ℕ)) := by
     intro n
@@ -878,7 +887,7 @@ theorem exists_normalForm (k : Type*) [Field k] [IsAlgClosed k] (p : ℕ)
         obtain ⟨i, rfl⟩ := hu
         change WeylAlgebra.y k • w (i : ℕ) ∈ Wk
         have hNexp : N (w (i : ℕ)) = WeylAlgebra.y k • w (i : ℕ) - lam • w (i : ℕ) := by
-          rw [hN, LinearMap.sub_apply, LinearMap.smul_apply, Module.End.one_apply,
+          rw [hN, LinearMap.sub_apply, LinearMap.smul_apply, one_apply_eq_self,
             Algebra.lsmul_apply]
         have hNwi : N (w (i : ℕ)) ∈ Wk := by
           cases hci : (i : ℕ) with
@@ -943,7 +952,7 @@ theorem exists_normalForm (k : Type*) [Field k] [IsAlgClosed k] (p : ℕ)
       rw [h0, Fin.val_zero, hw0, hyv, hp, CharP.cast_eq_zero k p, zero_smul, add_zero]
     · -- Interior: this is exactly the lowering relation `N (w (i+1)) = (i+1) • w i`.
       have hN' := hNstep (i : ℕ)
-      rw [hN, LinearMap.sub_apply, LinearMap.smul_apply, Module.End.one_apply,
+      rw [hN, LinearMap.sub_apply, LinearMap.smul_apply, one_apply_eq_self,
         Algebra.lsmul_apply, sub_eq_iff_eq_add'] at hN'
       rw [hval, hN']
 

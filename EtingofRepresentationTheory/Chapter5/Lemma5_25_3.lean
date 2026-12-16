@@ -265,9 +265,8 @@ private lemma Etingof.nonscalar_char_sum
       change (Algebra.leftMulMatrix b
         ((algebraMap (GaloisField p n) (GaloisField p (2 * n))) (a : GaloisField p n))) i j = _
       rw [Algebra.leftMulMatrix_eq_repr_mul, Algebra.algebraMap_eq_smul_one,
-          smul_mul_assoc, one_mul, map_smul, Finsupp.smul_apply, smul_eq_mul,
+          smul_mul_assoc, one_mul, map_smul, smul_apply, smul_eq_mul,
           b.repr_self, Finsupp.single_apply, mul_ite, mul_one, mul_zero]
-      simp only [eq_comm]
     -- scalarToElliptic(a) is not elliptic (it's scalar)
     have h_ste_not_ell : ∀ a : (GaloisField p n)ˣ,
         ¬GL2.IsElliptic (p := p) (n := n)

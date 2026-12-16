@@ -224,7 +224,7 @@ def rhoHom [NeZero p] (z : ℂ) (hz : z ^ p = 1) :
     simp [rhoLin_apply]
   map_mul' g g' := by
     refine LinearMap.ext fun f => funext fun t => ?_
-    simp only [Module.End.mul_apply, rhoLin_apply, mul_a, mul_b, mul_c]
+    simp only [mul_apply_eq_comp, rhoLin_apply, mul_a, mul_b, mul_c]
     rw [← mul_assoc, ← zpow_val_add hz,
       show (g.b + g'.b) * t - (g.c + g'.c + g.a * g'.b)
           = (g.b * t - g.c) + (g'.b * (t - g.a) - g'.c) from by ring,
@@ -504,7 +504,7 @@ center `{⟨0,0,c⟩}`, which lies in the commutator subgroup, and `ℂˣ` is ab
 theorem abHom_ker_le_ker [Fact p.Prime] (ρ : Heisenberg p →* ℂˣ) :
     (abHom p).ker ≤ ρ.ker := by
   have : NeZero p := ⟨(Fact.out : p.Prime).ne_zero⟩
-  refine le_trans ?_ (Abelianization.commutator_subset_ker ρ)
+  refine le_trans ?_ (Group.Abelianization.commutator_le_ker ρ)
   intro g hg
   rw [MonoidHom.mem_ker, abHom_apply] at hg
   have hab : (g.a, g.b) = (0, 0) := ofAdd_eq_one.mp hg
@@ -667,7 +667,7 @@ theorem R1_decomposes [Fact p.Prime]
     intro g
     have hlinv : Function.LeftInverse (ρ g⁻¹) (ρ g) := by
       intro w
-      rw [← Module.End.mul_apply, ← map_mul, inv_mul_cancel, map_one, Module.End.one_apply]
+      rw [← mul_apply_eq_comp, ← map_mul, inv_mul_cancel, map_one, one_apply_eq_self]
     exact hlinv.injective
   -- Each line is `ρ g`-stable, so `ρ g (v i) = (ρ g (v i) 0) • v i`.
   have hscale : ∀ (i : Fin p) (g : Heisenberg p), ρ g (v i) = (ρ g (v i) 0) • v i := by
@@ -687,7 +687,7 @@ theorem R1_decomposes [Fact p.Prime]
       ρ (g * h) (v i) 0 = ρ g (v i) 0 * ρ h (v i) 0 := by
     intro i g h
     have hgh : ρ (g * h) (v i) = ρ h (v i) 0 • ρ g (v i) := by
-      rw [map_mul, Module.End.mul_apply]
+      rw [map_mul, mul_apply_eq_comp]
       nth_rewrite 1 [hscale i h]
       rw [map_smul]
     rw [hgh, Pi.smul_apply, smul_eq_mul]; ring
@@ -697,7 +697,7 @@ theorem R1_decomposes [Fact p.Prime]
       map_one' := by
         apply Units.ext
         change ρ (1 : Heisenberg p) (v i) 0 = 1
-        rw [map_one, Module.End.one_apply]; exact hv0 i
+        rw [map_one, one_apply_eq_self]; exact hv0 i
       map_mul' := fun g h => by
         apply Units.ext
         change ρ (g * h) (v i) 0 = ρ g (v i) 0 * ρ h (v i) 0

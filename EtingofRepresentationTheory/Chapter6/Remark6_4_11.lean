@@ -367,6 +367,7 @@ theorem exists_mem_weylGroup_eq_coxeterElement (hDynkin : IsDynkinDiagram n adj)
     ∃ w ∈ weylGroup hDynkin, ∀ v, w v = coxeterElement n adj v := by
   obtain ⟨w, hw, hwv⟩ := exists_mem_weylGroup_eq_foldr hDynkin (List.finRange n)
   refine ⟨w, hw, fun v => ?_⟩
-  rw [hwv v, coxeterElement, List.ofFn_eq_map]
+  rw [hwv v, coxeterElement]
+  simp only [List.ofFn_eq_map]
 
 end Etingof

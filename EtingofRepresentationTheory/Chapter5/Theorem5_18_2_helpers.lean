@@ -187,7 +187,8 @@ private lemma multilinear_polarization (f : Fin n → Module.End k V) :
       ((-1 : k) ^ (n - S.card)) •
         PiTensorProduct.map (fun (_ : Fin n) => ∑ i ∈ S, f i) := by
   classical
-  set F := PiTensorProduct.mapMultilinear k (fun _ : Fin n => V) (fun _ => V)
+  set F := PiTensorProduct.mapMultilinear (σ₁₂ := RingHom.id k) k (fun _ : Fin n => V)
+    (fun _ => V)
   -- Step 1: Expand each F(const(∑_{i∈S} f i)) using multilinearity
   conv_rhs =>
     arg 2; ext S

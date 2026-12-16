@@ -206,7 +206,7 @@ def permRep : Representation ℂ S3 (Fin 3 → ℂ) where
     refine LinearMap.ext fun f => ?_; funext i; simp [LinearMap.funLeft_apply]
   map_mul' a b := by
     refine LinearMap.ext fun f => ?_; funext i
-    simp only [Module.End.mul_apply, LinearMap.funLeft_apply, mul_inv_rev, Equiv.Perm.coe_mul,
+    simp only [mul_apply_eq_comp, LinearMap.funLeft_apply, mul_inv_rev, Equiv.Perm.coe_mul,
       Function.comp_apply]
 
 @[simp] lemma permRep_apply (σ : S3) (f : Fin 3 → ℂ) (i : Fin 3) :

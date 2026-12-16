@@ -80,7 +80,7 @@ theorem IsProjectiveGenerator.exists_finite_biproduct_epi
   have : IsNoetherianObject X := isNoetherianObject_of_finiteDimensionalOrder_subobject X
   -- The subobjects of `X` that are images of finite maps `P^n ⟶ X`.
   let S : Set (Subobject X) :=
-    fun Y => ∃ (n : ℕ) (v : Fin n → (P ⟶ X)), imageSubobject (biproduct.desc v) = Y
+    {Y | ∃ (n : ℕ) (v : Fin n → (P ⟶ X)), imageSubobject (biproduct.desc v) = Y}
   have hSne : S.Nonempty :=
     ⟨imageSubobject (biproduct.desc (finZeroElim : Fin 0 → (P ⟶ X))), 0, finZeroElim, rfl⟩
   -- By the ascending chain condition, `S` has a maximal element.

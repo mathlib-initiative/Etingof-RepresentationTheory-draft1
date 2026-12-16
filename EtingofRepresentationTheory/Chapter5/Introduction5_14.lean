@@ -209,7 +209,7 @@ noncomputable def sMap : MonoidAlgebra ℂ (Equiv.Perm (Fin n)) →ₗ[ℂ] srcM
 @[simp] lemma sMap_single (x : Equiv.Perm (Fin n)) (r : ℂ) :
     sMap n la (MonoidAlgebra.single x r)
       = r • Representation.IndV.mk (RowSubgroup n la).subtype (trivRep n la) x⁻¹ 1 := by
-  rw [sMap, LinearMap.comp_apply, LinearEquiv.coe_coe, toFinsuppLE_apply,
+  rw [sMap, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, toFinsuppLE_apply,
     MonoidAlgebra.coeff_single]
   exact Finsupp.linearCombination_single ℂ r x
 
@@ -224,7 +224,7 @@ noncomputable def Gfull : MonoidAlgebra ℂ (Equiv.Perm (Fin n)) →ₗ[ℂ] src
     Gfull n la (MonoidAlgebra.single x r)
       = r • ((Fintype.card (↥(RowSubgroup n la)) : ℂ)⁻¹ •
           Representation.IndV.mk (RowSubgroup n la).subtype (trivRep n la) x⁻¹ 1) := by
-  rw [Gfull, LinearMap.comp_apply, LinearEquiv.coe_coe, toFinsuppLE_apply,
+  rw [Gfull, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, toFinsuppLE_apply,
     MonoidAlgebra.coeff_single]
   exact Finsupp.linearCombination_single ℂ r x
 
@@ -352,7 +352,7 @@ lemma linEquiv_intertwine (g : Equiv.Perm (Fin n)) :
       = (targetRep n la g) ∘ₗ (linEquiv n la) := by
   apply LinearMap.ext
   intro x
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, linEquiv, LinearEquiv.ofBijective_apply]
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, linEquiv, LinearEquiv.ofBijective_apply]
   apply Subtype.ext
   change Ffull n la (Etingof.Definition5_8_1 (RowSubgroup n la) (trivRep n la) g x)
       = leftMulRep n g (Ffull n la x)

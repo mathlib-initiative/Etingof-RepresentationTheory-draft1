@@ -95,7 +95,7 @@ theorem polyRightDegreeFDRep_formalCharacter
   apply MvPolynomial.ext
   intro μ
   rw [formalCharacter_polyRightDegreeFDRep_coeff, MvPolynomial.coeff_sum]
-  simp_rw [MvPolynomial.coeff_smul, smul_eq_mul]
+  simp_rw [AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul]
   by_cases h : (∑ j, μ j) = d
   · rw [ite_eq_left h]
     exact (cauchy_schur_coeff_multichoose N d μ h).symm

@@ -71,7 +71,7 @@ theorem FDRep.character_isIntegral
       -- `(1 : End) v = r ^ N • v`, i.e. `v = r ^ N • v`.
       have happ : v = r ^ N • v := by
         have h := hv.apply_eq_smul
-        rwa [Module.End.one_apply] at h
+        rwa [one_apply_eq_self] at h
       have : (r ^ N - 1) • v = 0 := by
         rw [sub_smul, one_smul, ← happ, sub_self]
       rcases smul_eq_zero.mp this with hz | hz

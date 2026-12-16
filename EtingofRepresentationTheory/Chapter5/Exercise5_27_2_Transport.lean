@@ -162,7 +162,7 @@ theorem exists_charRep_iso_of_finrank_eq_one (S : FDRep ℂ G) (hdim : finrank �
     have h2 : S.ρ (g * h) = (S.character g * S.character h : ℂ) • LinearMap.id := by
       rw [map_mul, rho_eq_character_smul S hdim g, rho_eq_character_smul S hdim h]
       ext x
-      simp only [Module.End.mul_apply, LinearMap.smul_apply, LinearMap.id_coe, id_eq, smul_smul]
+      simp only [mul_apply_eq_comp, LinearMap.smul_apply, LinearMap.id_coe, id_eq, smul_smul]
     rw [← h1, ← h2]
   have hne : ∀ g : G, S.character g ≠ 0 := by
     intro g h0

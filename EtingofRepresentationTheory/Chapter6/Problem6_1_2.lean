@@ -106,11 +106,11 @@ private theorem repr_apply_eq_sum (g : G) (v : V) (a : Fin d) :
     b.repr (ρ g v) a = ∑ c : Fin d, b.repr v c * b.repr (ρ g (b c)) a := by
   conv_lhs => rw [← b.sum_repr v]
   simp only [map_sum, LinearMapClass.map_smul]
-  change (Finsupp.applyAddHom a) (∑ x, (b.repr v) x • b.repr (ρ g (b x))) = _
+  change (FunLike.evalAddMonoidHom (Fin d →₀ k) a) (∑ x, (b.repr v) x • b.repr (ρ g (b x))) = _
   rw [map_sum]
   refine Finset.sum_congr rfl fun c _ => ?_
   change ((b.repr v c) • b.repr (ρ g (b c))) a = _
-  rw [Finsupp.smul_apply, smul_eq_mul]
+  rw [smul_apply, smul_eq_mul]
 
 omit [MulAction G V] in
 /-- Evaluating the orbit comorphism at a group element recovers the coordinates

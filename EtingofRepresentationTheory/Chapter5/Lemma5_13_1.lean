@@ -479,8 +479,6 @@ private theorem sandwich_not_mem {n : ℕ} {la : Nat.Partition n}
       Algebra.smul_mul_assoc]
   exact h1.trans (hσt ▸ h2)
 
-set_option maxHeartbeats 800000 in
--- The nested group-algebra normalization is substantially slower on the opaque representation.
 /-- Dual sandwich (member case): for p ∈ P_λ, q ∈ Q_λ,
 a_λ * of(p*q) * b_λ = sign(q) • (a_λ · b_λ). -/
 private lemma dual_sandwich_mem {n : ℕ} {la : Nat.Partition n}
@@ -492,7 +490,6 @@ private lemma dual_sandwich_mem {n : ℕ} {la : Nat.Partition n}
   rw [map_mul (MonoidAlgebra.of ℂ _)]
   simp only [mul_assoc]
   rw [of_col_mul_ColumnAntisymmetrizer q hq, Algebra.mul_smul_comm, Algebra.mul_smul_comm]
-  congr 1
   rw [← mul_assoc, RowSymmetrizer_mul_of_row p hp]
 
 open Pointwise in

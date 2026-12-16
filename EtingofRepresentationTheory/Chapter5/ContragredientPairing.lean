@@ -44,7 +44,7 @@ theorem contractLeft_dual_invariant (ρ : Representation k G V) (g : G)
   rw [contractLeft_apply, contractLeft_apply,
     Representation.dual_apply, Module.Dual.transpose_apply, LinearMap.comp_apply]
   congr 1
-  rw [← Module.End.mul_apply, ← map_mul, inv_mul_cancel, map_one, Module.End.one_apply]
+  rw [← mul_apply_eq_comp, ← map_mul, inv_mul_cancel, map_one, one_apply_eq_self]
 
 /-- **The canonical evaluation pairing is nonzero.** For a nonzero
 finite-dimensional `V`, the contraction `Module.Dual k V ⊗[k] V → k` is not the

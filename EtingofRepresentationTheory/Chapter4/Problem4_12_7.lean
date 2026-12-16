@@ -462,7 +462,7 @@ lemma qJ_mem_unitary : qJ ∈ unitary ℍ[ℝ] := mem_unitary_iff_normSq.mpr nor
 lemma qK_mem_unitary : qK ∈ unitary ℍ[ℝ] := mem_unitary_iff_normSq.mpr normSq_qK
 
 /-- The quaternion group `Q₈ = {±1, ±i, ±j, ±k}` as a subset of `ℍ[ℝ]`. -/
-def Q8 : Set ℍ[ℝ] := {1, -1, qI, -qI, qJ, -qJ, qK, -qK}
+noncomputable def Q8 : Set ℍ[ℝ] := {1, -1, qI, -qI, qJ, -qJ, qK, -qK}
 
 /-- **Part (c), `Q₈ ⊆ ℍ[ℝ]ˣ`.** Every element of `Q₈` is a unit (lies in `unitary ℍ[ℝ]`,
 equivalently has norm `1`). -/
@@ -525,6 +525,8 @@ lemma rotMat_one : rotMat (1 : ℍ[ℝ]) = 1 := by
 lemma rotMat_neg_one : rotMat (-1 : ℍ[ℝ]) = 1 := by
   rw [rotMat_neg, rotMat_one]
 
+set_option maxHeartbeats 800000 in
+-- Expanding the nine entries of a product of quaternion conjugations is expensive.
 /-- `rotMat` is multiplicative: `rotMat (q₁ * q₂) = rotMat q₁ * rotMat q₂`.  This is the algebraic
 heart of the homomorphism `SU(2) → SO(3)`: `q₁ q₂ · x · star (q₁ q₂) = q₁ (q₂ x star q₂) star q₁`,
 and `q₂ x star q₂` is again imaginary. -/
@@ -740,25 +742,25 @@ theorem so3_euler_zyz (R : Matrix (Fin 3) (Fin 3) ℝ)
   -- Orthonormality relations (row/column dot products).
   have hO02 : R 0 0 * R 2 0 + R 0 1 * R 2 1 + R 0 2 * R 2 2 = 0 := by
     have h := congrFun (congrFun hRRt 0) 2
-    simpa [mul_apply, Fin.sum_univ_three, Matrix.transpose_apply, Matrix.one_apply] using h
+    simpa [Matrix.mul_apply, Fin.sum_univ_three, Matrix.transpose_apply, Matrix.one_apply] using h
   have hO12 : R 1 0 * R 2 0 + R 1 1 * R 2 1 + R 1 2 * R 2 2 = 0 := by
     have h := congrFun (congrFun hRRt 1) 2
-    simpa [mul_apply, Fin.sum_univ_three, Matrix.transpose_apply, Matrix.one_apply] using h
+    simpa [Matrix.mul_apply, Fin.sum_univ_three, Matrix.transpose_apply, Matrix.one_apply] using h
   have hcol2 : R 0 2 ^ 2 + R 1 2 ^ 2 + R 2 2 ^ 2 = 1 := by
     have h := congrFun (congrFun hRtR 2) 2
-    simp only [mul_apply, Fin.sum_univ_three, Matrix.transpose_apply, Matrix.one_apply_eq] at h
+    simp only [Matrix.mul_apply, Fin.sum_univ_three, Matrix.transpose_apply, Matrix.one_apply_eq] at h
     linear_combination h
   have hrow2 : R 2 0 ^ 2 + R 2 1 ^ 2 + R 2 2 ^ 2 = 1 := by
     have h := congrFun (congrFun hRRt 2) 2
-    simp only [mul_apply, Fin.sum_univ_three, Matrix.transpose_apply, Matrix.one_apply_eq] at h
+    simp only [Matrix.mul_apply, Fin.sum_univ_three, Matrix.transpose_apply, Matrix.one_apply_eq] at h
     linear_combination h
   have hcol0 : R 0 0 ^ 2 + R 1 0 ^ 2 + R 2 0 ^ 2 = 1 := by
     have h := congrFun (congrFun hRtR 0) 0
-    simp only [mul_apply, Fin.sum_univ_three, Matrix.transpose_apply, Matrix.one_apply_eq] at h
+    simp only [Matrix.mul_apply, Fin.sum_univ_three, Matrix.transpose_apply, Matrix.one_apply_eq] at h
     linear_combination h
   have hrow0 : R 0 0 ^ 2 + R 0 1 ^ 2 + R 0 2 ^ 2 = 1 := by
     have h := congrFun (congrFun hRRt 0) 0
-    simp only [mul_apply, Fin.sum_univ_three, Matrix.transpose_apply, Matrix.one_apply_eq] at h
+    simp only [Matrix.mul_apply, Fin.sum_univ_three, Matrix.transpose_apply, Matrix.one_apply_eq] at h
     linear_combination h
   -- The four "off-block" entries of `Rz α · Ry β · Rz γ`, forced by orthonormality + cofactors.
   have key00 : R 0 0 * (R 2 0 ^ 2 + R 2 1 ^ 2) = -(R 0 2 * R 2 2 * R 2 0) - R 1 2 * R 2 1 := by
@@ -799,7 +801,7 @@ theorem so3_euler_zyz (R : Matrix (Fin 3) (Fin 3) ℝ)
       refine ⟨α, β, 0, ?_⟩
       ext i j
       fin_cases i <;> fin_cases j <;>
-        simp only [Rz, Ry, mul_apply, Fin.sum_univ_three] <;>
+        simp only [Rz, Ry, Matrix.mul_apply, Fin.sum_univ_three] <;>
         simp <;>
         (try simp only [hca, hsa, hcb, hs0, h22, hz02, hz12, hz20, hz21,
           Real.cos_zero])
@@ -821,7 +823,7 @@ theorem so3_euler_zyz (R : Matrix (Fin 3) (Fin 3) ℝ)
       refine ⟨α, β, 0, ?_⟩
       ext i j
       fin_cases i <;> fin_cases j <;>
-        simp only [Rz, Ry, mul_apply, Fin.sum_univ_three] <;>
+        simp only [Rz, Ry, Matrix.mul_apply, Fin.sum_univ_three] <;>
         simp <;>
         (try simp only [hca, hsa, hcb, hs0, h22, hz02, hz12, hz20, hz21,
           Real.cos_zero])
@@ -846,7 +848,7 @@ theorem so3_euler_zyz (R : Matrix (Fin 3) (Fin 3) ℝ)
     refine ⟨α, β, γ, ?_⟩
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp only [Rz, Ry, mul_apply, Fin.sum_univ_three] <;>
+      simp only [Rz, Ry, Matrix.mul_apply, Fin.sum_univ_three] <;>
       simp <;>
       (try simp only [hca, hsa, hcb, hcg, hsg]) <;>
       (try field_simp)
@@ -985,7 +987,7 @@ lemma mem_commutant_iff {f : Module.End ℝ (Fin 2 → ℂ)} :
         f ((A : Matrix (Fin 2) (Fin 2) ℂ).mulVec v)
           = (A : Matrix (Fin 2) (Fin 2) ℂ).mulVec (f v) := by
   rw [commutant, Subalgebra.mem_centralizer_iff, Set.forall_mem_range]
-  simp only [DFunLike.ext_iff, Module.End.mul_apply, su2Act_apply]
+  simp only [DFunLike.ext_iff, mul_apply_eq_comp, su2Act_apply]
   exact ⟨fun h A v => (h A v).symm, fun h A v => (h A v).symm⟩
 
 /-- `ker f` is `SU(2)`-invariant for `f` in the commutant. -/
@@ -1181,7 +1183,7 @@ lemma ev_surjective : Function.Surjective ev := by
       simp [ev_apply, jMap_apply, e0, Jmat, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
   have evK : ev ⟨iMap * jMap, mul_mem iMap_mem jMap_mem⟩ = ![0, Complex.I] := by
     funext i; fin_cases i <;>
-      simp [ev_apply, Module.End.mul_apply, iMap_apply, jMap_apply, e0, Jmat,
+      simp [ev_apply, mul_apply_eq_comp, iMap_apply, jMap_apply, e0, Jmat,
         dotProduct, Fin.sum_univ_two]
   rw [map_add, map_add, map_add, map_smul, map_smul, map_smul, map_smul, ev1, evI, evJ, evK]
   funext i

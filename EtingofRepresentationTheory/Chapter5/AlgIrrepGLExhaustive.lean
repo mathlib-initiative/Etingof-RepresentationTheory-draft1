@@ -129,7 +129,7 @@ theorem matrixCoeff_equivariant
   funext y
   rw [hmc, evalGLAway_localRightRep, hmc]
   congr 1
-  rw [← Module.End.mul_apply, ← map_mul]
+  rw [← mul_apply_eq_comp, ← map_mul]
 
 /-! ## Exhaustiveness -/
 

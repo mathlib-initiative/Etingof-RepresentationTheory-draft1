@@ -122,7 +122,7 @@ def permRep : Representation ℂ S3 (Fin 3 → ℂ) where
     refine LinearMap.ext fun f => ?_; funext i; simp [LinearMap.funLeft_apply]
   map_mul' a b := by
     refine LinearMap.ext fun f => ?_; funext i
-    simp only [Module.End.mul_apply, LinearMap.funLeft_apply, mul_inv_rev, Equiv.Perm.coe_mul,
+    simp only [mul_apply_eq_comp, LinearMap.funLeft_apply, mul_inv_rev, Equiv.Perm.coe_mul,
       Function.comp_apply]
 
 @[simp] lemma permRep_apply (σ : S3) (f : Fin 3 → ℂ) (i : Fin 3) :
@@ -173,13 +173,13 @@ lemma mem_constLine {x : Fin 3 → ℂ} : x ∈ constLine ↔ ∃ c : ℂ, c •
 lemma permRep_eq_toLin' (g : S3) :
     (permRep g) = ((g⁻¹ : S3).permMatrix ℂ).toLin' := by
   apply LinearMap.ext; intro f; funext i
-  rw [Matrix.toLin'_apply, Matrix.permMatrix_mulVec, permRep_apply]
+  rw [Matrix.toLin'_apply', Matrix.mulVecLin_apply, Matrix.permMatrix_mulVec, permRep_apply]
   rfl
 
 /-- The trace of `permRep g` is the number of fixed points of `g⁻¹` (equivalently of `g`). -/
 lemma trace_permRep (g : S3) :
     LinearMap.trace ℂ (Fin 3 → ℂ) (permRep g) = (Function.fixedPoints ⇑g⁻¹).ncard := by
-  rw [permRep_eq_toLin', Matrix.trace_toLin'_eq, Matrix.trace_permutation]
+  rw [permRep_eq_toLin', Matrix.toLin'_apply', Matrix.trace_mulVecLin_eq, Matrix.trace_permutation]
 
 /-- The number of fixed points of `g`, as a `Finset` cardinality (decidable). -/
 def fixCard (g : S3) : ℕ := (Finset.univ.filter (fun i : Fin 3 => g i = i)).card

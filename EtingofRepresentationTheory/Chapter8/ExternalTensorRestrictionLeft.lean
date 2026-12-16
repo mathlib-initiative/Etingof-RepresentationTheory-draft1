@@ -137,7 +137,7 @@ theorem ι_extRestrictComplexXIsoL_inv (P₁ : ProjectiveResolution M₁)
       (extRestrictObjIsoL (P₁.complex.X i₁) (P₂.complex.X i₂)).inv ≫ (resExtL k A₁ A₂).map
         (ιMapBifunctor P₁.complex P₂.complex (extTensorFunctorLeft k A₁ A₂) (ComplexShape.down ℕ)
           i₁ i₂ n h) := by
-  simp only [extRestrictComplexXIsoL, Iso.trans_inv, PreservesCoproduct.inv_hom,
+  simp only [extRestrictComplexXIsoL, Iso.trans_inv, PreservesCoproduct.iso_inv,
     HomologicalComplex.ιMapBifunctor, HomologicalComplex₂.ιTotal,
     CategoryTheory.GradedObject.ιMapObj, Limits.Sigma.ι_mapIso_inv_assoc,
     Limits.ι_comp_sigmaComparison]

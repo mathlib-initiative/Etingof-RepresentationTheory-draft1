@@ -75,7 +75,7 @@ omit [Group G] in
 /-- Every coefficient of `P = ∑_g g` equals `1`. -/
 @[simp] lemma groupSum_apply (x : G) : (groupSum k G).coeff x = 1 := by
   classical
-  rw [groupSum, MonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply,
+  rw [groupSum, MonoidAlgebra.coeff_sum, sum_apply,
     Finset.sum_eq_single x
     (fun b _ hb => by simp [hb])
     (fun hx => absurd (Finset.mem_univ x) hx)]
@@ -297,7 +297,7 @@ noncomputable def subInclusion (V : FDRep k G) (S : Subrepresentation V.ρ) :
 private lemma nontrivial_carrier_of_simple (V : FDRep k G) [Simple V] : Nontrivial V.V := by
   by_contra h
   rw [not_nontrivial_iff_subsingleton] at h
-  apply id_nonzero V
+  apply id_ne_zero V
   apply (forget₂ (FDRep k G) (FGModuleCat k)).map_injective
   apply (forget₂ (FGModuleCat k) (ModuleCat k)).map_injective
   ext x

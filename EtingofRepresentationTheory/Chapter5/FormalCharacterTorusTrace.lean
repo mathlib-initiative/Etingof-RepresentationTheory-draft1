@@ -133,7 +133,7 @@ theorem glWeightSpace_diagTorusOn_apply
   induction s using Finset.induction with
   | empty => rw [diagTorusOn_empty, map_one]; simp
   | insert a s ha ih =>
-    rw [diagTorusOn_insert k N a s t ha, map_mul, Module.End.mul_apply, ih, map_smul,
+    rw [diagTorusOn_insert k N a s t ha, map_mul, mul_apply_eq_comp, ih, map_smul,
       glWeightSpace_diagUnit_apply M μ a (t a) hv, Finset.prod_insert ha, smul_smul,
       mul_comm ((t a : k) ^ μ a) (∏ i ∈ s, (t i : k) ^ μ i)]
 

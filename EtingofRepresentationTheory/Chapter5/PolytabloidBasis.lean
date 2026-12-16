@@ -247,14 +247,14 @@ private lemma columnAntisymmetrizer_apply_not_mem' (n : ℕ) (la : Nat.Partition
     ((↑(↑(Equiv.Perm.sign (q : Equiv.Perm (Fin n))) : ℤ) : ℂ) •
       MonoidAlgebra.single (q : Equiv.Perm (Fin n)) (1 : ℂ))).coeff σ = 0
   rw [MonoidAlgebra.coeff_sum]
-  change (Finsupp.applyAddHom σ) (∑ q : ↥(ColumnSubgroup n la),
+  change (FunLike.evalAddMonoidHom (Equiv.Perm (Fin n) →₀ ℂ) σ) (∑ q : ↥(ColumnSubgroup n la),
     (((↑(↑(Equiv.Perm.sign (q : Equiv.Perm (Fin n))) : ℤ) : ℂ) •
       MonoidAlgebra.single (q : Equiv.Perm (Fin n)) (1 : ℂ))).coeff) = 0
   rw [map_sum]
   exact Fintype.sum_eq_zero _ (fun q => by
   change ((↑(↑(Equiv.Perm.sign (q : Equiv.Perm (Fin n))) : ℤ) : ℂ) •
     (Finsupp.single (q : Equiv.Perm (Fin n)) (1 : ℂ))) σ = 0
-  rw [Finsupp.smul_apply, smul_eq_mul, Finsupp.single_apply]
+  rw [smul_apply, smul_eq_mul, Finsupp.single_apply]
   split_ifs with h
   · exact absurd (h ▸ q.prop) hσ
   · ring)
@@ -268,11 +268,11 @@ private lemma rowSymmetrizer_apply_not_mem' (n : ℕ) (la : Nat.Partition n)
   change (∑ p : ↥(RowSubgroup n la),
     MonoidAlgebra.single (p : Equiv.Perm (Fin n)) (1 : ℂ)).coeff σ = 0
   rw [MonoidAlgebra.coeff_sum]
-  change (Finsupp.applyAddHom σ) (∑ p : ↥(RowSubgroup n la),
+  change (FunLike.evalAddMonoidHom (Equiv.Perm (Fin n) →₀ ℂ) σ) (∑ p : ↥(RowSubgroup n la),
     (MonoidAlgebra.single (p : Equiv.Perm (Fin n)) (1 : ℂ)).coeff) = 0
   rw [map_sum]
   exact Fintype.sum_eq_zero _ (fun p => by
-    simp only [Finsupp.applyAddHom_apply]
+    simp only [FunLike.evalAddMonoidHom_apply]
     rw [MonoidAlgebra.coeff_single, Finsupp.single_apply]
     split_ifs with h
     · exact absurd (h ▸ p.prop) hσ
@@ -341,7 +341,7 @@ theorem youngSymmetrizer_pq_coeff (n : ℕ) (la : Nat.Partition n)
           ((↑(↑(Equiv.Perm.sign q'.val) : ℤ) : ℂ) *
             (RowSymmetrizer n la : SymGroupAlgebra n) (q'.val⁻¹ * (q * p)))
     rw [MonoidAlgebra.coeff_sum]
-    change (Finsupp.applyAddHom (q * p))
+    change (FunLike.evalAddMonoidHom (Equiv.Perm (Fin n) →₀ ℂ) (q * p))
         (∑ q' : ↥(ColumnSubgroup n la),
           ((((↑(↑(Equiv.Perm.sign (q' : Equiv.Perm (Fin n))) : ℤ) : ℂ) •
             MonoidAlgebra.single (q' : Equiv.Perm (Fin n)) (1 : ℂ)) *
@@ -350,7 +350,7 @@ theorem youngSymmetrizer_pq_coeff (n : ℕ) (la : Nat.Partition n)
     apply Finset.sum_congr rfl
     intro q' _
     rw [Algebra.smul_mul_assoc]
-    simp [MonoidAlgebra.coeff_single_mul_apply]
+    simp [MonoidAlgebra.coeff_single_mul_apply, FunLike.evalAddMonoidHom_apply]
   rw [heval]
   -- Only q' = q contributes: q'⁻¹ * (q * p) ∈ P_λ iff q' = q
   rw [Finset.sum_eq_single (⟨q, hq⟩ : ↥(ColumnSubgroup n la))]
@@ -361,15 +361,15 @@ theorem youngSymmetrizer_pq_coeff (n : ℕ) (la : Nat.Partition n)
       change (∑ p' : ↥(RowSubgroup n la),
         MonoidAlgebra.single (p' : Equiv.Perm (Fin n)) (1 : ℂ)).coeff p = 1
       rw [MonoidAlgebra.coeff_sum]
-      change (Finsupp.applyAddHom p) (∑ p' : ↥(RowSubgroup n la),
+      change (FunLike.evalAddMonoidHom (Equiv.Perm (Fin n) →₀ ℂ) p) (∑ p' : ↥(RowSubgroup n la),
         (MonoidAlgebra.single (p' : Equiv.Perm (Fin n)) (1 : ℂ)).coeff) = 1
       rw [map_sum]
       rw [Finset.sum_eq_single (⟨p, hp⟩ : ↥(RowSubgroup n la))]
-      · simp
+      · simp [FunLike.evalAddMonoidHom_apply]
       · intro ⟨p', _⟩ _ hne
-        simp only [Finsupp.applyAddHom_apply]
+        simp only [FunLike.evalAddMonoidHom_apply]
         rw [MonoidAlgebra.coeff_single, Finsupp.single_apply,
-          ite_eq_right (fun h => hne (Subtype.ext h))]
+          ite_eq_right (fun h => hne (Subtype.ext h.symm))]
       · intro h; exact absurd (Finset.mem_univ _) h]
     ring
   · -- q' ≠ q: q'⁻¹ * (q * p) = (q'⁻¹ * q) * p, and a_λ at this is 0 unless q'⁻¹q ∈ P_λ
@@ -381,19 +381,19 @@ theorem youngSymmetrizer_pq_coeff (n : ℕ) (la : Nat.Partition n)
       MonoidAlgebra.single (p' : Equiv.Perm (Fin n)) (1 : ℂ)).coeff
         (q'⁻¹ * (q * p)) = 0
     rw [MonoidAlgebra.coeff_sum]
-    change (Finsupp.applyAddHom (q'⁻¹ * (q * p)))
+    change (FunLike.evalAddMonoidHom (Equiv.Perm (Fin n) →₀ ℂ) (q'⁻¹ * (q * p)))
       (∑ p' : ↥(RowSubgroup n la),
         (MonoidAlgebra.single (p' : Equiv.Perm (Fin n)) (1 : ℂ)).coeff) = 0
     rw [map_sum]
     apply Fintype.sum_eq_zero
     intro ⟨p', hp'⟩
-    simp only [Finsupp.applyAddHom_apply]
+    simp only [FunLike.evalAddMonoidHom_apply]
     rw [MonoidAlgebra.coeff_single, Finsupp.single_apply]
     rw [ite_eq_right]
     intro heq
     -- q'⁻¹ * q * p = p' implies q'⁻¹ * q = p' * p⁻¹ ∈ P_λ
     have : q'⁻¹ * q = p' * p⁻¹ := by
-      have h : p' = q'⁻¹ * (q * p) := heq
+      have h : p' = q'⁻¹ * (q * p) := heq.symm
       calc q'⁻¹ * q = q'⁻¹ * (q * p) * p⁻¹ := by group
         _ = p' * p⁻¹ := by rw [← h]
     have hqp_row : q'⁻¹ * q ∈ RowSubgroup n la := by

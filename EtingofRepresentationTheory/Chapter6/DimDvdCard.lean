@@ -273,7 +273,8 @@ theorem finrank_dvd_card_of_irreducible {G : Type*} [Group G] [Fintype G]
       = (Fintype.card G : ℂ) / (d : ℂ) := by
     rw [map_div₀, map_natCast, map_natCast]
   have hq_int : IsIntegral ℤ ((Fintype.card G : ℚ) / (d : ℚ)) := by
-    apply (isIntegral_algebraMap_iff (B := ℂ)).mp
+    apply (isIntegral_algHom_iff (IsScalarTower.toAlgHom ℤ ℚ ℂ) (algebraMap ℚ ℂ).injective).mp
+    change IsIntegral ℤ (algebraMap ℚ ℂ _)
     rw [hqmap]; exact hα_int
   obtain ⟨n, hn⟩ := IsIntegrallyClosed.isIntegral_iff.mp hq_int
   -- `n = |G|/d` as rationals, so `n · d = |G|`, hence `d ∣ |G|`.

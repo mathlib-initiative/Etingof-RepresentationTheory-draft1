@@ -338,22 +338,22 @@ private lemma curry_sum_eq_weight (u : (Fin k × Fin N × Fin N) →₀ ℕ) (i 
   | zero =>
     have hz : (0 : (Fin k × Fin N × Fin N) →₀ ℕ).curry = 0 := by
       rw [← Finsupp.coe_curryAddEquiv]; exact map_zero _
-    rw [hz, Finsupp.zero_apply, Finsupp.sum_zero_index, map_zero, Finsupp.zero_apply]
+    rw [hz, zero_apply, Finsupp.sum_zero_index, map_zero, zero_apply]
   | add x y ihx ihy =>
     have hc : (x + y).curry i = x.curry i + y.curry i := by
       have h := map_add Finsupp.curryAddEquiv x y
       simp only [Finsupp.coe_curryAddEquiv] at h
-      rw [h, Finsupp.add_apply]
+      rw [h, add_apply]
     rw [hc, Finsupp.sum_add_index' (fun _ => rfl) (fun _ _ _ => rfl), ihx, ihy,
-      map_add, Finsupp.add_apply]
+      map_add, add_apply]
   | single v c =>
     rw [Finsupp.curry_single, Finsupp.weight_single]
     simp only [matrixWeight]
     by_cases h : v.1 = i
-    · rw [Finsupp.single_apply, ite_eq_left h, Finsupp.sum_single_index rfl,
-        Finsupp.smul_apply, Finsupp.single_apply, ite_eq_left h, smul_eq_mul, mul_one]
-    · rw [Finsupp.single_apply, ite_eq_right h, Finsupp.sum_zero_index,
-        Finsupp.smul_apply, Finsupp.single_apply, ite_eq_right h, smul_zero]
+    · rw [Finsupp.single_apply, ite_eq_left h.symm, Finsupp.sum_single_index rfl,
+        Finsupp.smul_apply, Finsupp.single_apply, ite_eq_left h.symm, smul_eq_mul, mul_one]
+    · rw [Finsupp.single_apply, ite_eq_right (Ne.symm h), Finsupp.sum_zero_index,
+        Finsupp.smul_apply, Finsupp.single_apply, ite_eq_right (Ne.symm h), smul_zero]
 
 /-- **Realizability.** If, for every letter `i`, the per-letter mass of `u` matches the number of
 slots carrying letter `i` (`hcard`), then `u` is the exponent vector of a generic-tensor monomial:
@@ -391,7 +391,7 @@ private lemma exists_fg_realizes (slot : Fin n → Fin k) (u : (Fin k × Fin N �
         = u.curry := by
       refine Finsupp.ext fun i => ?_
       rw [Finsupp.finsetSum_apply]
-      simp only [Finsupp.single_apply]
+      simp only [Finsupp.single_apply, eq_comm (a := i)]
       rw [← Finset.sum_filter]
       have hrw : ∑ j ∈ Finset.univ.filter (fun j => slot j = i),
             Finsupp.single (h (slot j) j) 1
@@ -442,7 +442,7 @@ theorem weightedHomogeneous_mem_range_endTensorEval
         ∈ LinearMap.range (endTensorEval k N n slot) := by
     intro f g
     refine ⟨(LinearMap.toMatrix (tensorBasis N n) (tensorBasis N n)).symm (Matrix.single f g 1), ?_⟩
-    rw [endTensorEval, LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply]
+    rw [endTensorEval, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply]
     change ∑ a : Fin n → Fin N, ∑ b : Fin n → Fin N,
         algebraMap ℂ (MatrixTupleRing k N) (Matrix.single f g 1 a b)
           * genericTensorMatrix k N n slot b a
@@ -542,7 +542,7 @@ theorem toMatrix_symGroupAction (σ : Equiv.Perm (Fin n)) (p q : Fin n → Fin N
   · rw [ite_eq_right h]
     obtain ⟨i, hi⟩ := Function.ne_iff.mp h
     refine Finset.prod_eq_zero (Finset.mem_univ i) (ite_eq_right fun heq => ?_)
-    exact hi heq.symm
+    exact hi heq
 
 /-- **Block-invariance of the generic tensor matrix.** Conjugating the generic tensor matrix by the
 permutation matrices of a block permutation `τ` (`slot ∘ τ = slot`) leaves it unchanged: permuting
@@ -966,9 +966,9 @@ private theorem reynolds_eq_zero_of_endTensorEval_zero (slot : Fin n → Fin k)
       (if (∑ j : Fin n, Finsupp.single (slot j, g j, f j) 1) = u₀ then
           LinearMap.toMatrix (tensorBasis N n) (tensorBasis N n) W f g else 0)) = 0 := by
     have hc : AddMonoidAlgebra.coeff (endTensorEval k N n slot W) u₀ = 0 := by
-      rw [hW, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
+      rw [hW, AddMonoidAlgebra.coeff_zero, zero_apply]
     rw [hEval] at hc
-    simp_rw [MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial] at hc
+    simp_rw [MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial, eq_comm (a := u₀)] at hc
     exact hc
   -- Block symmetry makes the surviving entries all equal to the `(f₀, g₀)` entry.
   have hconst : ∀ f g : Fin n → Fin N,
