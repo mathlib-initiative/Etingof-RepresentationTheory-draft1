@@ -74,7 +74,7 @@ theorem repr_root_pow (p : R[X]) (hp : p.Monic) {m : ℕ} (hm : m < p.natDegree)
   have hb : AdjoinRoot.root p ^ m = (AdjoinRoot.powerBasis' hp).basis ⟨m, hm⟩ := by
     rw [PowerBasis.coe_basis, AdjoinRoot.powerBasis'_gen]
   rw [hb, Module.Basis.repr_self, Finsupp.single_apply]
-  simp [Fin.ext_iff]
+  simp [Fin.ext_iff, eq_comm]
 
 /-- The companion matrix is exactly the matrix of multiplication by the root in the power
 basis of `AdjoinRoot p`. This is the indexing convention that makes the last column carry the
@@ -88,8 +88,8 @@ theorem companionMatrix_eq_leftMulMatrix (p : R[X]) (hp : p.Monic) :
   by_cases hj : (j : ℕ) = p.natDegree - 1
   · rw [ite_eq_left hj]
     have hjn : (j : ℕ) + 1 = p.natDegree := by omega
-    rw [hjn, root_pow_natDegree p hp, map_sum, Finsupp.finsetSum_apply]
-    simp only [map_smul, Finsupp.smul_apply, repr_root_pow p hp (Fin.is_lt _), smul_eq_mul]
+    rw [hjn, root_pow_natDegree p hp, map_sum, sum_apply]
+    simp only [map_smul, smul_apply, repr_root_pow p hp (Fin.is_lt _), smul_eq_mul]
     rw [Finset.sum_eq_single i]
     · simp
     · intro b _ hb; rw [ite_eq_right (by simpa [Fin.ext_iff, eq_comm] using hb), mul_zero]

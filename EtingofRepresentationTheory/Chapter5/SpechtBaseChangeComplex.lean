@@ -45,6 +45,10 @@ noncomputable section
 
 namespace Etingof
 
+-- The project-wide `respectTransparency false` makes this instance search time out.
+set_option backward.isDefEq.respectTransparency true in
+private instance instFlatRatComplex : Module.Flat ℚ ℂ := inferInstance
+
 open scoped TensorProduct
 open MonoidAlgebra
 
@@ -217,7 +221,7 @@ theorem spechtComplexRatBaseChangeEquiv_equivariant (σ : Equiv.Perm (Fin n)) :
   induction t using TensorProduct.inductionOn with
   | tmul z v =>
     apply Subtype.ext
-    simp only [LinearMap.comp_apply, LinearMap.baseChange_tmul, LinearEquiv.coe_coe,
+    simp only [LinearMap.comp_apply, LinearMap.baseChange_tmul, LinearEquiv.coe_toLinearMap,
       spechtComplexRatBaseChangeEquiv_coe, psiMap_tmul]
     -- both sides equal `of σ * (z • j v)` in `ℂ[S_n]`
     change z • jHom n (MonoidAlgebra.of ℚ _ σ * (v : MonoidAlgebra ℚ (Equiv.Perm (Fin n))))

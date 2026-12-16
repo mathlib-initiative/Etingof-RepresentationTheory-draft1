@@ -166,7 +166,7 @@ of the ground field. -/
 noncomputable def fgModuleCatRegularEndAlgEquiv
     (k : Type w) (A : Type u) [Field k] [Ring A] [Algebra k A] :
     End (fgModuleCatRegular A) ≃ₐ[k] Module.End A A :=
-  AlgEquiv.ofRingEquiv (f := fgModuleCatRegularEndRingEquiv A) (fun c => by
+  AlgEquiv.ofCommutes (e := fgModuleCatRegularEndRingEquiv A) (fun c => by
     apply LinearMap.ext
     intro x
     simp only [fgModuleCatRegularEndRingEquiv, Algebra.algebraMap_eq_smul_one]
@@ -210,10 +210,9 @@ noncomputable def equivalenceEndAlgEquiv
     {D : Type u'} [Category.{v} D] [Preadditive D] [CategoryTheory.Linear k D]
     [HasFiniteBiproducts D]
     (E : C ≌ D) [E.functor.Linear k] (X : C) : End X ≃ₐ[k] End (E.functor.obj X) :=
-  { equivalenceEndRingEquiv E X with
-    commutes' := fun r => End.ext <| by
-      change E.functor.map (r • 𝟙 X) = r • 𝟙 (E.functor.obj X)
-      rw [Functor.Linear.map_smul, E.functor.map_id] }
+  AlgEquiv.ofCommutes (e := equivalenceEndRingEquiv E X) fun r => End.ext <| by
+    change E.functor.map (r • 𝟙 X) = r • 𝟙 (E.functor.obj X)
+    rw [Functor.Linear.map_smul, E.functor.map_id]
 
 /-! ## The finite Morita reconstruction package -/
 

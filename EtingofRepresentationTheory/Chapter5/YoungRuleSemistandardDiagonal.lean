@@ -81,14 +81,14 @@ private theorem polytabloidTab_standardization_rightMul_coeff_zero_or_one {n : �
   · left
     change polytabloidTab T.standardization target = 0
     simp only [polytabloidTab]
-    rw [Finsupp.finsetSum_apply]
+    rw [sum_apply]
     apply Finset.sum_eq_zero
     intro q hqmem
-    rw [Finsupp.smul_apply, smul_eq_mul, Finsupp.single_apply]
+    rw [smul_apply, smul_eq_mul, Finsupp.single_apply]
     have hne : toTabloid n nu (q.val⁻¹ * σ) ≠ target := by
       intro heq
       exact hex ⟨q, heq⟩
-    rw [ite_eq_right hne, mul_zero]
+    rw [ite_eq_right (Ne.symm hne), mul_zero]
 
 /-- The distinguished coordinate of every canonical semistandard vector is nonzero.  Its
 unnormalized value is the cardinality of the nonempty set of content-row permutations that

@@ -35,3 +35,9 @@ checks are the full `lake build`, `scripts/check_proof_placeholders.py
 --enforce-completion`, and the item, dependency, exercise-coverage, and lint
 validators under `scripts/`. Upstream-contribution triage is deliberately not
 part of this project's plan.
+
+## Lean toolchain
+
+This repository tracks every Lean release candidate and stable release; the current
+version is in [`lean-toolchain`](lean-toolchain). It is kept current by an AI agent, see
+[kim-em/toolchain-bumps](https://github.com/kim-em/toolchain-bumps).

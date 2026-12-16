@@ -170,4 +170,4 @@ theorem Etingof.subsingleton_algEquiv_pi_matrix (k : Type*) (A : Type*)
      right_inv := fun _ => Subsingleton.elim _ _
      map_mul' := fun _ _ => Subsingleton.elim _ _
      map_add' := fun _ _ => Subsingleton.elim _ _
-     commutes' := fun _ => Subsingleton.elim _ _ }⟩
+     map_smul' := fun _ _ => Subsingleton.elim _ _ }⟩

@@ -54,7 +54,7 @@ theorem Etingof.Proposition5_3_2
       rw [map_sum]
       -- Goal: ∑_h V.ρ h (V.ρ a v) = ∑_h V.ρ a (V.ρ h v)
       -- Rewrite using V.ρ h (V.ρ a v) = V.ρ (h * a) v and V.ρ a (V.ρ h v) = V.ρ (a * h) v
-      simp_rw [← Module.End.mul_apply, ← map_mul]
+      simp_rw [← mul_apply_eq_comp, ← map_mul]
       -- Goal: ∑_h V.ρ (h * a) v = ∑_h V.ρ (a * h) v
       -- Conjugation by a⁻¹ is bijection on conjugacy class: e(h) = a⁻¹ha, so a·e(h) = h·a
       let e : { h : G // IsConj g h } ≃ { h : G // IsConj g h } :=
@@ -75,7 +75,7 @@ theorem Etingof.Proposition5_3_2
     -- 𝟙 V is nonzero
     have hid_ne : (𝟙 V : V ⟶ V) ≠ 0 := by
       intro h
-      apply id_nonzero V
+      apply id_ne_zero V
       exact_mod_cast h
     -- Build Action.Hom from σ
     let σ_hom : V ⟶ V :=
@@ -84,7 +84,7 @@ theorem Etingof.Proposition5_3_2
           ext v
           exact congr_fun (congr_arg DFunLike.coe (hσ_comm g)) v }
     -- Every element of End_G(V) is a scalar multiple of 𝟙 V
-    obtain ⟨c, hc_eq⟩ := (finrank_eq_one_iff_of_nonzero' (𝟙 V) hid_ne).mp hrank σ_hom
+    obtain ⟨c, hc_eq⟩ := (finrank_eq_one_iff_of_ne_zero' (𝟙 V) hid_ne).mp hrank σ_hom
     refine ⟨c, ?_⟩
     -- Extract: from hc_eq (categorical), get linear map equality
     have h1 : σ_hom.hom = (c • 𝟙 V).hom := congr_arg Action.Hom.hom hc_eq.symm

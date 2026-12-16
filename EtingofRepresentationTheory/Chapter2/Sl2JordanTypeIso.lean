@@ -62,7 +62,8 @@ theorem intertwine_ker_finrank (φ : M ≃ₗ[ℂ] N) (A : Module.End ℂ M) (B 
     · intro hy
       refine ⟨φ.symm y, ?_, by simp⟩
       have hc := LinearMap.congr_fun h (φ.symm y)
-      simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply] at hc
+      simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
+          LinearEquiv.apply_symm_apply] at hc
       apply φ.injective
       rw [map_zero, ← hc]
       exact hy
@@ -98,7 +99,7 @@ theorem raising_comp_lieEquiv (φ : V ≃ₗ⁅ℂ,sl2⁆ W) :
     raising W ∘ₗ (φ.toLinearEquiv : V →ₗ[ℂ] W)
       = (φ.toLinearEquiv : V →ₗ[ℂ] W) ∘ₗ raising V := by
   ext v
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LieModuleEquiv.coe_toLinearEquiv,
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LieModuleEquiv.coe_toLinearEquiv,
     raising, LieModule.toEnd_apply_apply]
   exact ((φ : V →ₗ⁅ℂ,sl2⁆ W).map_lie sl2_e v).symm
 

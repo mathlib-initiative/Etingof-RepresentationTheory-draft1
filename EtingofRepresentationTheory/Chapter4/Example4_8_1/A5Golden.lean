@@ -587,11 +587,11 @@ lemma zProjPlus_isProj : LinearMap.IsProj (Module.End.eigenspace zEnd muPlus) zP
     have hop : zEnd * zProjPlus = muPlus • zProjPlus := by
       rw [zProjPlus, mul_smul_comm, hzP, smul_comm]
     have h := congr_arg (fun f : Module.End ℂ (↥lam2Sub.toSubmodule) => f x) hop
-    simpa only [Module.End.mul_apply, LinearMap.smul_apply] using h
+    simpa only [mul_apply_eq_comp, LinearMap.smul_apply] using h
   · -- `P⁺` fixes the `μ⁺`-eigenspace pointwise.
     rw [Module.End.mem_eigenspace_iff] at hx
     rw [zProjPlus, LinearMap.smul_apply, LinearMap.sub_apply, LinearMap.smul_apply,
-      Module.End.one_apply, hx, ← sub_smul, smul_smul, muPlus_sub_muMinus,
+      one_apply_eq_self, hx, ← sub_smul, smul_smul, muPlus_sub_muMinus,
       inv_mul_cancel₀ twentyRootFive_ne_zero, one_smul]
 
 /-- **The kernel of `P⁺` is the `μ⁻`-eigenspace of `z`.**  Since `(μ⁺ − μ⁻)⁻¹ ≠ 0`, `P⁺ x = 0`
@@ -603,10 +603,10 @@ lemma ker_zProjPlus : LinearMap.ker zProjPlus = Module.End.eigenspace zEnd muMin
   constructor
   · rintro (h | h)
     · exact absurd h (inv_ne_zero twentyRootFive_ne_zero)
-    · rwa [LinearMap.sub_apply, LinearMap.smul_apply, Module.End.one_apply, sub_eq_zero] at h
+    · rwa [LinearMap.sub_apply, LinearMap.smul_apply, one_apply_eq_self, sub_eq_zero] at h
   · intro h
     refine Or.inr ?_
-    rw [LinearMap.sub_apply, LinearMap.smul_apply, Module.End.one_apply, sub_eq_zero]
+    rw [LinearMap.sub_apply, LinearMap.smul_apply, one_apply_eq_self, sub_eq_zero]
     exact h
 
 /-- **`tr P⁺ = 3`.**  Linearity of the trace gives `tr P⁺ = (20√5)⁻¹(tr z − μ⁻·tr 1)

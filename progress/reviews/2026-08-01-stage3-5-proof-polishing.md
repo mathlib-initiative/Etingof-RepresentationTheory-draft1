@@ -3,9 +3,9 @@
 Completed 2026-08-01 against a successful full repository build with the Mathlib standard linter set enabled.
 
 - Provider-backed book items reviewed: 405
-- Conservative source-facing theorem/opaque inventory: 11487
-- Kernel proof declarations including generated helpers: 27034
-- Unique diagnostics dispositioned: 1182
+- Conservative source-facing theorem/opaque inventory: 11492
+- Kernel proof declarations including generated helpers: 27362
+- Unique diagnostics dispositioned: 1453
 - Blocking proof diagnostics (`sorry`, metavariables, unsolved/multi-goal proofs): 0
 
 The JSON companion is the source-bound screening audit trail: every provider module is source-hash bound to the Stage 3.4 kernel inventory, and every remaining diagnostic has an exact source location, nearest source command, category, and disposition. Retained warnings are not represented as absent; they are nonblocking style, API-generality, formatting, resource annotation, or compile-sensitive tactic suggestions documented individually.

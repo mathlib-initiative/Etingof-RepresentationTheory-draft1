@@ -94,7 +94,7 @@ theorem exists_fixed_vector {p : ℕ} [Fact p.Prime] {k : Type*} [Field k] [Char
         obtain ⟨m, hm⟩ := hnil
         have hbase : Function.Injective ⇑(ρ z - 1) := LinearMap.ker_eq_bot.mp hbot
         have hpow : Function.Injective ⇑(((ρ z - 1) : Module.End k V) ^ m) := by
-          rw [Module.End.coe_pow]
+          rw [FunLike.coe_pow_eq_iterate]
           exact hbase.iterate m
         rw [hm] at hpow
         obtain ⟨a, b, hab⟩ := exists_pair_ne V
@@ -105,10 +105,10 @@ theorem exists_fixed_vector {p : ℕ} [Fact p.Prime] {k : Type*} [Field k] [Char
       have hle : ∀ g : G, LinearMap.ker (ρ z - 1) ≤
           (LinearMap.ker (ρ z - 1)).comap (ρ g) := by
         intro g w hw
-        rw [LinearMap.mem_ker, LinearMap.sub_apply, Module.End.one_apply, sub_eq_zero] at hw
-        rw [Submodule.mem_comap, LinearMap.mem_ker, LinearMap.sub_apply, Module.End.one_apply,
-          sub_eq_zero, ← Module.End.mul_apply, ← map_mul, ← hzcentral g, map_mul,
-          Module.End.mul_apply, hw]
+        rw [LinearMap.mem_ker, LinearMap.sub_apply, one_apply_eq_self, sub_eq_zero] at hw
+        rw [Submodule.mem_comap, LinearMap.mem_ker, LinearMap.sub_apply, one_apply_eq_self,
+          sub_eq_zero, ← mul_apply_eq_comp, ← map_mul, ← hzcentral g, map_mul,
+          mul_apply_eq_comp, hw]
       set ρW : Representation k G (LinearMap.ker (ρ z - 1)) :=
         ρ.subrepresentation _ hle with hρW
       -- `z` (hence `⟨z⟩`) acts trivially on `W`.
@@ -116,7 +116,7 @@ theorem exists_fixed_vector {p : ℕ} [Fact p.Prime] {k : Type*} [Field k] [Char
         ext w
         have hw2 : ρ z (w : V) = (w : V) := by
           have := LinearMap.mem_ker.mp w.2
-          rw [LinearMap.sub_apply, Module.End.one_apply, sub_eq_zero] at this
+          rw [LinearMap.sub_apply, one_apply_eq_self, sub_eq_zero] at this
           exact this
         simpa [hρW, Representation.subrepresentation_apply, LinearMap.coe_restrict_apply]
           using hw2

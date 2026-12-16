@@ -161,7 +161,7 @@ lemma intertwine_all {W : Type v} [AddCommGroup W] [Module ℂ W]
       · exact hx v
   | mul a b ha hb =>
       intro v
-      simp only [map_mul, Module.End.mul_apply] at *
+      simp only [map_mul, mul_apply_eq_comp] at *
       rw [ha, hb]
   | add a b ha hb =>
       intro v
@@ -208,7 +208,7 @@ noncomputable instance : Module A Splus := Module.compHom Splus ρplus.toRingHom
 lemma Splus.smul_def (a : A) (v : Splus) : a • v = ρplus a v := rfl
 
 @[simp] lemma Splus.g_smul (v : Splus) : g • v = v := by
-  simp only [Splus.smul_def, ρplus, repHom_g, Module.End.one_apply]
+  simp only [Splus.smul_def, ρplus, repHom_g, one_apply_eq_self]
 
 @[simp] lemma Splus.x_smul (v : Splus) : x • v = 0 := by
   simp only [Splus.smul_def, ρplus, repHom_x, LinearMap.zero_apply]
@@ -365,15 +365,15 @@ lemma PX_eq_mulVec (v : Pplus) :
 noncomputable def ρP : A →ₐ[ℂ] Module.End ℂ Pplus :=
   repHom PG PX
     (by refine LinearMap.ext fun v => ?_
-        simp only [LinearMap.add_apply, Module.End.mul_apply, LinearMap.zero_apply]
+        simp only [LinearMap.add_apply, mul_apply_eq_comp, LinearMap.zero_apply]
         refine Pplus.ext fun i => ?_
         fin_cases i <;> simp [PG_apply, PX_apply])
     (by refine LinearMap.ext fun v => ?_
-        simp only [Module.End.mul_apply, LinearMap.zero_apply]
+        simp only [mul_apply_eq_comp, LinearMap.zero_apply]
         refine Pplus.ext fun i => ?_
         fin_cases i <;> simp [PX_apply])
     (by refine LinearMap.ext fun v => ?_
-        simp only [Module.End.mul_apply, Module.End.one_apply]
+        simp only [mul_apply_eq_comp, one_apply_eq_self]
         refine Pplus.ext fun i => ?_
         fin_cases i <;> simp [PG_apply])
 
@@ -748,15 +748,15 @@ lemma PXm_eq_mulVec (v : Pminus) :
 noncomputable def ρPm : A →ₐ[ℂ] Module.End ℂ Pminus :=
   repHom PGm PXm
     (by refine LinearMap.ext fun v => ?_
-        simp only [LinearMap.add_apply, Module.End.mul_apply, LinearMap.zero_apply]
+        simp only [LinearMap.add_apply, mul_apply_eq_comp, LinearMap.zero_apply]
         refine Pminus.ext fun i => ?_
         fin_cases i <;> simp [PGm_apply, PXm_apply])
     (by refine LinearMap.ext fun v => ?_
-        simp only [Module.End.mul_apply, LinearMap.zero_apply]
+        simp only [mul_apply_eq_comp, LinearMap.zero_apply]
         refine Pminus.ext fun i => ?_
         fin_cases i <;> simp [PXm_apply])
     (by refine LinearMap.ext fun v => ?_
-        simp only [Module.End.mul_apply, Module.End.one_apply]
+        simp only [mul_apply_eq_comp, one_apply_eq_self]
         refine Pminus.ext fun i => ?_
         fin_cases i <;> simp [PGm_apply])
 
@@ -1256,7 +1256,7 @@ noncomputable def equivSplusOfGSmulEqSelf [IsSimpleModule A S]
   LinearEquiv.ofBijective
     (mkAlgLinear ρplus (Algebra.lsmul ℂ ℂ S) Splus.smul_def (fun _ _ => rfl) (spanMapPlus s₀)
       (by intro v
-          simp only [ρplus, repHom_g, Module.End.one_apply, Algebra.lsmul_coe,
+          simp only [ρplus, repHom_g, one_apply_eq_self, Algebra.lsmul_coe,
             spanMapPlus_apply]
           rw [smul_comm, h s₀])
       (by intro v
@@ -1271,7 +1271,7 @@ noncomputable def equivSminusOfGSmulEqNeg [IsSimpleModule A S]
   LinearEquiv.ofBijective
     (mkAlgLinear ρminus (Algebra.lsmul ℂ ℂ S) Sminus.smul_def (fun _ _ => rfl) (spanMapMinus s₀)
       (by intro v
-          simp only [ρminus, repHom_g, LinearMap.neg_apply, Module.End.one_apply,
+          simp only [ρminus, repHom_g, LinearMap.neg_apply, one_apply_eq_self,
             Algebra.lsmul_coe, map_neg, spanMapMinus_apply]
           rw [smul_comm, h s₀, smul_neg])
       (by intro v

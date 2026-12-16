@@ -119,7 +119,7 @@ theorem End_noncommutative_of_two_le_rank
   -- Evaluate the claimed commutation at the first basis vector `b i0`:
   -- `f (g (b i0)) = f (b i1) = b i0`, but `g (f (b i0)) = g 0 = 0`.
   have key := congrArg (fun φ : Module.End k V => φ (b i0)) hcomm
-  simp only [Module.End.mul_apply, hg0, hf1, hf0, map_zero] at key
+  simp only [mul_apply_eq_comp, hg0, hf1, hf0, map_zero] at key
   exact b.ne_zero i0 key
 
 end GeneralEndomorphism

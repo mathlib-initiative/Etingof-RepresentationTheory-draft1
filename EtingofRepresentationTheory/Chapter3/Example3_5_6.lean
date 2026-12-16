@@ -46,12 +46,12 @@ theorem truncPolyResidue_surjective (hn : 0 < n) :
 
 /-- The kernel of evaluation at `0` is the ideal `(x)`. -/
 theorem ker_truncPolyResidue (hn : 0 < n) :
-    RingHom.ker (truncPolyResidue k n hn) =
+    RingHom.ker (truncPolyResidue k n hn : AdjoinRoot (X ^ n : k[X]) →+* k) =
       Ideal.span {AdjoinRoot.root (X ^ n : k[X])} := by
   apply le_antisymm
   · intro a ha
     obtain ⟨p, rfl⟩ := AdjoinRoot.mk_surjective a
-    rw [RingHom.mem_ker, truncPolyResidue_mk] at ha
+    rw [RingHom.mem_ker, RingHom.coe_coe, truncPolyResidue_mk] at ha
     obtain ⟨q, rfl⟩ := X_dvd_iff.mpr (by simpa [coeff_zero_eq_eval_zero] using ha)
     exact Ideal.mem_span_singleton.mpr ⟨AdjoinRoot.mk _ q, by
       rw [← AdjoinRoot.mk_X, ← map_mul]⟩
@@ -286,7 +286,7 @@ theorem Etingof.radical_upper_triangular (k : Type*) [Field k] (n : ℕ) :
     apply hJ.ne_top
     have hlt : J < J ⊔ Ideal.span {x} := by
       refine lt_of_le_of_ne le_sup_left fun heq => hxJ ?_
-      exact heq ▸ IsConcreteLE.le_iff.mp le_sup_right (Ideal.mem_span_singleton_self x)
+      exact heq ▸ le_iff_mem_imp_mem.mp le_sup_right (Ideal.mem_span_singleton_self x)
     have htop := hJ.1.2 _ hlt
     rw [Ideal.eq_top_iff_one] at htop
     obtain ⟨a, ha, b, hb, hab⟩ := Submodule.mem_sup.mp htop

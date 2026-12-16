@@ -50,12 +50,12 @@ variable {k Q : Type u} [Field k] [Quiver.{u + 1} Q] [DecidableEq Q] [Fintype Q]
 omit [DecidableEq Q] [Fintype Q] in
 theorem wSMul_add (wt : ArrowIndex Q → Q) (s : Q → k) (v w : ArrowIndex Q →₀ k) :
     wSMul k Q wt s (v + w) = wSMul k Q wt s v + wSMul k Q wt s w := by
-  ext i; simp only [wSMul_apply, Finsupp.add_apply]; ring
+  ext i; simp only [wSMul_apply, add_apply]; ring
 
 omit [DecidableEq Q] [Fintype Q] in
 theorem wSMul_add_scalar (wt : ArrowIndex Q → Q) (s t : Q → k) (v : ArrowIndex Q →₀ k) :
     wSMul k Q wt (s + t) v = wSMul k Q wt s v + wSMul k Q wt t v := by
-  ext i; simp only [wSMul_apply, Finsupp.add_apply, Pi.add_apply]; ring
+  ext i; simp only [wSMul_apply, add_apply, Pi.add_apply]; ring
 
 omit [DecidableEq Q] [Fintype Q] in
 theorem wSMul_zero_scalar (wt : ArrowIndex Q → Q) (v : ArrowIndex Q →₀ k) :

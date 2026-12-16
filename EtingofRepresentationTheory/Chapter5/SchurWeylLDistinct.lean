@@ -268,7 +268,7 @@ theorem schurWeyl_L_pairwise_distinct_of_explicit
     intro h x
     have hc := FDRep.Iso.conj_ρ f h
     have hconj : (FDRep.isoToLinearEquiv f).conj ((L i).ρ h) (φ x) = φ ((L i).ρ h x) := by
-      simp only [LinearEquiv.conj_apply, LinearMap.comp_apply, LinearEquiv.coe_coe]
+      simp only [LinearEquiv.conj_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
       change φ (((L i).ρ h) (φ.symm (φ x))) = φ (((L i).ρ h) x)
       rw [φ.symm_apply_apply]
     rw [← hconj, hc]

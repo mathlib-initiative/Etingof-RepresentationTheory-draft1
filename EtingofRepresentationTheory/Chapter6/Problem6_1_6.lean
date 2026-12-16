@@ -1146,12 +1146,12 @@ private lemma exists_eigen_character_of_not_simple
   have hcf : ∀ g, (tautRep G) g v₀ = cf g • v₀ := fun g => (heig g).choose_spec
   have hcf1 : cf 1 = 1 := by
     have h := hcf 1
-    rw [map_one, Module.End.one_apply] at h
+    rw [map_one, one_apply_eq_self] at h
     exact (hscal 1 (cf 1) (by rw [one_smul]; exact h)).symm
   have hcfmul : ∀ g h : G, cf (g * h) = cf g * cf h := by
     intro g h
     have e2 : (tautRep G) (g * h) v₀ = (cf g * cf h) • v₀ := by
-      rw [map_mul, Module.End.mul_apply, hcf h, map_smul, hcf g, smul_smul, mul_comm]
+      rw [map_mul, mul_apply_eq_comp, hcf h, map_smul, hcf g, smul_smul, mul_comm]
     exact hscal _ _ ((hcf (g * h)).symm.trans e2)
   have hcfne : ∀ g : G, cf g ≠ 0 := by
     intro g hg0
@@ -1317,8 +1317,8 @@ lemma central_involution_scalar (z : G) (hz : ∀ h : G, z * h = h * z) (hz2 : z
   · -- `c² = 1` because `(S.ρ z)² = S.ρ (z²) = S.ρ 1 = id`
     have happ : ∀ v : S, (c * c) • v = v := by
       intro v
-      have hzz : (S.ρ (z * z)) v = v := by rw [← pow_two, hz2, map_one, Module.End.one_apply]
-      rw [map_mul, Module.End.mul_apply] at hzz
+      have hzz : (S.ρ (z * z)) v = v := by rw [← pow_two, hz2, map_one, one_apply_eq_self]
+      rw [map_mul, mul_apply_eq_comp] at hzz
       have e : (S.ρ z) v = c • v := by rw [hc]; simp
       rw [e, map_smul, e, smul_smul] at hzz
       exact hzz
@@ -1348,7 +1348,7 @@ lemma mckayAdj_no_selfLoop_of_central_neg (hW : IsCompleteIrreps W)
   -- `z² = 1` from faithfulness of `V`: `z²` acts as `1` on `V`, so `χ_V(z²) = 2`.
   have hrho : (V G).ρ (z ^ 2) = LinearMap.id := by
     ext v
-    rw [pow_two, map_mul, Module.End.mul_apply, hzV, hzV, neg_neg, LinearMap.id_apply]
+    rw [pow_two, map_mul, mul_apply_eq_comp, hzV, hzV, neg_neg, LinearMap.id_apply]
   have hfr : (Module.finrank ℂ (V G) : ℂ) = 2 := by
     rw [← FDRep.char_one (V G), charV_eq]
     have hone : (((1 : G).val : specialUnitaryGroup (Fin 2) ℂ) :
@@ -1366,20 +1366,20 @@ lemma mckayAdj_no_selfLoop_of_central_neg (hW : IsCompleteIrreps W)
   have hVchar : ∀ g : G, (V G).character (z * g) = - (V G).character g := by
     intro g
     have hmul : (V G).ρ (z * g) = -(V G).ρ g := by
-      ext v; simp only [map_mul, Module.End.mul_apply, LinearMap.neg_apply, hzV]
+      ext v; simp only [map_mul, mul_apply_eq_comp, LinearMap.neg_apply, hzV]
     rw [FDRep.character, FDRep.character, hmul, map_neg]
   have hWchar : ∀ g : G, (W i).character (z * g) = ε * (W i).character g := by
     intro g
     have hmul : (W i).ρ (z * g) = ε • (W i).ρ g := by
       ext v
-      simp only [map_mul, Module.End.mul_apply, LinearMap.smul_apply, hεW]
+      simp only [map_mul, mul_apply_eq_comp, LinearMap.smul_apply, hεW]
     rw [FDRep.character, FDRep.character, hmul, map_smul, smul_eq_mul]
   have hWchar_inv : ∀ g : G, (W i).character (z * g)⁻¹ = ε * (W i).character g⁻¹ := by
     intro g
     rw [_root_.mul_inv_rev, hzinv]
     have hmul : (W i).ρ (g⁻¹ * z) = ε • (W i).ρ g⁻¹ := by
       ext v
-      simp only [map_mul, Module.End.mul_apply, hεW, LinearMap.map_smul, LinearMap.smul_apply]
+      simp only [map_mul, mul_apply_eq_comp, hεW, LinearMap.map_smul, LinearMap.smul_apply]
     rw [FDRep.character, FDRep.character, hmul, map_smul, smul_eq_mul]
   -- the character scalar product
   set f : G → ℂ := fun g => (V G).character g * (W i).character g * (W i).character g⁻¹ with hf

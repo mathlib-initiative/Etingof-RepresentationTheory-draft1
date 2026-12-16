@@ -3945,7 +3945,7 @@
       "type_dependency_modules": [
         "EtingofRepresentationTheory.Chapter2.Definition2_3_8"
       ],
-      "declarations_reviewed": 30,
+      "declarations_reviewed": 31,
       "evidence": "progress/reviews/2026-08-01-stage3-4-proof-terms.json",
       "basis": "Direct constants were collected from imported kernel declaration types and proof/opaque bodies using ConstantInfo.value? (allowOpaque := true). Re-export implementation modules were attributed to one closest provider item. The shipped item graph is the maximal deterministic acyclic subset of mapped kernel edges; any cycle-excluded association is retained explicitly in the evidence.",
       "cyclic_proof_term_dependencies_excluded_from_dag": []
@@ -5728,7 +5728,7 @@
       "type_dependency_modules": [
         "EtingofRepresentationTheory.Chapter2.Proposition2_7_1"
       ],
-      "declarations_reviewed": 155,
+      "declarations_reviewed": 159,
       "evidence": "progress/reviews/2026-08-01-stage3-4-proof-terms.json",
       "basis": "Direct constants were collected from imported kernel declaration types and proof/opaque bodies using ConstantInfo.value? (allowOpaque := true). Re-export implementation modules were attributed to one closest provider item. The shipped item graph is the maximal deterministic acyclic subset of mapped kernel edges; any cycle-excluded association is retained explicitly in the evidence.",
       "cyclic_proof_term_dependencies_excluded_from_dag": []
@@ -6442,7 +6442,7 @@
       },
       "proof_dependency_modules": [],
       "type_dependency_modules": [],
-      "declarations_reviewed": 100,
+      "declarations_reviewed": 101,
       "evidence": "progress/reviews/2026-08-01-stage3-4-proof-terms.json",
       "basis": "Direct constants were collected from imported kernel declaration types and proof/opaque bodies using ConstantInfo.value? (allowOpaque := true). Re-export implementation modules were attributed to one closest provider item. The shipped item graph is the maximal deterministic acyclic subset of mapped kernel edges; any cycle-excluded association is retained explicitly in the evidence.",
       "cyclic_proof_term_dependencies_excluded_from_dag": []
@@ -10210,7 +10210,7 @@
         "EtingofRepresentationTheory.Infrastructure.Triangularization"
       ],
       "type_dependency_modules": [],
-      "declarations_reviewed": 210,
+      "declarations_reviewed": 211,
       "evidence": "progress/reviews/2026-08-01-stage3-4-proof-terms.json",
       "basis": "Direct constants were collected from imported kernel declaration types and proof/opaque bodies using ConstantInfo.value? (allowOpaque := true). Re-export implementation modules were attributed to one closest provider item. The shipped item graph is the maximal deterministic acyclic subset of mapped kernel edges; any cycle-excluded association is retained explicitly in the evidence.",
       "cyclic_proof_term_dependencies_excluded_from_dag": []
@@ -11126,7 +11126,7 @@
       },
       "proof_dependency_modules": [],
       "type_dependency_modules": [],
-      "declarations_reviewed": 26,
+      "declarations_reviewed": 29,
       "evidence": "progress/reviews/2026-08-01-stage3-4-proof-terms.json",
       "basis": "Direct constants were collected from imported kernel declaration types and proof/opaque bodies using ConstantInfo.value? (allowOpaque := true). Re-export implementation modules were attributed to one closest provider item. The shipped item graph is the maximal deterministic acyclic subset of mapped kernel edges; any cycle-excluded association is retained explicitly in the evidence.",
       "cyclic_proof_term_dependencies_excluded_from_dag": []
@@ -11856,7 +11856,7 @@
         "EtingofRepresentationTheory.Chapter2.Sl2Defs",
         "EtingofRepresentationTheory.Chapter2.Sl2Irrep"
       ],
-      "declarations_reviewed": 460,
+      "declarations_reviewed": 462,
       "evidence": "progress/reviews/2026-08-01-stage3-4-proof-terms.json",
       "basis": "Direct constants were collected from imported kernel declaration types and proof/opaque bodies using ConstantInfo.value? (allowOpaque := true). Re-export implementation modules were attributed to one closest provider item. The shipped item graph is the maximal deterministic acyclic subset of mapped kernel edges; any cycle-excluded association is retained explicitly in the evidence.",
       "cyclic_proof_term_dependencies_excluded_from_dag": []
@@ -12410,7 +12410,7 @@
       },
       "proof_dependency_modules": [],
       "type_dependency_modules": [],
-      "declarations_reviewed": 1112,
+      "declarations_reviewed": 1128,
       "evidence": "progress/reviews/2026-08-01-stage3-4-proof-terms.json",
       "basis": "Direct constants were collected from imported kernel declaration types and proof/opaque bodies using ConstantInfo.value? (allowOpaque := true). Re-export implementation modules were attributed to one closest provider item. The shipped item graph is the maximal deterministic acyclic subset of mapped kernel edges; any cycle-excluded association is retained explicitly in the evidence.",
       "cyclic_proof_term_dependencies_excluded_from_dag": []
@@ -12564,7 +12564,7 @@
       },
       "proof_dependency_modules": [],
       "type_dependency_modules": [],
-      "declarations_reviewed": 681,
+      "declarations_reviewed": 686,
       "evidence": "progress/reviews/2026-08-01-stage3-4-proof-terms.json",
       "basis": "Direct constants were collected from imported kernel declaration types and proof/opaque bodies using ConstantInfo.value? (allowOpaque := true). Re-export implementation modules were attributed to one closest provider item. The shipped item graph is the maximal deterministic acyclic subset of mapped kernel edges; any cycle-excluded association is retained explicitly in the evidence.",
       "cyclic_proof_term_dependencies_excluded_from_dag": []
@@ -15925,7 +15925,7 @@
       },
       "proof_dependency_modules": [],
       "type_dependency_modules": [],
-      "declarations_reviewed": 99,
+      "declarations_reviewed": 101,
       "evidence": "progress/reviews/2026-08-01-stage3-4-proof-terms.json",
       "basis": "Direct constants were collected from imported kernel declaration types and proof/opaque bodies using ConstantInfo.value? (allowOpaque := true). Re-export implementation modules were attributed to one closest provider item. The shipped item graph is the maximal deterministic acyclic subset of mapped kernel edges; any cycle-excluded association is retained explicitly in the evidence.",
       "cyclic_proof_term_dependencies_excluded_from_dag": []
@@ -17095,7 +17095,7 @@
         "EtingofRepresentationTheory.Chapter3.Theorem3_8_1"
       ],
       "source_level_proof_declarations_reviewed": 6,
-      "diagnostic_count": 6,
+      "diagnostic_count": 8,
       "diagnostic_categories": [
         "flexible_tactic",
         "long_line",
@@ -17436,7 +17436,7 @@
         "EtingofRepresentationTheory.Chapter3.Theorem3_8_1"
       ],
       "source_level_proof_declarations_reviewed": 12,
-      "diagnostic_count": 6,
+      "diagnostic_count": 8,
       "diagnostic_categories": [
         "flexible_tactic",
         "long_line",
@@ -17662,7 +17662,7 @@
       "type_dependency_modules": [
         "EtingofRepresentationTheory.Chapter2.Definition2_3_8"
       ],
-      "declarations_reviewed": 129,
+      "declarations_reviewed": 130,
       "evidence": "progress/reviews/2026-08-01-stage3-4-proof-terms.json",
       "basis": "Direct constants were collected from imported kernel declaration types and proof/opaque bodies using ConstantInfo.value? (allowOpaque := true). Re-export implementation modules were attributed to one closest provider item. The shipped item graph is the maximal deterministic acyclic subset of mapped kernel edges; any cycle-excluded association is retained explicitly in the evidence.",
       "cyclic_proof_term_dependencies_excluded_from_dag": []
@@ -17958,9 +17958,10 @@
         "EtingofRepresentationTheory.Chapter3.Remark3_8_6"
       ],
       "source_level_proof_declarations_reviewed": 9,
-      "diagnostic_count": 3,
+      "diagnostic_count": 5,
       "diagnostic_categories": [
         "flexible_tactic",
+        "long_line",
         "unused_variable"
       ],
       "result": "proof_review_screened_with_dispositions",
@@ -18270,8 +18271,9 @@
         "EtingofRepresentationTheory.Chapter3.Problem3_9_1"
       ],
       "source_level_proof_declarations_reviewed": 52,
-      "diagnostic_count": 2,
+      "diagnostic_count": 4,
       "diagnostic_categories": [
+        "long_line",
         "unused_variable"
       ],
       "result": "proof_review_screened_with_dispositions",
@@ -18547,8 +18549,9 @@
         "EtingofRepresentationTheory.Chapter3.Problem3_9_2_Classification"
       ],
       "source_level_proof_declarations_reviewed": 89,
-      "diagnostic_count": 2,
+      "diagnostic_count": 3,
       "diagnostic_categories": [
+        "unused_simp_argument",
         "unused_variable"
       ],
       "result": "proof_review_screened_with_dispositions",
@@ -18978,7 +18981,7 @@
       "type_dependency_modules": [
         "EtingofRepresentationTheory.Chapter3.Problem3_9_1"
       ],
-      "declarations_reviewed": 132,
+      "declarations_reviewed": 135,
       "evidence": "progress/reviews/2026-08-01-stage3-4-proof-terms.json",
       "basis": "Direct constants were collected from imported kernel declaration types and proof/opaque bodies using ConstantInfo.value? (allowOpaque := true). Re-export implementation modules were attributed to one closest provider item. The shipped item graph is the maximal deterministic acyclic subset of mapped kernel edges; any cycle-excluded association is retained explicitly in the evidence.",
       "cyclic_proof_term_dependencies_excluded_from_dag": []
@@ -19697,10 +19700,11 @@
         "EtingofRepresentationTheory.Chapter3.Theorem3_10_2"
       ],
       "source_level_proof_declarations_reviewed": 16,
-      "diagnostic_count": 4,
+      "diagnostic_count": 6,
       "diagnostic_categories": [
         "flexible_tactic",
-        "long_line"
+        "long_line",
+        "unused_simp_argument"
       ],
       "result": "proof_review_screened_with_dispositions",
       "proof_polish_issue": 8250,
@@ -20012,7 +20016,7 @@
       },
       "proof_dependency_modules": [],
       "type_dependency_modules": [],
-      "declarations_reviewed": 44,
+      "declarations_reviewed": 50,
       "evidence": "progress/reviews/2026-08-01-stage3-4-proof-terms.json",
       "basis": "Direct constants were collected from imported kernel declaration types and proof/opaque bodies using ConstantInfo.value? (allowOpaque := true). Re-export implementation modules were attributed to one closest provider item. The shipped item graph is the maximal deterministic acyclic subset of mapped kernel edges; any cycle-excluded association is retained explicitly in the evidence.",
       "cyclic_proof_term_dependencies_excluded_from_dag": []
@@ -21031,7 +21035,7 @@
       "type_dependency_modules": [
         "EtingofRepresentationTheory.Infrastructure.IrrepClasses"
       ],
-      "declarations_reviewed": 278,
+      "declarations_reviewed": 291,
       "evidence": "progress/reviews/2026-08-01-stage3-4-proof-terms.json",
       "basis": "Direct constants were collected from imported kernel declaration types and proof/opaque bodies using ConstantInfo.value? (allowOpaque := true). Re-export implementation modules were attributed to one closest provider item. The shipped item graph is the maximal deterministic acyclic subset of mapped kernel edges; any cycle-excluded association is retained explicitly in the evidence.",
       "cyclic_proof_term_dependencies_excluded_from_dag": []
@@ -21054,8 +21058,9 @@
         "EtingofRepresentationTheory.Chapter4.SimpleModuleClassesBaseChange"
       ],
       "source_level_proof_declarations_reviewed": 87,
-      "diagnostic_count": 13,
+      "diagnostic_count": 15,
       "diagnostic_categories": [
+        "deprecation",
         "generality",
         "long_line"
       ],
@@ -21433,7 +21438,7 @@
         "EtingofRepresentationTheory.Chapter4.Corollary4_2_2"
       ],
       "type_dependency_modules": [],
-      "declarations_reviewed": 126,
+      "declarations_reviewed": 128,
       "evidence": "progress/reviews/2026-08-01-stage3-4-proof-terms.json",
       "basis": "Direct constants were collected from imported kernel declaration types and proof/opaque bodies using ConstantInfo.value? (allowOpaque := true). Re-export implementation modules were attributed to one closest provider item. The shipped item graph is the maximal deterministic acyclic subset of mapped kernel edges; any cycle-excluded association is retained explicitly in the evidence.",
       "cyclic_proof_term_dependencies_excluded_from_dag": []
@@ -22146,8 +22151,9 @@
         "EtingofRepresentationTheory.Chapter4.Remark4_5_3"
       ],
       "source_level_proof_declarations_reviewed": 14,
-      "diagnostic_count": 6,
+      "diagnostic_count": 8,
       "diagnostic_categories": [
+        "deprecation",
         "generality",
         "no_op_tactic",
         "open_classical",
@@ -22276,7 +22282,7 @@
       "type_dependency_modules": [
         "EtingofRepresentationTheory.Infrastructure.IrreducibleEnumeration"
       ],
-      "declarations_reviewed": 35,
+      "declarations_reviewed": 36,
       "evidence": "progress/reviews/2026-08-01-stage3-4-proof-terms.json",
       "basis": "Direct constants were collected from imported kernel declaration types and proof/opaque bodies using ConstantInfo.value? (allowOpaque := true). Re-export implementation modules were attributed to one closest provider item. The shipped item graph is the maximal deterministic acyclic subset of mapped kernel edges; any cycle-excluded association is retained explicitly in the evidence.",
       "cyclic_proof_term_dependencies_excluded_from_dag": []
@@ -22290,8 +22296,9 @@
         "EtingofRepresentationTheory.Chapter4.Theorem4_5_4"
       ],
       "source_level_proof_declarations_reviewed": 13,
-      "diagnostic_count": 10,
+      "diagnostic_count": 11,
       "diagnostic_categories": [
+        "deprecation",
         "generality",
         "heartbeat_comment",
         "open_classical",
@@ -23158,7 +23165,7 @@
         "EtingofRepresentationTheory.Chapter4.Corollary4_2_2"
       ],
       "type_dependency_modules": [],
-      "declarations_reviewed": 342,
+      "declarations_reviewed": 343,
       "evidence": "progress/reviews/2026-08-01-stage3-4-proof-terms.json",
       "basis": "Direct constants were collected from imported kernel declaration types and proof/opaque bodies using ConstantInfo.value? (allowOpaque := true). Re-export implementation modules were attributed to one closest provider item. The shipped item graph is the maximal deterministic acyclic subset of mapped kernel edges; any cycle-excluded association is retained explicitly in the evidence.",
       "cyclic_proof_term_dependencies_excluded_from_dag": []
@@ -23174,7 +23181,7 @@
         "EtingofRepresentationTheory.Chapter4.Introduction_4_8"
       ],
       "source_level_proof_declarations_reviewed": 150,
-      "diagnostic_count": 2,
+      "diagnostic_count": 3,
       "diagnostic_categories": [
         "unused_pattern",
         "unused_simp_argument"
@@ -23322,7 +23329,7 @@
         "EtingofRepresentationTheory.Chapter4.Example4_8_1.Q8",
         "EtingofRepresentationTheory.Chapter4.Example4_8_1.S4"
       ],
-      "declarations_reviewed": 257,
+      "declarations_reviewed": 258,
       "evidence": "progress/reviews/2026-08-01-stage3-4-proof-terms.json",
       "basis": "Direct constants were collected from imported kernel declaration types and proof/opaque bodies using ConstantInfo.value? (allowOpaque := true). Re-export implementation modules were attributed to one closest provider item. The shipped item graph is the maximal deterministic acyclic subset of mapped kernel edges; any cycle-excluded association is retained explicitly in the evidence.",
       "cyclic_proof_term_dependencies_excluded_from_dag": [
@@ -23342,7 +23349,7 @@
         "EtingofRepresentationTheory.Chapter4.Example4_8_1.A5Reps",
         "EtingofRepresentationTheory.Chapter4.Example4_8_1.S4Quotient"
       ],
-      "source_level_proof_declarations_reviewed": 106,
+      "source_level_proof_declarations_reviewed": 107,
       "diagnostic_count": 6,
       "diagnostic_categories": [
         "heartbeat_comment",
@@ -23556,8 +23563,9 @@
         "EtingofRepresentationTheory.Chapter4.Example4_9_1"
       ],
       "source_level_proof_declarations_reviewed": 45,
-      "diagnostic_count": 2,
+      "diagnostic_count": 4,
       "diagnostic_categories": [
+        "deprecation",
         "generality",
         "heartbeat_comment"
       ],
@@ -24287,7 +24295,7 @@
       "type_dependency_modules": [
         "EtingofRepresentationTheory.Chapter4.Example4_3_S3"
       ],
-      "declarations_reviewed": 136,
+      "declarations_reviewed": 138,
       "evidence": "progress/reviews/2026-08-01-stage3-4-proof-terms.json",
       "basis": "Direct constants were collected from imported kernel declaration types and proof/opaque bodies using ConstantInfo.value? (allowOpaque := true). Re-export implementation modules were attributed to one closest provider item. The shipped item graph is the maximal deterministic acyclic subset of mapped kernel edges; any cycle-excluded association is retained explicitly in the evidence.",
       "cyclic_proof_term_dependencies_excluded_from_dag": []
@@ -24951,7 +24959,7 @@
         "EtingofRepresentationTheory.Chapter4.Problem4_12_6"
       ],
       "source_level_proof_declarations_reviewed": 83,
-      "diagnostic_count": 26,
+      "diagnostic_count": 27,
       "diagnostic_categories": [
         "generality",
         "heartbeat_comment",
@@ -25120,12 +25128,13 @@
         "EtingofRepresentationTheory.Chapter4.Problem4_12_7"
       ],
       "source_level_proof_declarations_reviewed": 93,
-      "diagnostic_count": 14,
+      "diagnostic_count": 22,
       "diagnostic_categories": [
         "flexible_tactic",
         "heartbeat_comment",
         "linear_combination_constant",
         "long_line",
+        "no_op_tactic",
         "unused_simp_argument"
       ],
       "result": "proof_review_screened_with_dispositions",
@@ -25641,7 +25650,7 @@
         "EtingofRepresentationTheory.Chapter4.Problem4_12_11"
       ],
       "source_level_proof_declarations_reviewed": 149,
-      "diagnostic_count": 6,
+      "diagnostic_count": 8,
       "diagnostic_categories": [
         "flexible_tactic",
         "long_line",
@@ -25832,7 +25841,7 @@
       },
       "proof_dependency_modules": [],
       "type_dependency_modules": [],
-      "declarations_reviewed": 27,
+      "declarations_reviewed": 28,
       "evidence": "progress/reviews/2026-08-01-stage3-4-proof-terms.json",
       "basis": "Direct constants were collected from imported kernel declaration types and proof/opaque bodies using ConstantInfo.value? (allowOpaque := true). Re-export implementation modules were attributed to one closest provider item. The shipped item graph is the maximal deterministic acyclic subset of mapped kernel edges; any cycle-excluded association is retained explicitly in the evidence.",
       "cyclic_proof_term_dependencies_excluded_from_dag": []
@@ -26034,7 +26043,7 @@
         "EtingofRepresentationTheory.Chapter5.Problem5_1_2"
       ],
       "source_level_proof_declarations_reviewed": 33,
-      "diagnostic_count": 27,
+      "diagnostic_count": 25,
       "diagnostic_categories": [
         "generality",
         "long_line"
@@ -26174,7 +26183,7 @@
         "EtingofRepresentationTheory.Chapter5.Definition5_1_1",
         "EtingofRepresentationTheory.Chapter5.Definition5_1_4"
       ],
-      "declarations_reviewed": 111,
+      "declarations_reviewed": 112,
       "evidence": "progress/reviews/2026-08-01-stage3-4-proof-terms.json",
       "basis": "Direct constants were collected from imported kernel declaration types and proof/opaque bodies using ConstantInfo.value? (allowOpaque := true). Re-export implementation modules were attributed to one closest provider item. The shipped item graph is the maximal deterministic acyclic subset of mapped kernel edges; any cycle-excluded association is retained explicitly in the evidence.",
       "cyclic_proof_term_dependencies_excluded_from_dag": []
@@ -26189,8 +26198,9 @@
         "EtingofRepresentationTheory.Chapter5.FrobeniusSchurTraceIdentity"
       ],
       "source_level_proof_declarations_reviewed": 63,
-      "diagnostic_count": 6,
+      "diagnostic_count": 34,
       "diagnostic_categories": [
+        "deprecation",
         "generality",
         "heartbeat_comment",
         "unused_variable"
@@ -26846,7 +26856,7 @@
       },
       "proof_dependency_modules": [],
       "type_dependency_modules": [],
-      "declarations_reviewed": 20,
+      "declarations_reviewed": 21,
       "evidence": "progress/reviews/2026-08-01-stage3-4-proof-terms.json",
       "basis": "Direct constants were collected from imported kernel declaration types and proof/opaque bodies using ConstantInfo.value? (allowOpaque := true). Re-export implementation modules were attributed to one closest provider item. The shipped item graph is the maximal deterministic acyclic subset of mapped kernel edges; any cycle-excluded association is retained explicitly in the evidence.",
       "cyclic_proof_term_dependencies_excluded_from_dag": []
@@ -27315,7 +27325,7 @@
         "EtingofRepresentationTheory.Infrastructure.FDRepDirectSum",
         "EtingofRepresentationTheory.Infrastructure.IrreducibleEnumeration"
       ],
-      "declarations_reviewed": 77,
+      "declarations_reviewed": 83,
       "evidence": "progress/reviews/2026-08-01-stage3-4-proof-terms.json",
       "basis": "Direct constants were collected from imported kernel declaration types and proof/opaque bodies using ConstantInfo.value? (allowOpaque := true). Re-export implementation modules were attributed to one closest provider item. The shipped item graph is the maximal deterministic acyclic subset of mapped kernel edges; any cycle-excluded association is retained explicitly in the evidence.",
       "cyclic_proof_term_dependencies_excluded_from_dag": []
@@ -29892,8 +29902,9 @@
         "EtingofRepresentationTheory.Chapter5.Exercise5_8_5"
       ],
       "source_level_proof_declarations_reviewed": 13,
-      "diagnostic_count": 1,
+      "diagnostic_count": 2,
       "diagnostic_categories": [
+        "long_line",
         "open_classical"
       ],
       "result": "proof_review_screened_with_dispositions",
@@ -30045,7 +30056,7 @@
       "type_dependency_modules": [
         "EtingofRepresentationTheory.Chapter5.Definition5_8_1"
       ],
-      "declarations_reviewed": 37,
+      "declarations_reviewed": 38,
       "evidence": "progress/reviews/2026-08-01-stage3-4-proof-terms.json",
       "basis": "Direct constants were collected from imported kernel declaration types and proof/opaque bodies using ConstantInfo.value? (allowOpaque := true). Re-export implementation modules were attributed to one closest provider item. The shipped item graph is the maximal deterministic acyclic subset of mapped kernel edges; any cycle-excluded association is retained explicitly in the evidence.",
       "cyclic_proof_term_dependencies_excluded_from_dag": []
@@ -30980,11 +30991,13 @@
         "EtingofRepresentationTheory.Chapter5.Problem5_11_1"
       ],
       "source_level_proof_declarations_reviewed": 112,
-      "diagnostic_count": 60,
+      "diagnostic_count": 67,
       "diagnostic_categories": [
+        "deprecation",
         "generality",
         "heartbeat_comment",
-        "long_line"
+        "long_line",
+        "no_op_tactic"
       ],
       "result": "proof_review_screened_with_dispositions",
       "proof_polish_issue": 8336,
@@ -31113,7 +31126,7 @@
       },
       "proof_dependency_modules": [],
       "type_dependency_modules": [],
-      "declarations_reviewed": 83,
+      "declarations_reviewed": 88,
       "evidence": "progress/reviews/2026-08-01-stage3-4-proof-terms.json",
       "basis": "Direct constants were collected from imported kernel declaration types and proof/opaque bodies using ConstantInfo.value? (allowOpaque := true). Re-export implementation modules were attributed to one closest provider item. The shipped item graph is the maximal deterministic acyclic subset of mapped kernel edges; any cycle-excluded association is retained explicitly in the evidence.",
       "cyclic_proof_term_dependencies_excluded_from_dag": []
@@ -31239,7 +31252,7 @@
       "type_dependency_modules": [
         "EtingofRepresentationTheory.Chapter5.Theorem5_12_2_Irreducible"
       ],
-      "declarations_reviewed": 170,
+      "declarations_reviewed": 175,
       "evidence": "progress/reviews/2026-08-01-stage3-4-proof-terms.json",
       "basis": "Direct constants were collected from imported kernel declaration types and proof/opaque bodies using ConstantInfo.value? (allowOpaque := true). Re-export implementation modules were attributed to one closest provider item. The shipped item graph is the maximal deterministic acyclic subset of mapped kernel edges; any cycle-excluded association is retained explicitly in the evidence.",
       "cyclic_proof_term_dependencies_excluded_from_dag": []
@@ -31381,7 +31394,7 @@
         "EtingofRepresentationTheory.Chapter5.Lemma5_13_2",
         "EtingofRepresentationTheory.Infrastructure.IrreducibleEnumeration"
       ],
-      "declarations_reviewed": 70,
+      "declarations_reviewed": 72,
       "evidence": "progress/reviews/2026-08-01-stage3-4-proof-terms.json",
       "basis": "Direct constants were collected from imported kernel declaration types and proof/opaque bodies using ConstantInfo.value? (allowOpaque := true). Re-export implementation modules were attributed to one closest provider item. The shipped item graph is the maximal deterministic acyclic subset of mapped kernel edges; any cycle-excluded association is retained explicitly in the evidence.",
       "cyclic_proof_term_dependencies_excluded_from_dag": []
@@ -31397,7 +31410,7 @@
         "EtingofRepresentationTheory.Chapter5.Theorem5_12_2_Distinct",
         "EtingofRepresentationTheory.Chapter5.Theorem5_12_2_Irreducible"
       ],
-      "source_level_proof_declarations_reviewed": 39,
+      "source_level_proof_declarations_reviewed": 40,
       "diagnostic_count": 4,
       "diagnostic_categories": [
         "open_classical",
@@ -31673,7 +31686,7 @@
         "EtingofRepresentationTheory.Chapter5.Theorem5_22_1",
         "EtingofRepresentationTheory.Infrastructure.SpechtModuleSimple"
       ],
-      "declarations_reviewed": 30,
+      "declarations_reviewed": 31,
       "evidence": "progress/reviews/2026-08-01-stage3-4-proof-terms.json",
       "basis": "Direct constants were collected from imported kernel declaration types and proof/opaque bodies using ConstantInfo.value? (allowOpaque := true). Re-export implementation modules were attributed to one closest provider item. The shipped item graph is the maximal deterministic acyclic subset of mapped kernel edges; any cycle-excluded association is retained explicitly in the evidence.",
       "cyclic_proof_term_dependencies_excluded_from_dag": []
@@ -31686,7 +31699,7 @@
       "provider_modules": [
         "EtingofRepresentationTheory.Chapter5.Corollary5_12_4"
       ],
-      "source_level_proof_declarations_reviewed": 13,
+      "source_level_proof_declarations_reviewed": 14,
       "diagnostic_count": 0,
       "diagnostic_categories": [],
       "result": "proof_review_screened_clean",
@@ -32597,9 +32610,10 @@
         "EtingofRepresentationTheory.Chapter5.Introduction5_14"
       ],
       "source_level_proof_declarations_reviewed": 28,
-      "diagnostic_count": 2,
+      "diagnostic_count": 3,
       "diagnostic_categories": [
         "heartbeat_comment",
+        "long_line",
         "open_classical"
       ],
       "result": "proof_review_screened_with_dispositions",
@@ -32762,7 +32776,7 @@
       },
       "proof_dependency_modules": [],
       "type_dependency_modules": [],
-      "declarations_reviewed": 3,
+      "declarations_reviewed": 6,
       "evidence": "progress/reviews/2026-08-01-stage3-4-proof-terms.json",
       "basis": "Direct constants were collected from imported kernel declaration types and proof/opaque bodies using ConstantInfo.value? (allowOpaque := true). Re-export implementation modules were attributed to one closest provider item. The shipped item graph is the maximal deterministic acyclic subset of mapped kernel edges; any cycle-excluded association is retained explicitly in the evidence.",
       "cyclic_proof_term_dependencies_excluded_from_dag": []
@@ -32989,8 +33003,9 @@
         "EtingofRepresentationTheory.Chapter5.Theorem5_14_3"
       ],
       "source_level_proof_declarations_reviewed": 37,
-      "diagnostic_count": 7,
+      "diagnostic_count": 17,
       "diagnostic_categories": [
+        "deprecation",
         "flexible_tactic",
         "long_line",
         "open_classical"
@@ -33163,7 +33178,7 @@
         "EtingofRepresentationTheory.Chapter5.Theorem5_12_2_Irreducible",
         "EtingofRepresentationTheory.Chapter5.Theorem5_14_3"
       ],
-      "declarations_reviewed": 397,
+      "declarations_reviewed": 400,
       "evidence": "progress/reviews/2026-08-01-stage3-4-proof-terms.json",
       "basis": "Direct constants were collected from imported kernel declaration types and proof/opaque bodies using ConstantInfo.value? (allowOpaque := true). Re-export implementation modules were attributed to one closest provider item. The shipped item graph is the maximal deterministic acyclic subset of mapped kernel edges; any cycle-excluded association is retained explicitly in the evidence.",
       "cyclic_proof_term_dependencies_excluded_from_dag": []
@@ -33179,8 +33194,9 @@
         "EtingofRepresentationTheory.Chapter5.Theorem5_15_1"
       ],
       "source_level_proof_declarations_reviewed": 153,
-      "diagnostic_count": 26,
+      "diagnostic_count": 54,
       "diagnostic_categories": [
+        "deprecation",
         "flexible_tactic",
         "heartbeat_comment",
         "long_line",
@@ -33813,7 +33829,7 @@
         "EtingofRepresentationTheory.Chapter5.Theorem5_14_3",
         "EtingofRepresentationTheory.Chapter5.Theorem5_15_1"
       ],
-      "declarations_reviewed": 98,
+      "declarations_reviewed": 100,
       "evidence": "progress/reviews/2026-08-01-stage3-4-proof-terms.json",
       "basis": "Direct constants were collected from imported kernel declaration types and proof/opaque bodies using ConstantInfo.value? (allowOpaque := true). Re-export implementation modules were attributed to one closest provider item. The shipped item graph is the maximal deterministic acyclic subset of mapped kernel edges; any cycle-excluded association is retained explicitly in the evidence.",
       "cyclic_proof_term_dependencies_excluded_from_dag": []
@@ -34063,8 +34079,9 @@
         "EtingofRepresentationTheory.Chapter5.Problem5_16_1_Iso"
       ],
       "source_level_proof_declarations_reviewed": 25,
-      "diagnostic_count": 3,
+      "diagnostic_count": 5,
       "diagnostic_categories": [
+        "deprecation",
         "generality",
         "open_classical"
       ],
@@ -34190,8 +34207,9 @@
         "EtingofRepresentationTheory.Chapter5.Problem5_16_2"
       ],
       "source_level_proof_declarations_reviewed": 46,
-      "diagnostic_count": 3,
+      "diagnostic_count": 4,
       "diagnostic_categories": [
+        "deprecation",
         "long_line",
         "open_classical"
       ],
@@ -34377,8 +34395,9 @@
         "EtingofRepresentationTheory.Chapter5.SumTranspositionsEigenvalues"
       ],
       "source_level_proof_declarations_reviewed": 50,
-      "diagnostic_count": 2,
+      "diagnostic_count": 4,
       "diagnostic_categories": [
+        "deprecation",
         "open_classical"
       ],
       "result": "proof_review_screened_with_dispositions",
@@ -36187,7 +36206,7 @@
         "EtingofRepresentationTheory.Chapter5.Theorem5_15_1",
         "EtingofRepresentationTheory.Chapter5.Theorem5_18_4"
       ],
-      "declarations_reviewed": 394,
+      "declarations_reviewed": 393,
       "evidence": "progress/reviews/2026-08-01-stage3-4-proof-terms.json",
       "basis": "Direct constants were collected from imported kernel declaration types and proof/opaque bodies using ConstantInfo.value? (allowOpaque := true). Re-export implementation modules were attributed to one closest provider item. The shipped item graph is the maximal deterministic acyclic subset of mapped kernel edges; any cycle-excluded association is retained explicitly in the evidence.",
       "cyclic_proof_term_dependencies_excluded_from_dag": []
@@ -36203,8 +36222,9 @@
         "EtingofRepresentationTheory.Chapter5.Theorem5_22_1"
       ],
       "source_level_proof_declarations_reviewed": 160,
-      "diagnostic_count": 22,
+      "diagnostic_count": 40,
       "diagnostic_categories": [
+        "deprecation",
         "flexible_tactic",
         "generality",
         "heartbeat_comment",
@@ -36446,8 +36466,9 @@
         "EtingofRepresentationTheory.Chapter5.SemisimpleIsotypic"
       ],
       "source_level_proof_declarations_reviewed": 93,
-      "diagnostic_count": 24,
+      "diagnostic_count": 43,
       "diagnostic_categories": [
+        "deprecation",
         "generality",
         "heartbeat_comment",
         "unused_variable"
@@ -36790,7 +36811,7 @@
         "EtingofRepresentationTheory.Chapter5.Theorem5_22_1",
         "EtingofRepresentationTheory.Chapter5.Theorem5_23_2Core"
       ],
-      "declarations_reviewed": 87,
+      "declarations_reviewed": 89,
       "evidence": "progress/reviews/2026-08-01-stage3-4-proof-terms.json",
       "basis": "Direct constants were collected from imported kernel declaration types and proof/opaque bodies using ConstantInfo.value? (allowOpaque := true). Re-export implementation modules were attributed to one closest provider item. The shipped item graph is the maximal deterministic acyclic subset of mapped kernel edges; any cycle-excluded association is retained explicitly in the evidence.",
       "cyclic_proof_term_dependencies_excluded_from_dag": []
@@ -36808,8 +36829,9 @@
         "EtingofRepresentationTheory.Chapter5.Theorem5_23_2"
       ],
       "source_level_proof_declarations_reviewed": 45,
-      "diagnostic_count": 23,
+      "diagnostic_count": 26,
       "diagnostic_categories": [
+        "deprecation",
         "flexible_tactic",
         "generality",
         "heartbeat_comment",
@@ -37061,8 +37083,9 @@
         "EtingofRepresentationTheory.Chapter5.SchurPolyInverseShift"
       ],
       "source_level_proof_declarations_reviewed": 86,
-      "diagnostic_count": 1,
+      "diagnostic_count": 4,
       "diagnostic_categories": [
+        "deprecation",
         "unused_variable"
       ],
       "result": "proof_review_screened_with_dispositions",
@@ -37394,8 +37417,9 @@
         "EtingofRepresentationTheory.Chapter5.Problem5_24_2_Core"
       ],
       "source_level_proof_declarations_reviewed": 68,
-      "diagnostic_count": 7,
+      "diagnostic_count": 15,
       "diagnostic_categories": [
+        "deprecation",
         "generality",
         "long_line",
         "open_classical",
@@ -37541,11 +37565,12 @@
         "EtingofRepresentationTheory.Chapter5.GL2ConjugacyClasses"
       ],
       "source_level_proof_declarations_reviewed": 97,
-      "diagnostic_count": 60,
+      "diagnostic_count": 64,
       "diagnostic_categories": [
         "flexible_tactic",
         "generality",
         "long_line",
+        "no_op_tactic",
         "open_classical",
         "unused_simp_argument",
         "unused_variable"
@@ -37670,9 +37695,10 @@
         "EtingofRepresentationTheory.Chapter5.Proposition5_25_1"
       ],
       "source_level_proof_declarations_reviewed": 10,
-      "diagnostic_count": 1,
+      "diagnostic_count": 27,
       "diagnostic_categories": [
-        "flexible_tactic"
+        "flexible_tactic",
+        "unused_simp_argument"
       ],
       "result": "proof_review_screened_with_dispositions",
       "proof_polish_issue": 8378,
@@ -37841,7 +37867,7 @@
         "EtingofRepresentationTheory.Chapter5.GL2CharacterValues",
         "EtingofRepresentationTheory.Chapter5.Theorem5_25_2"
       ],
-      "declarations_reviewed": 70,
+      "declarations_reviewed": 71,
       "evidence": "progress/reviews/2026-08-01-stage3-4-proof-terms.json",
       "basis": "Direct constants were collected from imported kernel declaration types and proof/opaque bodies using ConstantInfo.value? (allowOpaque := true). Re-export implementation modules were attributed to one closest provider item. The shipped item graph is the maximal deterministic acyclic subset of mapped kernel edges; any cycle-excluded association is retained explicitly in the evidence.",
       "cyclic_proof_term_dependencies_excluded_from_dag": []
@@ -37937,7 +37963,7 @@
       },
       "proof_dependency_modules": [],
       "type_dependency_modules": [],
-      "declarations_reviewed": 277,
+      "declarations_reviewed": 280,
       "evidence": "progress/reviews/2026-08-01-stage3-4-proof-terms.json",
       "basis": "Direct constants were collected from imported kernel declaration types and proof/opaque bodies using ConstantInfo.value? (allowOpaque := true). Re-export implementation modules were attributed to one closest provider item. The shipped item graph is the maximal deterministic acyclic subset of mapped kernel edges; any cycle-excluded association is retained explicitly in the evidence.",
       "cyclic_proof_term_dependencies_excluded_from_dag": []
@@ -37952,7 +37978,7 @@
         "EtingofRepresentationTheory.Chapter5.Theorem5_25_2"
       ],
       "source_level_proof_declarations_reviewed": 95,
-      "diagnostic_count": 29,
+      "diagnostic_count": 31,
       "diagnostic_categories": [
         "flexible_tactic",
         "generality",
@@ -38246,7 +38272,7 @@
         "EtingofRepresentationTheory.Chapter5.GL2CharacterValues",
         "EtingofRepresentationTheory.Chapter5.GL2ConjugacyClasses"
       ],
-      "declarations_reviewed": 170,
+      "declarations_reviewed": 169,
       "evidence": "progress/reviews/2026-08-01-stage3-4-proof-terms.json",
       "basis": "Direct constants were collected from imported kernel declaration types and proof/opaque bodies using ConstantInfo.value? (allowOpaque := true). Re-export implementation modules were attributed to one closest provider item. The shipped item graph is the maximal deterministic acyclic subset of mapped kernel edges; any cycle-excluded association is retained explicitly in the evidence.",
       "cyclic_proof_term_dependencies_excluded_from_dag": []
@@ -38392,7 +38418,7 @@
         "EtingofRepresentationTheory.Chapter5.GL2ComplementarySeriesOrbits",
         "EtingofRepresentationTheory.Chapter5.GL2PrincipalFamily"
       ],
-      "declarations_reviewed": 78,
+      "declarations_reviewed": 79,
       "evidence": "progress/reviews/2026-08-01-stage3-4-proof-terms.json",
       "basis": "Direct constants were collected from imported kernel declaration types and proof/opaque bodies using ConstantInfo.value? (allowOpaque := true). Re-export implementation modules were attributed to one closest provider item. The shipped item graph is the maximal deterministic acyclic subset of mapped kernel edges; any cycle-excluded association is retained explicitly in the evidence.",
       "cyclic_proof_term_dependencies_excluded_from_dag": []
@@ -38903,7 +38929,7 @@
         "EtingofRepresentationTheory.Chapter5.Theorem5_27_1"
       ],
       "source_level_proof_declarations_reviewed": 53,
-      "diagnostic_count": 15,
+      "diagnostic_count": 16,
       "diagnostic_categories": [
         "class_definition_reducibility",
         "definition_is_proposition",
@@ -39000,7 +39026,7 @@
         "EtingofRepresentationTheory.Chapter5.Theorem5_27_1"
       ],
       "source_level_proof_declarations_reviewed": 53,
-      "diagnostic_count": 15,
+      "diagnostic_count": 16,
       "diagnostic_categories": [
         "class_definition_reducibility",
         "definition_is_proposition",
@@ -39334,9 +39360,10 @@
         "EtingofRepresentationTheory.Chapter5.Exercise5_27_3"
       ],
       "source_level_proof_declarations_reviewed": 3,
-      "diagnostic_count": 6,
+      "diagnostic_count": 7,
       "diagnostic_categories": [
         "generality",
+        "heartbeat_comment",
         "long_line"
       ],
       "result": "proof_review_screened_with_dispositions",
@@ -39649,7 +39676,7 @@
         "EtingofRepresentationTheory.Chapter6.Problem6_1_5_OrbitComorphism",
         "EtingofRepresentationTheory.Chapter6.Problem6_1_5_OrbitSpace"
       ],
-      "declarations_reviewed": 35,
+      "declarations_reviewed": 36,
       "evidence": "progress/reviews/2026-08-01-stage3-4-proof-terms.json",
       "basis": "Direct constants were collected from imported kernel declaration types and proof/opaque bodies using ConstantInfo.value? (allowOpaque := true). Re-export implementation modules were attributed to one closest provider item. The shipped item graph is the maximal deterministic acyclic subset of mapped kernel edges; any cycle-excluded association is retained explicitly in the evidence.",
       "cyclic_proof_term_dependencies_excluded_from_dag": []
@@ -39779,7 +39806,7 @@
         "EtingofRepresentationTheory.Chapter6.DynkinForward",
         "EtingofRepresentationTheory.Chapter6.DynkinTypes"
       ],
-      "declarations_reviewed": 846,
+      "declarations_reviewed": 851,
       "evidence": "progress/reviews/2026-08-01-stage3-4-proof-terms.json",
       "basis": "Direct constants were collected from imported kernel declaration types and proof/opaque bodies using ConstantInfo.value? (allowOpaque := true). Re-export implementation modules were attributed to one closest provider item. The shipped item graph is the maximal deterministic acyclic subset of mapped kernel edges; any cycle-excluded association is retained explicitly in the evidence.",
       "cyclic_proof_term_dependencies_excluded_from_dag": []
@@ -39795,11 +39822,12 @@
         "EtingofRepresentationTheory.Chapter6.Problem6_1_3_continued_tildeE"
       ],
       "source_level_proof_declarations_reviewed": 112,
-      "diagnostic_count": 26,
+      "diagnostic_count": 28,
       "diagnostic_categories": [
         "long_line",
         "no_op_tactic",
         "source_formatting",
+        "unused_simp_argument",
         "unused_variable"
       ],
       "result": "proof_review_screened_with_dispositions",
@@ -39995,7 +40023,7 @@
         "EtingofRepresentationTheory.Chapter6.Definition6_1_4",
         "EtingofRepresentationTheory.Chapter6.DynkinTypes"
       ],
-      "declarations_reviewed": 338,
+      "declarations_reviewed": 336,
       "evidence": "progress/reviews/2026-08-01-stage3-4-proof-terms.json",
       "basis": "Direct constants were collected from imported kernel declaration types and proof/opaque bodies using ConstantInfo.value? (allowOpaque := true). Re-export implementation modules were attributed to one closest provider item. The shipped item graph is the maximal deterministic acyclic subset of mapped kernel edges; any cycle-excluded association is retained explicitly in the evidence.",
       "cyclic_proof_term_dependencies_excluded_from_dag": []
@@ -40179,7 +40207,7 @@
         "EtingofRepresentationTheory.Chapter6.DynkinForward",
         "EtingofRepresentationTheory.Chapter6.DynkinTypes"
       ],
-      "declarations_reviewed": 841,
+      "declarations_reviewed": 846,
       "evidence": "progress/reviews/2026-08-01-stage3-4-proof-terms.json",
       "basis": "Direct constants were collected from imported kernel declaration types and proof/opaque bodies using ConstantInfo.value? (allowOpaque := true). Re-export implementation modules were attributed to one closest provider item. The shipped item graph is the maximal deterministic acyclic subset of mapped kernel edges; any cycle-excluded association is retained explicitly in the evidence.",
       "cyclic_proof_term_dependencies_excluded_from_dag": []
@@ -40194,11 +40222,12 @@
         "EtingofRepresentationTheory.Chapter6.Problem6_1_3_continued_tildeE"
       ],
       "source_level_proof_declarations_reviewed": 109,
-      "diagnostic_count": 26,
+      "diagnostic_count": 28,
       "diagnostic_categories": [
         "long_line",
         "no_op_tactic",
         "source_formatting",
+        "unused_simp_argument",
         "unused_variable"
       ],
       "result": "proof_review_screened_with_dispositions",
@@ -40318,7 +40347,7 @@
         "EtingofRepresentationTheory.Chapter6.DynkinTypes",
         "EtingofRepresentationTheory.Chapter6.Problem6_1_3_continued_E7_E8"
       ],
-      "declarations_reviewed": 681,
+      "declarations_reviewed": 686,
       "evidence": "progress/reviews/2026-08-01-stage3-4-proof-terms.json",
       "basis": "Direct constants were collected from imported kernel declaration types and proof/opaque bodies using ConstantInfo.value? (allowOpaque := true). Re-export implementation modules were attributed to one closest provider item. The shipped item graph is the maximal deterministic acyclic subset of mapped kernel edges; any cycle-excluded association is retained explicitly in the evidence.",
       "cyclic_proof_term_dependencies_excluded_from_dag": []
@@ -40332,11 +40361,12 @@
         "EtingofRepresentationTheory.Chapter6.Problem6_1_3_continued_tildeE"
       ],
       "source_level_proof_declarations_reviewed": 77,
-      "diagnostic_count": 26,
+      "diagnostic_count": 28,
       "diagnostic_categories": [
         "long_line",
         "no_op_tactic",
         "source_formatting",
+        "unused_simp_argument",
         "unused_variable"
       ],
       "result": "proof_review_screened_with_dispositions",
@@ -41121,8 +41151,9 @@
         "EtingofRepresentationTheory.Chapter6.Problem6_1_6"
       ],
       "source_level_proof_declarations_reviewed": 46,
-      "diagnostic_count": 4,
+      "diagnostic_count": 13,
       "diagnostic_categories": [
+        "deprecation",
         "generality",
         "unused_simp_argument",
         "unused_variable"
@@ -41364,7 +41395,7 @@
         "EtingofRepresentationTheory.Chapter6.Example6_2_2"
       ],
       "type_dependency_modules": [],
-      "declarations_reviewed": 91,
+      "declarations_reviewed": 94,
       "evidence": "progress/reviews/2026-08-01-stage3-4-proof-terms.json",
       "basis": "Direct constants were collected from imported kernel declaration types and proof/opaque bodies using ConstantInfo.value? (allowOpaque := true). Re-export implementation modules were attributed to one closest provider item. The shipped item graph is the maximal deterministic acyclic subset of mapped kernel edges; any cycle-excluded association is retained explicitly in the evidence.",
       "cyclic_proof_term_dependencies_excluded_from_dag": []
@@ -41471,7 +41502,7 @@
         "EtingofRepresentationTheory.Chapter6.Example6_2_3"
       ],
       "type_dependency_modules": [],
-      "declarations_reviewed": 273,
+      "declarations_reviewed": 285,
       "evidence": "progress/reviews/2026-08-01-stage3-4-proof-terms.json",
       "basis": "Direct constants were collected from imported kernel declaration types and proof/opaque bodies using ConstantInfo.value? (allowOpaque := true). Re-export implementation modules were attributed to one closest provider item. The shipped item graph is the maximal deterministic acyclic subset of mapped kernel edges; any cycle-excluded association is retained explicitly in the evidence.",
       "cyclic_proof_term_dependencies_excluded_from_dag": []
@@ -41740,7 +41771,7 @@
         "EtingofRepresentationTheory.Chapter6.Proposition6_6_8",
         "EtingofRepresentationTheory.Chapter6.ReflectionFunctorInfrastructure"
       ],
-      "declarations_reviewed": 362,
+      "declarations_reviewed": 366,
       "evidence": "progress/reviews/2026-08-01-stage3-4-proof-terms.json",
       "basis": "Direct constants were collected from imported kernel declaration types and proof/opaque bodies using ConstantInfo.value? (allowOpaque := true). Re-export implementation modules were attributed to one closest provider item. The shipped item graph is the maximal deterministic acyclic subset of mapped kernel edges; any cycle-excluded association is retained explicitly in the evidence.",
       "cyclic_proof_term_dependencies_excluded_from_dag": [
@@ -42585,7 +42616,7 @@
         "EtingofRepresentationTheory.Chapter6.Definition6_4_3",
         "EtingofRepresentationTheory.Chapter6.DynkinTypes"
       ],
-      "declarations_reviewed": 585,
+      "declarations_reviewed": 587,
       "evidence": "progress/reviews/2026-08-01-stage3-4-proof-terms.json",
       "basis": "Direct constants were collected from imported kernel declaration types and proof/opaque bodies using ConstantInfo.value? (allowOpaque := true). Re-export implementation modules were attributed to one closest provider item. The shipped item graph is the maximal deterministic acyclic subset of mapped kernel edges; any cycle-excluded association is retained explicitly in the evidence.",
       "cyclic_proof_term_dependencies_excluded_from_dag": []
@@ -44230,7 +44261,7 @@
         "EtingofRepresentationTheory.Chapter6.Definition6_4_1",
         "EtingofRepresentationTheory.Chapter6.Definition6_4_10"
       ],
-      "declarations_reviewed": 89,
+      "declarations_reviewed": 91,
       "evidence": "progress/reviews/2026-08-01-stage3-4-proof-terms.json",
       "basis": "Direct constants were collected from imported kernel declaration types and proof/opaque bodies using ConstantInfo.value? (allowOpaque := true). Re-export implementation modules were attributed to one closest provider item. The shipped item graph is the maximal deterministic acyclic subset of mapped kernel edges; any cycle-excluded association is retained explicitly in the evidence.",
       "cyclic_proof_term_dependencies_excluded_from_dag": []
@@ -45241,7 +45272,7 @@
         "EtingofRepresentationTheory.Chapter2.Definition2_3_8",
         "EtingofRepresentationTheory.Chapter2.Example2_3_14"
       ],
-      "declarations_reviewed": 554,
+      "declarations_reviewed": 560,
       "evidence": "progress/reviews/2026-08-01-stage3-4-proof-terms.json",
       "basis": "Direct constants were collected from imported kernel declaration types and proof/opaque bodies using ConstantInfo.value? (allowOpaque := true). Re-export implementation modules were attributed to one closest provider item. The shipped item graph is the maximal deterministic acyclic subset of mapped kernel edges; any cycle-excluded association is retained explicitly in the evidence.",
       "cyclic_proof_term_dependencies_excluded_from_dag": []
@@ -45255,12 +45286,13 @@
         "EtingofRepresentationTheory.Chapter6.Problem6_9_1",
         "EtingofRepresentationTheory.Chapter6.Problem6_9_1_Classification"
       ],
-      "source_level_proof_declarations_reviewed": 154,
-      "diagnostic_count": 18,
+      "source_level_proof_declarations_reviewed": 155,
+      "diagnostic_count": 19,
       "diagnostic_categories": [
         "flexible_tactic",
         "header",
         "heartbeat_comment",
+        "unused_simp_argument",
         "unused_variable"
       ],
       "result": "proof_review_screened_with_dispositions",
@@ -45395,7 +45427,7 @@
         "EtingofRepresentationTheory.Chapter6.Definition6_1_4",
         "EtingofRepresentationTheory.Chapter6.DynkinTypes"
       ],
-      "declarations_reviewed": 193,
+      "declarations_reviewed": 214,
       "evidence": "progress/reviews/2026-08-01-stage3-4-proof-terms.json",
       "basis": "Direct constants were collected from imported kernel declaration types and proof/opaque bodies using ConstantInfo.value? (allowOpaque := true). Re-export implementation modules were attributed to one closest provider item. The shipped item graph is the maximal deterministic acyclic subset of mapped kernel edges; any cycle-excluded association is retained explicitly in the evidence.",
       "cyclic_proof_term_dependencies_excluded_from_dag": []
@@ -48592,7 +48624,7 @@
       },
       "proof_dependency_modules": [],
       "type_dependency_modules": [],
-      "declarations_reviewed": 68,
+      "declarations_reviewed": 67,
       "evidence": "progress/reviews/2026-08-01-stage3-4-proof-terms.json",
       "basis": "Direct constants were collected from imported kernel declaration types and proof/opaque bodies using ConstantInfo.value? (allowOpaque := true). Re-export implementation modules were attributed to one closest provider item. The shipped item graph is the maximal deterministic acyclic subset of mapped kernel edges; any cycle-excluded association is retained explicitly in the evidence.",
       "cyclic_proof_term_dependencies_excluded_from_dag": []
@@ -48817,7 +48849,7 @@
         "EtingofRepresentationTheory.Chapter7.Exercise7_8_4"
       ],
       "type_dependency_modules": [],
-      "declarations_reviewed": 225,
+      "declarations_reviewed": 224,
       "evidence": "progress/reviews/2026-08-01-stage3-4-proof-terms.json",
       "basis": "Direct constants were collected from imported kernel declaration types and proof/opaque bodies using ConstantInfo.value? (allowOpaque := true). Re-export implementation modules were attributed to one closest provider item. The shipped item graph is the maximal deterministic acyclic subset of mapped kernel edges; any cycle-excluded association is retained explicitly in the evidence.",
       "cyclic_proof_term_dependencies_excluded_from_dag": []
@@ -51734,7 +51766,7 @@
         "EtingofRepresentationTheory.Chapter8.Definition8_2_4",
         "EtingofRepresentationTheory.Chapter8.Problem8_2_6_Core"
       ],
-      "declarations_reviewed": 464,
+      "declarations_reviewed": 465,
       "evidence": "progress/reviews/2026-08-01-stage3-4-proof-terms.json",
       "basis": "Direct constants were collected from imported kernel declaration types and proof/opaque bodies using ConstantInfo.value? (allowOpaque := true). Re-export implementation modules were attributed to one closest provider item. The shipped item graph is the maximal deterministic acyclic subset of mapped kernel edges; any cycle-excluded association is retained explicitly in the evidence.",
       "cyclic_proof_term_dependencies_excluded_from_dag": []
@@ -51756,9 +51788,10 @@
         "EtingofRepresentationTheory.Chapter8.Problem8_2_7_TorPoly"
       ],
       "source_level_proof_declarations_reviewed": 115,
-      "diagnostic_count": 1,
+      "diagnostic_count": 5,
       "diagnostic_categories": [
-        "long_line"
+        "long_line",
+        "unused_simp_argument"
       ],
       "result": "proof_review_screened_with_dispositions",
       "proof_polish_issue": 8489,
@@ -52011,7 +52044,7 @@
         "EtingofRepresentationTheory.Chapter8.TensorOverModule",
         "EtingofRepresentationTheory.Chapter8.TensorRightFunctorK"
       ],
-      "declarations_reviewed": 598,
+      "declarations_reviewed": 602,
       "evidence": "progress/reviews/2026-08-01-stage3-4-proof-terms.json",
       "basis": "Direct constants were collected from imported kernel declaration types and proof/opaque bodies using ConstantInfo.value? (allowOpaque := true). Re-export implementation modules were attributed to one closest provider item. The shipped item graph is the maximal deterministic acyclic subset of mapped kernel edges; any cycle-excluded association is retained explicitly in the evidence.",
       "cyclic_proof_term_dependencies_excluded_from_dag": []
@@ -52518,7 +52551,7 @@
         "EtingofRepresentationTheory.Chapter8.TensorRightFunctorK",
         "EtingofRepresentationTheory.Chapter9.Definition9_4_3"
       ],
-      "declarations_reviewed": 753,
+      "declarations_reviewed": 758,
       "evidence": "progress/reviews/2026-08-01-stage3-4-proof-terms.json",
       "basis": "Direct constants were collected from imported kernel declaration types and proof/opaque bodies using ConstantInfo.value? (allowOpaque := true). Re-export implementation modules were attributed to one closest provider item. The shipped item graph is the maximal deterministic acyclic subset of mapped kernel edges; any cycle-excluded association is retained explicitly in the evidence.",
       "cyclic_proof_term_dependencies_excluded_from_dag": []
@@ -54214,7 +54247,7 @@
         "EtingofRepresentationTheory.Chapter9.Definition9_3_1",
         "EtingofRepresentationTheory.Chapter9.Definition9_4_3"
       ],
-      "declarations_reviewed": 553,
+      "declarations_reviewed": 559,
       "evidence": "progress/reviews/2026-08-01-stage3-4-proof-terms.json",
       "basis": "Direct constants were collected from imported kernel declaration types and proof/opaque bodies using ConstantInfo.value? (allowOpaque := true). Re-export implementation modules were attributed to one closest provider item. The shipped item graph is the maximal deterministic acyclic subset of mapped kernel edges; any cycle-excluded association is retained explicitly in the evidence.",
       "cyclic_proof_term_dependencies_excluded_from_dag": []
@@ -54676,7 +54709,7 @@
       "type_dependency_modules": [
         "EtingofRepresentationTheory.Chapter9.Definition9_5_1"
       ],
-      "declarations_reviewed": 235,
+      "declarations_reviewed": 236,
       "evidence": "progress/reviews/2026-08-01-stage3-4-proof-terms.json",
       "basis": "Direct constants were collected from imported kernel declaration types and proof/opaque bodies using ConstantInfo.value? (allowOpaque := true). Re-export implementation modules were attributed to one closest provider item. The shipped item graph is the maximal deterministic acyclic subset of mapped kernel edges; any cycle-excluded association is retained explicitly in the evidence.",
       "cyclic_proof_term_dependencies_excluded_from_dag": []
@@ -55774,9 +55807,10 @@
         "EtingofRepresentationTheory.Chapter9.MoritaStructural"
       ],
       "source_level_proof_declarations_reviewed": 37,
-      "diagnostic_count": 2,
+      "diagnostic_count": 3,
       "diagnostic_categories": [
         "long_line",
+        "no_op_tactic",
         "unused_variable"
       ],
       "result": "proof_review_screened_with_dispositions",
@@ -55984,11 +56018,12 @@
         "EtingofRepresentationTheory.Chapter5.GL2ConjugacyClassCount"
       ],
       "source_level_proof_declarations_reviewed": 62,
-      "diagnostic_count": 46,
+      "diagnostic_count": 50,
       "diagnostic_categories": [
         "flexible_tactic",
         "generality",
         "long_line",
+        "no_op_tactic",
         "open_classical",
         "unused_variable"
       ],
@@ -56029,8 +56064,9 @@
         "EtingofRepresentationTheory.Chapter5.Theorem5_23_2_PeterWeyl"
       ],
       "source_level_proof_declarations_reviewed": 42,
-      "diagnostic_count": 7,
+      "diagnostic_count": 8,
       "diagnostic_categories": [
+        "deprecation",
         "generality",
         "header",
         "heartbeat_comment",
@@ -56074,11 +56110,12 @@
         "EtingofRepresentationTheory.Chapter5.GL2ConjugacyClassCount"
       ],
       "source_level_proof_declarations_reviewed": 75,
-      "diagnostic_count": 46,
+      "diagnostic_count": 50,
       "diagnostic_categories": [
         "flexible_tactic",
         "generality",
         "long_line",
+        "no_op_tactic",
         "open_classical",
         "unused_variable"
       ],
@@ -56094,7 +56131,7 @@
         "EtingofRepresentationTheory.Chapter5.Discussion_complementary_series_summary",
         "EtingofRepresentationTheory.Chapter5.GL2ConjugacyClassCount"
       ],
-      "declarations_reviewed": 207,
+      "declarations_reviewed": 208,
       "evidence": "progress/reviews/2026-08-01-stage3-4-proof-terms.json",
       "basis": "Derived claims are overlays keyed by `derived_from`, not graph nodes. Their provider modules and kernel proof terms were reviewed in the same certificate; their item dependencies are represented by the parent partition item."
     }
@@ -56241,7 +56278,7 @@
       "provider_modules": [
         "EtingofRepresentationTheory.Chapter5.Problem5_2_7"
       ],
-      "declarations_reviewed": 77,
+      "declarations_reviewed": 83,
       "evidence": "progress/reviews/2026-08-01-stage3-4-proof-terms.json",
       "basis": "Derived claims are overlays keyed by `derived_from`, not graph nodes. Their provider modules and kernel proof terms were reviewed in the same certificate; their item dependencies are represented by the parent partition item."
     }

@@ -79,7 +79,7 @@ theorem Etingof.areLinked_of_extAdjacent {X Y : ModuleCat.{v} R}
 /-- The linking relation is an equivalence relation. -/
 theorem Etingof.areLinked_equivalence :
     @Equivalence (ModuleCat.{v} R) (Etingof.AreLinked R) :=
-  Relation.EqvGen.is_equivalence _
+  Relation.EqvGen.equivalence _
 
 /-- **Base case of the block dévissage (Etingof 9.5.3(ii), step 1).** Two simple modules that
 are not linked have vanishing `Ext¹`: `Ext¹(S, T)` is subsingleton. A nonzero element of

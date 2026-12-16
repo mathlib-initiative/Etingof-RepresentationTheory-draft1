@@ -74,13 +74,13 @@ lemma freeCastEquiv₁L_smul_apply (I₁ : Type u) (a₁ : A₁)
     (x : ↑((ModuleCat.free A₁).obj I₁)) (i : I₁) :
     freeCastEquiv₁L k A₁ I₁ (a₁ • x) i = a₁ * freeCastEquiv₁L k A₁ I₁ x i := by
   change (a₁ • freeCastEquiv₁L k A₁ I₁ x) i = _
-  rw [Finsupp.smul_apply, smul_eq_mul]
+  rw [smul_apply, smul_eq_mul]
 
 lemma freeCastEquiv₂L_smul_apply (I₂ : Type u) (a₂ : A₂)
     (y : ↑((ModuleCat.free A₂).obj I₂)) (j : I₂) :
     freeCastEquiv₂L k A₂ I₂ (a₂ • y) j = a₂ * freeCastEquiv₂L k A₂ I₂ y j := by
   change (a₂ • freeCastEquiv₂L k A₂ I₂ y) j = _
-  rw [Finsupp.smul_apply, smul_eq_mul]
+  rw [smul_apply, smul_eq_mul]
 
 /-- The `k`-linear equivalence
 `↑((free A₁).obj I₁) ⊗[k] ↑((free A₂).obj I₂) ≃ₗ[k] (I₁ × I₂ →₀ A₁ ⊗[k] A₂)`, built for the
@@ -107,7 +107,7 @@ lemma freeExtTensorEquivKL_smul_tmul (I₁ I₂ : Type u) (a₁ : A₁) (a₂ : 
       = (a₁ ⊗ₜ[k] a₂ : A₁ ⊗[k] A₂) • freeExtTensorEquivKL k A₁ A₂ I₁ I₂ (x ⊗ₜ[k] y) := by
   refine Finsupp.ext fun p => ?_
   obtain ⟨i, j⟩ := p
-  rw [freeExtTensorEquivKL_tmul_apply, Finsupp.smul_apply, freeExtTensorEquivKL_tmul_apply,
+  rw [freeExtTensorEquivKL_tmul_apply, smul_apply, freeExtTensorEquivKL_tmul_apply,
     freeCastEquiv₁L_smul_apply, freeCastEquiv₂L_smul_apply, smul_eq_mul,
     Algebra.TensorProduct.tmul_mul_tmul]
 

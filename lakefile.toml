@@ -14,11 +14,16 @@ maxSynthPendingDepth = 3
 # project-wide (Mathlib's own v4.29 bump applies this flag per-declaration).
 # `weak.` keeps it harmless on toolchains where the option is absent.
 weak.backward.isDefEq.respectTransparency = false
+# Mathlib v4.37.0 added `linter.style.numericProjections` and `linter.longDeclaration` to
+# `mathlibStandardSet`. The existing corpus predates both (about 670 `.1`/`.2` sites and a dozen
+# long proofs), so they stay off until a dedicated cleanup instead of being folded into a port.
+weak.linter.style.numericProjections = false
+weak.linter.longDeclaration = false
 
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
-rev = "v4.35.0"
+rev = "v4.37.0"
 
 [[lean_lib]]
 name = "EtingofRepresentationTheory"

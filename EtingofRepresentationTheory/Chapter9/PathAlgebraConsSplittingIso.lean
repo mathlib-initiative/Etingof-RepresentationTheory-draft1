@@ -125,7 +125,8 @@ noncomputable def inducedCoordMapGen :
 
 @[simp] theorem inducedCoordMapGen_tmul (a : PathAlgebra k Q) (m : N) (n : ℕ) :
     inducedCoordMapGen N (a ⊗ₜ[Q → k] m) n = (lengthProj k Q n a) ⊗ₜ[Q → k] m := by
-  simp only [inducedCoordMapGen, LinearMap.comp_apply, LinearEquiv.coe_coe, TensorProduct.map_tmul,
+  simp only [inducedCoordMapGen, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
+      TensorProduct.map_tmul,
     LinearMap.id_coe, id_eq, lengthGradingS_apply, TensorProduct.finsuppLeft_apply_tmul_apply,
     lengthProj_apply]
 
@@ -161,7 +162,7 @@ theorem inducedCoordMap_stdd_tmul_succ (a : PathAlgebra k Q) (v : ArrowTgt k Q)
       = (lengthProj k Q n a * arrowInclusion v) ⊗ₜ[Q → k] (m : M)
         - (lengthProj k Q (n + 1) a) ⊗ₜ[Q → k]
             (arrowInclusion v • (m : M) : restrictObj M) := by
-  rw [stdd_tmul, map_sub, Finsupp.sub_apply, inducedCoordMap_tmul, inducedCoordMap_tmul,
+  rw [stdd_tmul, map_sub, sub_apply, inducedCoordMap_tmul, inducedCoordMap_tmul,
     lengthProj_mul_arrowInclusion]
 
 /-- **Degree `0` of `d` on a generator carries no cons-splitting term.** At the bottom degree only
@@ -171,7 +172,7 @@ theorem inducedCoordMap_stdd_tmul_zero (a : PathAlgebra k Q) (v : ArrowTgt k Q)
     (m : restrictObj M) :
     inducedCoordMap M ((stdd M).hom (a ⊗ₜ[Q → k] (v ⊗ₜ[Q → k] m : VtensObj M))) 0
       = - (lengthProj k Q 0 a) ⊗ₜ[Q → k] (arrowInclusion v • (m : M) : restrictObj M) := by
-  rw [stdd_tmul, map_sub, Finsupp.sub_apply, inducedCoordMap_tmul, inducedCoordMap_tmul,
+  rw [stdd_tmul, map_sub, sub_apply, inducedCoordMap_tmul, inducedCoordMap_tmul,
     lengthProj_mul_arrowInclusion_zero, TensorProduct.zero_tmul, zero_sub]
 
 /-! ## The two half-maps `Φ, Ψ` of the boundary `d` and the coordinate shift relation
@@ -361,9 +362,9 @@ theorem inducedCoordMap_stdd_shift (s : inducedVtensObj M) (n : ℕ) :
           rw [inducedCoordMap_stdd_tmul_succ, inducedCoordMapGen_tmul, inducedCoordMapGen_tmul,
             stdΦ_tmul, stdΨ_tmul]
       | add y z hy hz =>
-          simp only [TensorProduct.tmul_add, map_add, Finsupp.add_apply, hy, hz]; abel
+          simp only [TensorProduct.tmul_add, map_add, add_apply, hy, hz]; abel
   | add s t hs ht =>
-      simp only [map_add, Finsupp.add_apply, hs, ht]; abel
+      simp only [map_add, add_apply, hs, ht]; abel
 
 /-- **The degree-`0` coordinate of `d`, all `ξ`.** At the bottom degree the `Φ` term vanishes
 (right multiplication by an arrow has no length-`0` component), leaving `−Ψ (ξ_0)`. The
@@ -377,9 +378,9 @@ theorem inducedCoordMap_stdd_shift_zero (s : inducedVtensObj M) :
       | tmul v m =>
           rw [inducedCoordMap_stdd_tmul_zero, inducedCoordMapGen_tmul, stdΨ_tmul]
       | add y z hy hz =>
-          simp only [TensorProduct.tmul_add, map_add, Finsupp.add_apply, hy, hz]; abel
+          simp only [TensorProduct.tmul_add, map_add, add_apply, hy, hz]; abel
   | add s t hs ht =>
-      simp only [map_add, Finsupp.add_apply, hs, ht]; abel
+      simp only [map_add, add_apply, hs, ht]; abel
 
 /-! ## Graded surjectivity of `Φ` (the cons-preimage of the top component)
 
@@ -454,8 +455,8 @@ theorem exists_stdΦ_preimage_topDegree (y : inducedRestrictObj M) (n : ℕ) :
   have hadd : ∀ z₁ z₂ : inducedCarrier M, G z₁ → G z₂ → G (z₁ + z₂) := by
     rintro z₁ z₂ ⟨η₁, h1n, h1j, h1⟩ ⟨η₂, h2n, h2j, h2⟩
     refine ⟨η₁ + η₂, ?_, ?_, ?_⟩
-    · rw [map_add, Finsupp.add_apply, h1n, h2n]
-    · intro j hj; rw [map_add, Finsupp.add_apply, h1j j hj, h2j j hj, add_zero]
+    · rw [map_add, add_apply, h1n, h2n]
+    · intro j hj; rw [map_add, add_apply, h1j j hj, h2j j hj, add_zero]
     · rw [map_add, h1, h2]
   -- The homogeneous-degree-`(n+1)` reduction: it suffices to reach every `A_{n+1}`-pure tensor.
   suffices H : ∀ (a : PathAlgebra k Q) (m : restrictObj M),
@@ -465,7 +466,7 @@ theorem exists_stdΦ_preimage_topDegree (y : inducedRestrictObj M) (n : ℕ) :
     | add y₁ y₂ hy₁ hy₂ =>
         have hsum : inducedCoordMap M (y₁ + y₂) (n + 1)
             = inducedCoordMap M y₁ (n + 1) + inducedCoordMap M y₂ (n + 1) := by
-          rw [LinearMap.map_add, Finsupp.add_apply]
+          rw [LinearMap.map_add, add_apply]
         rw [hsum]; exact hadd _ _ hy₁ hy₂
   intro a m
   induction a using Finsupp.induction_linear with

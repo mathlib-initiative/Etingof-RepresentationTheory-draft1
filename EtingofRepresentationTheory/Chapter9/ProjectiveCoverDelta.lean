@@ -258,8 +258,8 @@ theorem projective_indecomposable_iso_of_hom_to_simple
     Nonempty (P ≅ P') := by
   have : Projective P := hproj
   have : Projective P' := hproj'
-  have : Epi φ := epi_of_nonzero_to_simple hφ
-  have : Epi ψ := epi_of_nonzero_to_simple hψ
+  have : Epi φ := epi_of_ne_zero_to_simple hφ
+  have : Epi ψ := epi_of_ne_zero_to_simple hψ
   let f : P ⟶ P' := Projective.factorThru φ ψ
   let g : P' ⟶ P := Projective.factorThru ψ φ
   have hf : f ≫ ψ = φ := Projective.factorThru_comp φ ψ

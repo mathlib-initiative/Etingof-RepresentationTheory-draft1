@@ -60,11 +60,13 @@ private lemma finsupp_sum_single_iff_gen (α : Fin N →₀ ℕ) (σ : Equiv.Per
   constructor
   · intro heq j
     have hj := DFunLike.congr_fun heq j
-    simp only [Finsupp.coe_finsetSum, Finset.sum_apply, Finsupp.single_apply] at hj
+    simp only [Finsupp.coe_finsetSum, Finset.sum_apply, Finsupp.single_apply,
+      eq_comm (a := j)] at hj
     rw [← hj, Finset.sum_filter]
   · intro hall
     ext j
-    simp only [Finsupp.coe_finsetSum, Finset.sum_apply, Finsupp.single_apply]
+    simp only [Finsupp.coe_finsetSum, Finset.sum_apply, Finsupp.single_apply,
+      eq_comm (a := j)]
     rw [← Finset.sum_filter]
     exact hall j
 
@@ -86,7 +88,7 @@ theorem coeff_powerSumCycleProduct_eq_card (α : Fin N →₀ ℕ)
   rw [Finset.prod_univ_sum]
   simp_rw [← MvPolynomial.monomial_sum_one]
   rw [MvPolynomial.coeff_sum]
-  simp_rw [MvPolynomial.coeff_monomial, Finset.sum_boole, Fintype.piFinset_univ]
+  simp_rw [MvPolynomial.coeff_monomial, eq_comm (a := α), Finset.sum_boole, Fintype.piFinset_univ]
   norm_cast
   have equiv : CycleColoringGen N α σ ≃
       { f : Fin (fullCycleType n σ).toList.length → Fin N //

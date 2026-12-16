@@ -438,7 +438,7 @@
     "mathlib_names": [
       "IsNilpotent",
       "Ideal.IsNilpotent.induction_on",
-      "IsArtinianRing.isNilpotent_jacobson_bot"
+      "IsArtinianRing.isNilpotent_jacobson"
     ],
     "match_quality": "partial",
     "notes": "`IsNilpotent I` expresses nilpotence by ideal powers and the Artinian Jacobson radical is proved nilpotent for arbitrary rings. `Ideal.IsNilpotent.induction_on` is restricted to commutative rings; a comparable two-sided nilpotent-ideal API for the book's noncommutative algebras is absent."

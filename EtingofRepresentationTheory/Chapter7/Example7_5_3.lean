@@ -247,7 +247,7 @@ theorem forgetfulHom_eq_bot_of_not_hasEigenvalue [FiniteDimensional k V]
   have hcomp : φ ∘ₗ (S - μ • (1 : Module.End k V)) = 0 := by
     ext v
     simp only [LinearMap.comp_apply, LinearMap.sub_apply, LinearMap.smul_apply,
-      Module.End.one_apply, map_sub, map_smul, LinearMap.zero_apply]
+      one_apply_eq_self, map_sub, map_smul, LinearMap.zero_apply]
     have hv := LinearMap.congr_fun hφ v
     simp only [LinearMap.comp_apply, LinearMap.smul_apply] at hv
     rw [hv]; ring
@@ -266,7 +266,7 @@ eigenvalue, and then `forgetfulHom S μ = ⊥`. -/
 theorem exists_forgetfulHom_eq_bot [Infinite k] [FiniteDimensional k V]
     (S : Module.End k V) : ∃ μ : k, forgetfulHom S μ = ⊥ := by
   -- The eigenvalues of `S` form a finite set, so their complement is nonempty.
-  have hfin : Set.Finite S.HasEigenvalue := S.finite_hasEigenvalue
+  have hfin : Set.Finite {μ | S.HasEigenvalue μ} := S.finite_hasEigenvalue
   obtain ⟨μ, hμ⟩ := hfin.infinite_compl.nonempty
   simp only [Set.mem_compl_iff] at hμ
   exact ⟨μ, forgetfulHom_eq_bot_of_not_hasEigenvalue S μ hμ⟩

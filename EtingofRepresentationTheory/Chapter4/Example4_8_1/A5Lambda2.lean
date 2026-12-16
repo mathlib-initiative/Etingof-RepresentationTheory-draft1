@@ -69,7 +69,7 @@ private lemma trace_comm_comp_mapW
         = b.repr (A (b i)) j * b.repr (B (b j)) i := by
     intro i j
     rw [Module.Basis.tensorProduct_apply]
-    simp only [LinearMap.comp_apply, TensorProduct.map_tmul, LinearEquiv.coe_coe,
+    simp only [LinearMap.comp_apply, TensorProduct.map_tmul, LinearEquiv.coe_toLinearMap,
       TensorProduct.comm_tmul, Module.Basis.tensorProduct_repr_tmul_apply, smul_eq_mul]
   simp_rw [hLHS]
   rw [trace_eq_sum_repr_diagW b (A ∘ₗ B)]
@@ -78,9 +78,9 @@ private lemma trace_comm_comp_mapW
     intro i
     rw [LinearMap.comp_apply]
     conv_lhs => rw [← Module.Basis.sum_repr b (B (b i))]
-    rw [map_sum, map_sum, Finset.sum_apply']
+    rw [map_sum, map_sum, sum_apply]
     refine Finset.sum_congr rfl fun j _ => ?_
-    simp only [map_smul, Finsupp.coe_smul, Pi.smul_apply, smul_eq_mul]
+    simp only [map_smul, FunLike.coe_smul, Pi.smul_apply, smul_eq_mul]
     ring
   simp_rw [hRHS]
   rw [Finset.sum_comm]
@@ -98,7 +98,8 @@ lemma asym_idem : IsIdempotentElem asym := by
   have hbb : (1 - beta) * (1 - beta) = 1 - beta - beta + beta * beta := by
     rw [sub_mul, mul_sub, mul_sub]; simp only [one_mul, mul_one]; abel
   rw [IsIdempotentElem, asym, smul_mul_smul_comm, hbb, beta_mul_beta]
-  rw [show (1 : Module.End ℂ (W4 ⊗[ℂ] W4)) - beta - beta + 1 = (2 : ℂ) • (1 - beta) by module]
+  rw [show (1 : Module.End ℂ (W4 ⊗[ℂ] W4)) - beta - beta + 1 = (2 : ℂ) • (1 - beta) by
+    rw [two_smul]; abel]
   rw [smul_smul, show (2⁻¹ * 2⁻¹ * 2 : ℂ) = 2⁻¹ by norm_num]
 
 /-- `β` commutes with the diagonal action `ρg ⊗ ρg`. -/
@@ -107,7 +108,7 @@ lemma beta_comm (g : G) :
   rw [Representation.tprod_apply, beta]
   apply TensorProduct.ext'
   intro x y
-  simp only [Module.End.mul_apply, TensorProduct.map_tmul, LinearEquiv.coe_coe,
+  simp only [mul_apply_eq_comp, TensorProduct.map_tmul, LinearEquiv.coe_toLinearMap,
     TensorProduct.comm_tmul]
 
 /-- `a` commutes with the diagonal action `ρg ⊗ ρg`. -/
@@ -146,7 +147,7 @@ lemma lam2_char_formula (g : G) :
   have hbeta_range : ∀ x ∈ LinearMap.range asym, beta x = -x := by
     intro x hx
     rw [LinearMap.IsIdempotentElem.mem_range_iff asym_idem, asym, LinearMap.smul_apply,
-      LinearMap.sub_apply, Module.End.one_apply] at hx
+      LinearMap.sub_apply, one_apply_eq_self] at hx
     -- hx : 2⁻¹ • (x - beta x) = x
     have h2 : x - beta x = (2 : ℂ) • x := by
       have h := congrArg (fun z : W4 ⊗[ℂ] W4 => (2 : ℂ) • z) hx
@@ -157,7 +158,7 @@ lemma lam2_char_formula (g : G) :
   have hbeta_ker : ∀ x ∈ LinearMap.ker asym, beta x = x := by
     intro x hx
     rw [LinearMap.mem_ker, asym, LinearMap.smul_apply, LinearMap.sub_apply,
-      Module.End.one_apply] at hx
+      one_apply_eq_self] at hx
     -- hx : 2⁻¹ • (x - beta x) = 0
     rw [smul_eq_zero] at hx
     rcases hx with h | h

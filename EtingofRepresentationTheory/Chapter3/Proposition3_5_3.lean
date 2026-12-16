@@ -44,4 +44,4 @@ theorem Etingof.radical_is_nilpotent (k : Type*) (A : Type*)
     [Field k] [Ring A] [Algebra k A] [FiniteDimensional k A] :
     IsNilpotent (Ideal.jacobson (⊥ : Ideal A)) := by
   have : IsArtinianRing A := isArtinian_of_tower k inferInstance
-  exact IsArtinianRing.isNilpotent_jacobson_bot
+  simpa only [Ideal.jacobson_bot] using IsArtinianRing.isNilpotent_jacobson A

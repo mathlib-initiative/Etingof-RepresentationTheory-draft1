@@ -105,14 +105,14 @@ theorem finrank_glWeightSpaceℤ_of_eigenbasis (k : Type*) [Field k] [CharZero k
           refine Finset.sum_congr rfl (fun dd _ => ?_)
           rw [map_smul, hb dd i t, smul_smul]
         have e1 : b.repr (σ (diagUnit k N i t) w) c = r c * ((t ^ wt c i : kˣ) : k) := by
-          rw [expand, map_sum, Finsupp.finsetSum_apply]
-          simp only [map_smul, Finsupp.smul_apply, Module.Basis.repr_self, Finsupp.single_apply,
+          rw [expand, map_sum, sum_apply]
+          simp only [map_smul, smul_apply, Module.Basis.repr_self, Finsupp.single_apply,
             smul_eq_mul, mul_ite, mul_one, mul_zero]
-          rw [Finset.sum_ite_eq' Finset.univ c
+          rw [Finset.sum_ite_eq Finset.univ c
             (fun dd => r dd * ((t ^ wt dd i : kˣ) : k))]
           simp
         have e2 : b.repr (σ (diagUnit k N i t) w) c = ((t ^ ν i : kˣ) : k) * r c := by
-          rw [hw i t, map_smul, Finsupp.smul_apply, smul_eq_mul]
+          rw [hw i t, map_smul, smul_apply, smul_eq_mul]
         have key : r c * ((t ^ wt c i : kˣ) : k) = ((t ^ ν i : kˣ) : k) * r c := by
           rw [← e1, e2]
         have h0 : r c * (((t ^ wt c i : kˣ) : k) - ((t ^ ν i : kˣ) : k)) = 0 := by

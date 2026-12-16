@@ -182,7 +182,7 @@ theorem exteriorPower_eq_bot_or_top [CharZero k] [Module.Finite k V] {n : ℕ}
   have hmap : exteriorPower.map n (bV.equiv bV σ : V →ₗ[k] V) (b S) = b U := by
     rw [map_exteriorBasis bV (bV.equiv bV σ : V →ₗ[k] V) S, hbS U]
     refine congrArg _ (funext (fun i => ?_))
-    rw [LinearEquiv.coe_coe, Basis.equiv_apply, hσ i]
+    rw [LinearEquiv.coe_toLinearMap, Basis.equiv_apply, hσ i]
   rw [← hmap]
   exact hW (bV.equiv bV σ) (b S) hS
 

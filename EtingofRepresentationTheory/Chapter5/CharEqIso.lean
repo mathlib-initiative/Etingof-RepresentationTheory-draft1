@@ -242,7 +242,7 @@ theorem iso_of_forall_finrank_hom_eq :
         rw [finrank_hom_congr_right S₀ eV, finrank_hom_biprod, hendo] at h1
         omega
       obtain ⟨j, hj⟩ := finrank_pos_iff_exists_ne_zero.mp hWpos
-      have : Mono j := mono_of_nonzero_from_simple hj
+      have : Mono j := mono_of_ne_zero_from_simple hj
       have : IsSplitMono j :=
         ⟨⟨Injective.factorThru (𝟙 S₀) j, Injective.comp_factorThru (𝟙 S₀) j⟩⟩
       obtain ⟨Q', eW⟩ := splitSummand j

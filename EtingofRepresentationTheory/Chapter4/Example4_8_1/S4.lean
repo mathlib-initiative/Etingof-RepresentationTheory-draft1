@@ -93,7 +93,7 @@ def permRepM : Representation ℂ G (α → ℂ) where
     refine LinearMap.ext fun f => ?_; funext a; simp [LinearMap.funLeft_apply]
   map_mul' a b := by
     refine LinearMap.ext fun f => ?_; funext i
-    simp only [Module.End.mul_apply, LinearMap.funLeft_apply, mul_inv_rev, mul_smul]
+    simp only [mul_apply_eq_comp, LinearMap.funLeft_apply, mul_inv_rev, mul_smul]
 
 @[simp] lemma permRepM_apply (g : G) (f : α → ℂ) (a : α) :
     permRepM g f a = f (g⁻¹ • a) := rfl
@@ -122,12 +122,13 @@ def fixCardM (g : G) : ℕ := (Finset.univ.filter (fun a : α => g • a = a)).c
 lemma permRepM_eq_toLin' (g : G) :
     (permRepM (G := G) (α := α) g) = ((MulAction.toPerm (g⁻¹ : G)).permMatrix ℂ).toLin' := by
   apply LinearMap.ext; intro f; funext a
-  rw [Matrix.toLin'_apply, Matrix.permMatrix_mulVec, permRepM_apply]; rfl
+  rw [Matrix.toLin'_apply', Matrix.mulVecLin_apply, Matrix.permMatrix_mulVec, permRepM_apply]; rfl
 
 lemma trace_permRepM (g : G) :
     LinearMap.trace ℂ (α → ℂ) (permRepM (G := G) (α := α) g)
       = (Function.fixedPoints ⇑(MulAction.toPerm (g⁻¹ : G) : Equiv.Perm α)).ncard := by
-  rw [permRepM_eq_toLin', Matrix.trace_toLin'_eq, Matrix.trace_permutation]
+  rw [permRepM_eq_toLin', Matrix.toLin'_apply', Matrix.trace_mulVecLin_eq,
+    Matrix.trace_permutation]
 
 lemma fixedPoints_inv_ncard (g : G) :
     (Function.fixedPoints ⇑(MulAction.toPerm (g⁻¹ : G) : Equiv.Perm α)).ncard

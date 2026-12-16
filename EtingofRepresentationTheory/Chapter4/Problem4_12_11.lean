@@ -69,7 +69,7 @@ def conjRep : Representation ℝ SO3 EndV where
   map_mul' A B := by
     ext M
     simp only [Submonoid.coe_mul, star_mul, LinearMap.comp_apply, LinearMap.mulLeft_apply,
-      LinearMap.mulRight_apply, Module.End.mul_apply]
+      LinearMap.mulRight_apply, mul_apply_eq_comp]
     simp [mul_assoc]
 
 @[simp]
@@ -264,7 +264,7 @@ theorem endV_isInternal :
             Matrix.trace_transpose, Matrix.trace_one, Fintype.card_fin, Nat.cast_ofNat,
             smul_eq_mul]
           ring
-    refine IsConcreteLE.le_iff.mp ?_ hdecomp
+    refine le_iff_mem_imp_mem.mp ?_ hdecomp
     exact sup_le
       (sup_le (le_iSup ![scalarSub, skewSub, tracelessSymSub] 0)
         (le_iSup ![scalarSub, skewSub, tracelessSymSub] 1))
@@ -1000,7 +1000,7 @@ def conjRepc : Representation ℂ SO3 EndVc where
   map_mul' A B := by
     ext M
     simp only [Submonoid.coe_mul, map_mul, Matrix.transpose_mul, LinearMap.comp_apply,
-      LinearMap.mulLeft_apply, LinearMap.mulRight_apply, Module.End.mul_apply]
+      LinearMap.mulLeft_apply, LinearMap.mulRight_apply, mul_apply_eq_comp]
     simp [mul_assoc]
 
 @[simp]

@@ -134,7 +134,7 @@ theorem Representation.asAlgebraHom_surjective_of_isSimpleModule (ρ : Represent
   rw [Representation.asModuleEquiv_map_smul] at hkey
   -- LHS: `asAlgebraHom ρ a (e (e.symm v)) = asAlgebraHom ρ a v`.
   -- RHS: `e (Tas (e.symm v)) = T (e (e.symm v)) = T v`.
-  simp only [hTas, LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply,
+  simp only [hTas, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply,
     he] at hkey
   exact hkey
 

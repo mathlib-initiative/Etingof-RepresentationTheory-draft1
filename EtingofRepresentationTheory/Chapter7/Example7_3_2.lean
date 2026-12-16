@@ -195,7 +195,7 @@ theorem Etingof.dual_gl_natural_eq_zero
   -- Evaluate the `GL(V)`-invariance square for `a` at `(u, w)`.
   have h := LinearMap.congr_fun (LinearMap.congr_fun (hnat a) u) w
   simp only [ha, LinearMap.comp_apply, LinearMap.dualMap_apply,
-    LinearEquiv.coe_coe, LinearEquiv.smulOfNeZero_apply, map_smul,
+    LinearEquiv.coe_toLinearMap, LinearEquiv.smulOfNeZero_apply, map_smul,
     LinearMap.smul_apply, smul_eq_mul] at h
   -- `h : l * (l * η u w) = η u w`, i.e. `l² · (η u w) = η u w`.
   have hzero : (l * l - 1) * η u w = 0 := by
@@ -312,7 +312,7 @@ theorem Etingof.dual_gl_natural_eq_zero_of_three_le_finrank
   set p : V := (f q)⁻¹ • q with hpdef
   -- Naturality against the transvection `T v = v + f v • u`.
   have h := LinearMap.congr_fun (LinearMap.congr_fun (hnat (Etingof.dualTransvection f u hfu)) p) w
-  simp only [LinearMap.comp_apply, LinearMap.dualMap_apply, LinearEquiv.coe_coe,
+  simp only [LinearMap.comp_apply, LinearMap.dualMap_apply, LinearEquiv.coe_toLinearMap,
     Etingof.dualTransvection_apply, hp, hfw, one_smul, zero_smul, add_zero, map_add,
     LinearMap.add_apply] at h
   -- `h : η p w + η u w = η p w`.

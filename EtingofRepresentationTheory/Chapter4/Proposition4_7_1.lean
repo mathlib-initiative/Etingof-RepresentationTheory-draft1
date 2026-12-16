@@ -104,8 +104,8 @@ private theorem sum_eq_averagedLinHom_entry
   simp_rw [step]
   symm
   simp only [averagedLinHom, LinearMap.smul_apply, LinearMap.sum_apply,
-    LinearMap.comp_apply, map_smul, map_sum, Finsupp.smul_apply,
-    Finsupp.finsetSum_apply]
+    LinearMap.comp_apply, map_smul, map_sum, smul_apply,
+    sum_apply]
 
 end SchurAverage
 
@@ -167,7 +167,7 @@ theorem Etingof.Proposition4_7_1_ii
       rw [← LinearMap.trace_id (R := k) (M := (↑V : Type u)), h, map_zero]
     exact hdim_ne this
   -- Step 3: Every element of the 1-dim space is a scalar multiple of id
-  obtain ⟨c, hc⟩ := ((finrank_eq_one_iff_of_nonzero'
+  obtain ⟨c, hc⟩ := ((finrank_eq_one_iff_of_ne_zero'
     (⟨LinearMap.id, hid_mem⟩ : (Representation.linHom V.ρ V.ρ).invariants) hid_ne).mp h1dim)
     ⟨averagedLinHom V V f, hmem⟩
   -- hc : c • ⟨id, ...⟩ = ⟨averagedLinHom V V f, ...⟩
@@ -193,6 +193,7 @@ theorem Etingof.Proposition4_7_1_ii
   have htrace_f : LinearMap.trace k ↑V f = if j = p then 1 else 0 := by
     simp only [f, LinearMap.trace_smulRight, Module.Basis.coord_apply,
       Module.Basis.repr_self, Finsupp.single_apply]
+    exact if_congr eq_comm rfl rfl
   -- trace(c • id) = c * dim(V) = trace(f) = δ_{jp}
   have hc_val : c = if j = p then ⅟(Module.finrank k (↑V : Type u) : k) else 0 := by
     have htr : (Module.finrank k (↑V : Type u) : k) * c =
@@ -211,7 +212,7 @@ theorem Etingof.Proposition4_7_1_ii
   -- Step 5: Extract the matrix entry
   rw [hT_eq]
   simp only [LinearMap.smul_apply, LinearMap.id_apply, map_smul,
-    Finsupp.smul_apply, Module.Basis.repr_self, Finsupp.single_apply, hc_val]
+    smul_apply, Module.Basis.repr_self, Finsupp.single_apply, hc_val]
   split_ifs <;> simp_all
 
 /-!

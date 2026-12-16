@@ -209,11 +209,11 @@ noncomputable def ofGroupAlgebraModule : Representation k G V where
         rw [smul_comm] }
   map_one' := by
     ext v
-    simp only [LinearMap.coe_mk, AddHom.coe_mk, Module.End.one_apply]
+    simp only [LinearMap.coe_mk, AddHom.coe_mk, one_apply_eq_self]
     rw [show (MonoidAlgebra.single (1 : G) (1 : k)) = 1 from (MonoidAlgebra.one_def).symm, one_smul]
   map_mul' g h := by
     ext v
-    simp only [LinearMap.coe_mk, AddHom.coe_mk, Module.End.mul_apply]
+    simp only [LinearMap.coe_mk, AddHom.coe_mk, mul_apply_eq_comp]
     rw [show (MonoidAlgebra.single (g * h) (1 : k))
           = MonoidAlgebra.single g 1 * MonoidAlgebra.single h 1 from by
         rw [MonoidAlgebra.single_mul_single, one_mul], mul_smul]
@@ -318,7 +318,7 @@ theorem exists_extTprod_of_isIrreducibleRep
   have hcompute : ∀ (g : G) (h : H) (x : M),
       (MonoidAlgebra.single g (1 : k)) • ((MonoidAlgebra.single h (1 : k)) • x) = τ (g, h) x := by
     intro g h x
-    rw [hHsmul, one_smul, hGsmul, one_smul, ← Module.End.mul_apply, ← map_mul]
+    rw [hHsmul, one_smul, hGsmul, one_smul, ← mul_apply_eq_comp, ← map_mul]
     congr 2
     simp
   -- The two actions commute.
@@ -334,7 +334,7 @@ theorem exists_extTprod_of_isIrreducibleRep
       | single h d =>
         have hcomm : τ (g, 1) (τ (1, h) m) = τ (1, h) (τ (g, 1) m) := by
           have hprod : ((g, 1) : G × H) * (1, h) = (1, h) * (g, 1) := by simp
-          rw [← Module.End.mul_apply, ← map_mul, hprod, map_mul, Module.End.mul_apply]
+          rw [← mul_apply_eq_comp, ← map_mul, hprod, map_mul, mul_apply_eq_comp]
         simp only [hGsmul, hHsmul, map_smul]
         rw [hcomm, smul_comm (c : k) (d : k)]
   -- Irreducibility of `M` as a module with commuting actions.

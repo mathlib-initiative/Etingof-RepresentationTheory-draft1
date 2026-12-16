@@ -591,7 +591,7 @@ lemma exists_full_idempotent_basic_corner
       obtain ⟨r, hr⟩ := hsurj m
       obtain ⟨c, hc⟩ := hscalar r
       exact ⟨c, by rw [← hr, hc]⟩
-    rw [finrank_eq_one_iff_of_nonzero' m₀ hm₀]
+    rw [finrank_eq_one_iff_of_ne_zero' m₀ hm₀]
     exact fun m => let ⟨c, hc⟩ := hone_dim m; ⟨c, hc.symm⟩
   exact ⟨e, he_full, he_basic⟩
 

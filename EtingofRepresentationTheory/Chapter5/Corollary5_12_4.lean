@@ -77,6 +77,10 @@ private theorem Tmap_tmul (z : ℂ) (w : SpechtModuleK ℚ n la) :
     MonoidAlgebra.coeff_mapRingHom, LinearMap.coe_restrictScalars, Submodule.coe_subtype]
   simp [Algebra.smul_def, mul_comm]
 
+-- The project-wide `respectTransparency false` makes this instance search time out.
+set_option backward.isDefEq.respectTransparency true in
+private instance instFlatRatComplex : Module.Flat ℚ ℂ := inferInstance
+
 private theorem Tmap_injective : Function.Injective (Tmap n la) := by
   have h : Function.Injective
       (((SpechtModuleK ℚ n la).subtype).restrictScalars ℚ) := Subtype.coe_injective

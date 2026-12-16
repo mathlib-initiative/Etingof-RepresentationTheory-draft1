@@ -1604,7 +1604,7 @@ private lemma Etingof.GL2.detCharEmbedding_mono
     (mu : (GaloisField p n)ˣ →* ℂˣ) :
     Mono (Etingof.GL2.detCharEmbedding p n mu) := by
   have := Etingof.GL2.detChar_simple p n mu
-  exact mono_of_nonzero_from_simple (Etingof.GL2.detCharEmbedding_ne_zero p n mu)
+  exact mono_of_ne_zero_from_simple (Etingof.GL2.detCharEmbedding_ne_zero p n mu)
 
 -- v4.30 refactor: the original `complementWProjection` built the whole FDRep morphism in one
 -- `where hom := FGModuleCat.ofHom { toFun, map_add', map_smul' }` term. Under v4.30 the new

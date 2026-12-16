@@ -444,7 +444,7 @@ theorem areLinked_of_actsAsOne_common [Small.{v} R] {f : R}
     fun a => sh.symm.toLinearMap.comp ((LinearMap.mulRight R a).comp sh.toLinearMap) with hTa_def
   have hTa : ∀ (a : R) (w : Shrink.{v} R), Ta a w = sh.symm (sh w * a) := by
     intro a w
-    simp only [hTa_def, LinearMap.comp_apply, LinearEquiv.coe_coe, LinearMap.mulRight_apply]
+    simp only [hTa_def, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearMap.mulRight_apply]
   -- The linked/unlinked summands are stable under every `Ta a`.
   have hstabP : ∀ (a : R) {z : Shrink.{v} R}, z ∈ P₀ → (Ta a) z ∈ P₀ := by
     intro a z hz

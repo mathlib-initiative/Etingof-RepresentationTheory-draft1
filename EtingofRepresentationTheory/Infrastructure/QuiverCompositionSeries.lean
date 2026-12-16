@@ -417,7 +417,7 @@ theorem exists_compositionSeries [DecidableEq Q] (ρ : QuiverRepresentation k Q)
   have hzero : ∀ (m : ℕ) (v : Q) (x : ρ.obj v), m ≤ cum v → x ∈ flag m v → x = 0 := by
     intro m v x hm hx
     refine (b v).ext_elem fun j => ?_
-    rw [map_zero, Finsupp.zero_apply, ← Basis.coord_apply]
+    rw [map_zero, zero_apply, ← Basis.coord_apply]
     exact (hmem m v x).1 hx j (by omega)
   have htop : ∀ (m : ℕ) (v : Q), cum v + d v ≤ m → flag m v = ⊤ := by
     intro m v hm

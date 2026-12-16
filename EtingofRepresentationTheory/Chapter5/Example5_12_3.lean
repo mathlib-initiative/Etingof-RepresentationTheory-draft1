@@ -629,7 +629,7 @@ theorem rotRep_no_common_fixed_vector (v : ↥stdSub.toSubmodule)
 theorem fixed_vector_of_iso {V W : FDRep ℂ S4} (e : V ≅ W) (g : S4) (v : V)
     (hv : V.ρ g v = v) : W.ρ g (FDRep.isoToLinearEquiv e v) = FDRep.isoToLinearEquiv e v := by
   rw [FDRep.Iso.conj_ρ e g, LinearEquiv.conj_apply]
-  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearEquiv.symm_apply_apply]
   rw [hv]
 

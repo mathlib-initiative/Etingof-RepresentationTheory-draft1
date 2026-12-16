@@ -130,7 +130,7 @@ theorem not_isRealType_and_isQuaternionicType (ρ : Representation ℂ G V)
     exact hv0 (hBs_nd v0 (fun w => by simp [hBs0]))
   -- Proportionality: `Bq = c • Bs` for some scalar `c`.
   obtain ⟨c, hc⟩ :=
-    (finrank_eq_one_iff_of_nonzero' (⟨Bs, memS⟩ : (Representation.linHom ρ ρ.dual).invariants)
+    (finrank_eq_one_iff_of_ne_zero' (⟨Bs, memS⟩ : (Representation.linHom ρ ρ.dual).invariants)
       hBsne).mp hd1 ⟨Bq, memQ⟩
   have hcoe : c • Bs = Bq := by simpa using congrArg Subtype.val hc
   -- A symmetric multiple that is also skew must vanish.

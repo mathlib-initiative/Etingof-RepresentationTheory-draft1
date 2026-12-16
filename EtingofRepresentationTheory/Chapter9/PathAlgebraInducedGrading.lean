@@ -100,7 +100,7 @@ theorem lengthGrading_mul_vertexEmbedding (a : PathAlgebra k Q) (s : Q → k) :
     lengthGrading k Q ((a * vertexEmbedding k Q s : PathAlgebra k Q))
       = s • lengthGrading k Q a := by
   ext n
-  rw [Finsupp.smul_apply, ← lengthProj_apply, ← lengthProj_apply, vertex_smul_def,
+  rw [smul_apply, ← lengthProj_apply, ← lengthProj_apply, vertex_smul_def,
     lengthProj_mul_vertexEmbedding]
 
 /-! ## The `S`-linear grading and reassembly maps -/
@@ -167,7 +167,8 @@ noncomputable def inducedCoordMap :
 @[simp] theorem inducedCoordMap_tmul (a : PathAlgebra k Q) (m : restrictObj M) (n : ℕ) :
     inducedCoordMap M (a ⊗ₜ[Q → k] m) n
       = (lengthProj k Q n a) ⊗ₜ[Q → k] (m : M) := by
-  simp only [inducedCoordMap, LinearMap.comp_apply, LinearEquiv.coe_coe, TensorProduct.map_tmul,
+  simp only [inducedCoordMap, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
+      TensorProduct.map_tmul,
     LinearMap.id_coe, id_eq, lengthGradingS_apply, TensorProduct.finsuppLeft_apply_tmul_apply,
     lengthProj_apply]
 

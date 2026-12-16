@@ -231,7 +231,7 @@ theorem character_eq_sum_rootsOfUnity {G : Type} [Group G] [Fintype G]
     have hpow_v : ∀ k : ℕ, (f ^ k) v = (μ ^ k) • v := by
       intro k; induction k with
       | zero => simp
-      | succ k ih => rw [pow_succ, Module.End.mul_apply, hv.apply_eq_smul,
+      | succ k ih => rw [pow_succ, mul_apply_eq_comp, hv.apply_eq_smul,
           map_smul, ih, smul_smul, ← pow_succ']
     have h1 : v = (μ ^ orderOf g) • v := by rw [← hpow_v, hf_pow]; simp
     have h2 : (μ ^ orderOf g - 1) • v = 0 := by rw [sub_smul, one_smul, ← h1, sub_self]
@@ -282,7 +282,7 @@ theorem pow_apply_of_mem_eigenspace {V : Type*} [AddCommGroup V] [Module ℂ V]
   induction m with
   | zero => simp
   | succ m ih =>
-      rw [pow_succ', Module.End.mul_apply, ih, map_smul,
+      rw [pow_succ', mul_apply_eq_comp, ih, map_smul,
         (Module.End.mem_eigenspace_iff.mp hx), smul_smul, ← pow_succ]
 
 /-- An eigenvalue of a finite-order operator is a root of unity: if `f^N = 1` and
@@ -292,7 +292,7 @@ theorem eigenvalue_pow_eq_one {V : Type*} [AddCommGroup V] [Module ℂ V]
     (hμ : Module.End.eigenspace f μ ≠ ⊥) : μ ^ N = 1 := by
   obtain ⟨v, hv, hv0⟩ := (Submodule.ne_bot_iff _).mp hμ
   have hpow := pow_apply_of_mem_eigenspace f μ hv N
-  rw [hf, Module.End.one_apply] at hpow
+  rw [hf, one_apply_eq_self] at hpow
   have hz : (μ ^ N - 1) • v = 0 := by rw [sub_smul, one_smul, ← hpow, sub_self]
   rcases smul_eq_zero.mp hz with h | h
   · exact sub_eq_zero.mp h

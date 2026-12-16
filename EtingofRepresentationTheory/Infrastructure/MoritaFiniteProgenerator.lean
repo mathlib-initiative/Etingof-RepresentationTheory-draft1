@@ -60,7 +60,7 @@ variable (k B : Type u) [Field k] [Ring B] [Algebra k B] (N : ℕ)
 /-- The finite-free endomorphism/matrix identification respects the central `k`-action. -/
 noncomputable def freeEndOpAlgEquivMatrix :
     (Module.End B (Fin N → B))ᵐᵒᵖ ≃ₐ[k] Matrix (Fin N) (Fin N) B :=
-  AlgEquiv.ofRingEquiv (f := freeEndOpRingEquivMatrix B N) (fun c => by
+  AlgEquiv.ofCommutes (e := freeEndOpRingEquivMatrix B N) (fun c => by
     ext i j
     simp only [freeEndOpRingEquivMatrix, LinearMap.toMatrixRight', Matrix.algebraMap_matrix_apply]
     by_cases hij : i = j
@@ -200,7 +200,7 @@ theorem IsProgenerator.freeIdempotent_isFull :
     simp only [a, b, e]
     apply LinearMap.ext
     intro x
-    simp only [Module.End.one_apply, Module.End.mul_apply, LinearMap.comp_apply,
+    simp only [one_apply_eq_self, mul_apply_eq_comp, LinearMap.comp_apply,
       LinearMap.sum_apply]
     simp only [MulOpposite.unop_op, LinearMap.comp_apply]
     simp only [hip]
@@ -227,7 +227,7 @@ theorem IsProgenerator.freeIdempotent_isFull :
     have hx := congrArg (fun f : Module.End B D.free => f x) hend'
     simp only [homToEnd_apply] at hx
     simpa only [LinearMap.sum_apply, FGModuleCat.hom_hom_comp,
-      FGModuleCat.hom_hom_id, Module.End.one_apply, LinearMap.comp_apply,
+      FGModuleCat.hom_hom_id, one_apply_eq_self, LinearMap.comp_apply,
       LinearMap.id_apply] using hx.symm
   rw [hsum]
   exact Submodule.sum_mem _ fun t _ => hterm t
@@ -252,7 +252,7 @@ noncomputable def IsProgenerator.freeCornerRingEquivEndOp :
       D.incl.hom.hom (D.proj.hom.hom (f.val.unop x)) = f.val.unop x := by
     have hf := cornerSubmodule_right_mul he f.prop
     have hx := LinearMap.congr_fun (congrArg MulOpposite.unop hf) x
-    simpa only [MulOpposite.unop_mul, MulOpposite.unop_op, Module.End.mul_apply,
+    simpa only [MulOpposite.unop_mul, MulOpposite.unop_op, mul_apply_eq_comp,
       LinearMap.comp_apply, e, IsProgenerator.freeIdempotent] using hx
   exact
     { toFun := fun f => MulOpposite.op
@@ -282,7 +282,7 @@ noncomputable def IsProgenerator.freeCornerRingEquivEndOp :
         apply LinearMap.ext
         intro x
         have hx := LinearMap.congr_fun (congrArg MulOpposite.unop hsupport) x
-        simpa only [MulOpposite.unop_mul, MulOpposite.unop_op, Module.End.mul_apply,
+        simpa only [MulOpposite.unop_mul, MulOpposite.unop_op, mul_apply_eq_comp,
           LinearMap.comp_apply, e, IsProgenerator.freeIdempotent] using hx
       right_inv := fun g => by
         apply MulOpposite.unop_injective
@@ -302,7 +302,7 @@ noncomputable def IsProgenerator.freeCornerRingEquivEndOp :
         have hmul : (f * g).val = f.val * g.val := rfl
         apply LinearMap.ext
         intro x
-        simp only [hmul, MulOpposite.unop_mul, MulOpposite.unop_op, Module.End.mul_apply,
+        simp only [hmul, MulOpposite.unop_mul, MulOpposite.unop_op, mul_apply_eq_comp,
           LinearMap.comp_apply]
         rw [hfix] }
 
@@ -320,7 +320,7 @@ noncomputable def fgModuleCatEndRingEquiv :
 /-- The categorical/linear endomorphism identification is `k`-linear. -/
 noncomputable def fgModuleCatEndAlgEquiv :
     End P ≃ₐ[k] Module.End B P :=
-  AlgEquiv.ofRingEquiv (f := fgModuleCatEndRingEquiv P) (fun c => by
+  AlgEquiv.ofCommutes (e := fgModuleCatEndRingEquiv P) (fun c => by
     apply LinearMap.ext
     intro x
     rfl)
@@ -337,7 +337,7 @@ noncomputable def IsProgenerator.freeCornerRingAlgEquivEndOp :
   let he : IsIdempotentElem e := (hP.freeIdempotent_isFull P).1
   letI : Ring (CornerRing (k := k) e) := CornerRing.instRing he
   letI : Algebra k (CornerRing (k := k) e) := CornerRing.instAlgebra he
-  exact AlgEquiv.ofRingEquiv (f := hP.freeCornerRingEquivEndOp P) (fun c => by
+  exact AlgEquiv.ofCommutes (e := hP.freeCornerRingEquivEndOp P) (fun c => by
     have hip (x : P) : D.proj.hom.hom (D.incl.hom.hom x) = x := by
       have hx := congrArg (fun f : P ⟶ P => f.hom.hom x) D.incl_proj
       simpa using hx

@@ -120,12 +120,12 @@ private abbrev xyPairMon (n : ℕ) (i j : Fin n) : CauchyVars n →₀ ℕ :=
 @[simp]
 private theorem xyPairMon_inl (n : ℕ) (i j : Fin n) (i' : Fin n) :
     xyPairMon n i j (Sum.inl i') = if i = i' then 1 else 0 := by
-  simp [xyPairMon, Finsupp.single_apply]
+  simp [xyPairMon, Finsupp.single_apply, eq_comm]
 
 @[simp]
 private theorem xyPairMon_inr (n : ℕ) (i j : Fin n) (j' : Fin n) :
     xyPairMon n i j (Sum.inr j') = if j = j' then 1 else 0 := by
-  simp [xyPairMon, Finsupp.single_apply]
+  simp [xyPairMon, Finsupp.single_apply, eq_comm]
 
 /-- Target series for 1/(1 - xᵢyⱼ): coefficient = 1 at multiples of eᵢ + eⱼ, else 0. -/
 private def geomTarget (n : ℕ) (i j : Fin n) : MvPowerSeries (CauchyVars n) ℂ :=
@@ -416,11 +416,13 @@ private lemma finsupp_sum_single_iff' (n : ℕ) (α : Fin n →₀ ℕ) (σ : Eq
   constructor
   · intro heq j
     have hj := DFunLike.congr_fun heq j
-    simp only [Finsupp.coe_finsetSum, Finset.sum_apply, Finsupp.single_apply] at hj
+    simp only [Finsupp.coe_finsetSum, Finset.sum_apply, Finsupp.single_apply,
+      eq_comm (a := j)] at hj
     rw [← hj, Finset.sum_filter]
   · intro hall
     ext j
-    simp only [Finsupp.coe_finsetSum, Finset.sum_apply, Finsupp.single_apply]
+    simp only [Finsupp.coe_finsetSum, Finset.sum_apply, Finsupp.single_apply,
+      eq_comm (a := j)]
     rw [← Finset.sum_filter]
     exact hall j
 
@@ -434,7 +436,8 @@ theorem coeff_cycleTypePsumProduct_eq_card (n : ℕ) (α : Fin n →₀ ℕ)
   rw [Finset.prod_univ_sum]
   simp_rw [← MvPolynomial.monomial_sum_one]
   rw [MvPolynomial.coeff_sum]
-  simp_rw [MvPolynomial.coeff_monomial, Finset.sum_boole, Fintype.piFinset_univ]
+  simp_rw [MvPolynomial.coeff_monomial, eq_comm (a := α), Finset.sum_boole,
+    Fintype.piFinset_univ]
   norm_cast
   -- Goal: card of filter {f | ∑ single (f i) ... = α} = card CycleColoring
   -- Both count functions f with the marginal condition; they differ in how
@@ -1308,7 +1311,7 @@ private theorem esp_eq_sum_signedEsp (N : ℕ) (j : Fin N) :
         Finset.sum_range_succ' (fun n => signedEsp N (s + 1 - n) * yVar N j ^ n)]
     simp only [Nat.sub_zero, pow_zero, mul_one]
     rw [add_comm (∑ _ ∈ _, _)]
-    congr 1
+    refine congrArg (_ + ·) ?_
     exact Finset.sum_congr rfl fun n hn => by
       rw [show s + 1 - (n + 1) = s - n from by omega]; ring
 

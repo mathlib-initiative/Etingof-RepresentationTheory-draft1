@@ -54,11 +54,12 @@ noncomputable def Problem5_10_2_indIdIso (V : Rep k G) :
     ((Rep.indResHomEquiv (MonoidHom.id G) V V).symm (𝟙 V)).hom.toLinearMap
   let backward := Representation.IndV.mk (MonoidHom.id G) V.ρ 1
   let e : (Rep.ind (MonoidHom.id G) V).V ≃ₗ[k] V.V :=
-    LinearEquiv.ofLinearMap forward backward (by ext v; simp [forward, backward])
-      (by ext g v; simp [forward, backward])
+    LinearEquiv.ofLinearMap forward backward
+      (by ext v; simp [forward, backward, -MonoidHom.comp_id])
+      (by ext g v; simp [forward, backward, -MonoidHom.comp_id])
   exact Rep.mkIso (Representation.Equiv.mk e fun g => by
     ext v
-    simp [e, forward])
+    simp [e, forward, -MonoidHom.comp_id])
 
 @[simp]
 lemma Problem5_10_2_indIdIso_inv_apply (V : Rep k G) (v : V) :

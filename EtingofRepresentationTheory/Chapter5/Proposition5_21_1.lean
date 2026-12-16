@@ -190,7 +190,7 @@ private theorem X_sub_X_prime {N : ℕ} {i j : Fin N} (hij : i ≠ j) :
     AlgEquiv.ofAlgHom φ ψ hφψ hψφ
   rw [show (MvPolynomial.X i : MvPolynomial (Fin N) ℚ) - MvPolynomial.X j = e (MvPolynomial.X i)
     from by change _ = φ (MvPolynomial.X i); simp [φ]]
-  exact (MulEquiv.prime_iff e.toMulEquiv).mpr (MvPolynomial.X_prime (i := i))
+  exact (MulEquiv.prime_iff e.toMulEquiv).mpr (prime_X (i := i))
 
 /-- Distinct linear factors `X_j₁ - X_i₁` and `X_j₂ - X_i₂` (with `i < j` in each)
 are not associated. Proved by evaluation at indicator functions. -/
@@ -466,7 +466,7 @@ theorem coeff_zero_of_antisym_repeated {N : ℕ}
     · rfl,
     h1] at h3
   simp only [Units.smul_def, Units.val_neg, Units.val_one, neg_smul, one_smul,
-    MvPolynomial.coeff_neg] at h3; linarith
+    AddMonoidAlgebra.coeff_neg, FunLike.coe_neg, Pi.neg_apply] at h3; linarith
 
 /-- The shifted exponent sequence is strictly anti-monotone. -/
 theorem shiftedExps_strictAnti {N n : ℕ} (lam : BoundedPartition N n) :
@@ -488,8 +488,8 @@ theorem alternant_coeff_kronecker {N : ℕ}
     exact prod_X_pow_eq_monomial' _]
   simp only [MvPolynomial.coeff_monomial]
   have key : ∀ σ : Equiv.Perm (Fin N),
-      (Finsupp.equivFunOnFinite.symm (e ∘ ⇑σ.symm) = Finsupp.equivFunOnFinite.symm e') ↔
-      (e ∘ ⇑σ.symm = e') := fun σ => Finsupp.equivFunOnFinite.symm.injective.eq_iff
+      (Finsupp.equivFunOnFinite.symm e' = Finsupp.equivFunOnFinite.symm (e ∘ ⇑σ.symm)) ↔
+      (e ∘ ⇑σ.symm = e') := fun σ => eq_comm.trans Finsupp.equivFunOnFinite.symm.injective.eq_iff
   have unique : ∀ σ : Equiv.Perm (Fin N), e ∘ ⇑σ.symm = e' → e = e' ∧ σ = 1 := by
     intro σ h
     have hmono : StrictMono (⇑σ.symm : Fin N → Fin N) := by
@@ -506,8 +506,8 @@ theorem alternant_coeff_kronecker {N : ℕ}
   · rw [Finset.sum_eq_single 1]
     · -- v4.30: simp normal form changed; reduce `σ = 1` summand to `1 • 1 = 1` explicitly.
       subst heq
-      have hident : Finsupp.equivFunOnFinite.symm (e ∘ ⇑(1 : Equiv.Perm (Fin N)).symm) =
-          Finsupp.equivFunOnFinite.symm e := (key 1).2 (by rfl)
+      have hident : Finsupp.equivFunOnFinite.symm e =
+          Finsupp.equivFunOnFinite.symm (e ∘ ⇑(1 : Equiv.Perm (Fin N)).symm) := (key 1).2 (by rfl)
       rw [ite_eq_left hident]
       simp
     · intro σ _ hne; simp only [key]; split_ifs with h
@@ -659,8 +659,8 @@ theorem Proposition5_21_1
       · exact (Finset.smul_sum ..).symm
   · -- Coefficient condition: for StrictAnti e, coeff_e(F - Σ c • D) = 0
     intro e he
-    simp only [MvPolynomial.coeff_sub, MvPolynomial.coeff_sum, MvPolynomial.coeff_smul,
-      smul_eq_mul, sub_eq_zero]
+    simp only [AddMonoidAlgebra.coeff_sub_apply, AddMonoidAlgebra.coeff_sum,
+      sum_apply, AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul, sub_eq_zero]
     simp_rw [alternant_coeff_kronecker (shiftedExps_strictAnti _) he, mul_ite, mul_one, mul_zero]
     have hsub : ∀ lam : BoundedPartition N n,
         (if shiftedExps N lam.parts = e
@@ -834,14 +834,14 @@ theorem schurPoly_coeff_self_ne_zero (N : ℕ) (lam : Fin N → ℕ) (hlam : Ant
   have hΔne : (alternantMatrix N (vandermondeExps N)).det ≠ 0 := by
     intro h
     have hcoeff := alternant_coeff_kronecker hve hve
-    rw [ite_eq_left rfl, h, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply] at hcoeff
+    rw [ite_eq_left rfl, h, AddMonoidAlgebra.coeff_zero, zero_apply] at hcoeff
     exact one_ne_zero hcoeff.symm
   have hsne : schurPoly N lam ≠ 0 := by
     intro h
     have hprod := schurPoly_mul_vandermonde N lam
     rw [h, zero_mul] at hprod
     have hcoeff := alternant_coeff_kronecker hsv hsv
-    rw [ite_eq_left rfl, ← hprod, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply] at hcoeff
+    rw [ite_eq_left rfl, ← hprod, AddMonoidAlgebra.coeff_zero, zero_apply] at hcoeff
     exact one_ne_zero hcoeff.symm
   -- Leading monomials of the three alternants.
   have hΔdeg : m.degree (alternantMatrix N (vandermondeExps N)).det
@@ -855,7 +855,7 @@ theorem schurPoly_coeff_self_ne_zero (N : ℕ) (lam : Fin N → ℕ) (hlam : Ant
       = Finsupp.equivFunOnFinite.symm lam
         + Finsupp.equivFunOnFinite.symm (vandermondeExps N) := by
     ext i
-    simp only [Finsupp.add_apply, Finsupp.coe_equivFunOnFinite_symm, shiftedExps, vandermondeExps]
+    simp only [add_apply, Finsupp.coe_equivFunOnFinite_symm, shiftedExps, vandermondeExps]
   -- Read off `degree S_λ = symm λ` from `degree (S_λ · Δ) = degree D_{λ+δ}`.
   have hmul := m.degree_mul hsne hΔne
   rw [schurPoly_mul_vandermonde, hDdeg, hΔdeg, hadd] at hmul

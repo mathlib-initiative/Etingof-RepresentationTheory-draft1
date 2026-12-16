@@ -644,7 +644,7 @@ theorem barFace_comp_barFace (n : ℕ) (i : Fin (n + 2)) (j : Fin (n + 3))
         Fin.cons_self_tail,
         contractNth_contractNth (· * ·) mul_assoc (Fin.castSucc i₀) (Fin.castSucc j₀) hpq
           (Fin.cons a₀ v), ← Fin.castSucc_pred_eq_pred_castSucc]
-    all_goals exact hj0
+    exact hj0
   · -- (merge, last): case B
     rw [barFace_last_apply, barFace_castSucc_apply, Fin.pred_last, barFace_castSucc_apply,
         barFace_last_apply]
@@ -833,7 +833,7 @@ omit [Module A W] [IsScalarTower k A W] in
 @[simp] theorem barConsMerge_tmul (n : ℕ) (a : A) (v : Fin n → A) :
     barConsMerge k A n (a ⊗ₜ[k] tprod k v) = PiTensorProduct.tprod k (Fin.cons a v) := by
   simp only [barConsMerge, TensorProduct.lift.tmul, LinearMap.comp_apply,
-    LinearEquiv.coe_coe, PiTensorProduct.lift.tprod, MultilinearMap.curryLeft_apply]
+    LinearEquiv.coe_toLinearMap, PiTensorProduct.lift.tprod, MultilinearMap.curryLeft_apply]
 
 /-- The `k`-linear contracting homotopy in degree `n`, inserting the leading `A`-factor into the
 tensor string: `s(a₀ ⊗ (tprod v ⊗ w)) = 1 ⊗ (tprod (Fin.cons a₀ v) ⊗ w)`. -/
@@ -846,7 +846,7 @@ omit [Module A W] [IsScalarTower k A W] in
 @[simp] theorem barContraction_apply (n : ℕ) (a₀ : A) (v : Fin n → A) (w : W) :
     barContraction k A W n (a₀ ⊗ₜ[k] (tprod k v ⊗ₜ[k] w))
       = (1 : A) ⊗ₜ[k] (PiTensorProduct.tprod k (Fin.cons a₀ v) ⊗ₜ[k] w) := by
-  simp only [barContraction, LinearMap.comp_apply, LinearEquiv.coe_coe,
+  simp only [barContraction, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     TensorProduct.assoc_symm_tmul, TensorProduct.map_tmul, barConsMerge_tmul, LinearMap.id_coe,
     id_eq, oneTmul_apply]
 

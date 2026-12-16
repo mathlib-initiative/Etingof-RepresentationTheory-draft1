@@ -155,7 +155,7 @@ private theorem Etingof.reflFunctorMinus_mkQ_ker
     rw [map_zero]
     have := hy
     unfold Etingof.reflFunctorMinus_mkQ at this
-    rw [LinearMap.comp_apply, LinearEquiv.coe_coe] at this
+    rw [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap] at this
     exact this
   rw [Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero] at hz
   exact hz
@@ -185,7 +185,7 @@ private theorem Etingof.reflFunctorMinus_mkQ_surjective
     (LinearMap.range (@Etingof.QuiverRepresentation.sourceMap k _ Q inst ρ i _))
     ((@Etingof.reflFunctorMinus_equivAt_eq k _ Q inst_dec inst i hi ρ _) z)
   refine ⟨w, ?_⟩
-  rw [LinearMap.comp_apply, LinearEquiv.coe_coe, hw, LinearEquiv.symm_apply_apply]
+  rw [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, hw, LinearEquiv.symm_apply_apply]
 
 set_option maxHeartbeats 12800000 in
 -- reason: equivAt_eq composition + ker(sinkMap) ≃ V_i via injectivity
@@ -529,10 +529,10 @@ private theorem Etingof.equivAt_eq_source_symm_component
     LinearEquiv.symm_symm, LinearEquiv.ofBijective_apply]
   erw [Submodule.coe_subtype, LinearMap.codRestrict_apply]
   rw [LinearMap.sum_apply, map_sum, Finset.sum_eq_single b]
-  · simp only [LinearMap.comp_apply, LinearEquiv.coe_coe]
+  · simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
     erw [DirectSum.component.lof_self]
   · intro c _ hcb
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe]
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
     erw [DirectSum.component.of]
     exact dite_eq_right hcb
   · intro h

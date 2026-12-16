@@ -61,8 +61,8 @@ lemma Etingof.splits_X_pow_sub_X :
         rw [Nat.card_eq_fintype_card] at hcard; omega]
       exact @FiniteField.splits_X_pow_card_sub_X p hp _ _ _ _
     have hne : (X ^ p ^ (2 * n) - X : (ZMod p)[X]) ≠ 0 :=
-      FiniteField.X_pow_card_pow_sub_X_ne_zero (ZMod p)
-        (Nat.mul_ne_zero two_ne_zero hn) hp.out.one_lt
+      Polynomial.X_pow_sub_X_ne_zero (R := ZMod p)
+        (Nat.one_lt_pow (Nat.mul_ne_zero two_ne_zero hn) hp.out.one_lt)
     obtain ⟨q, hq⟩ := Etingof.dvd_X_pow_sub_X p n
     refine hsplits.of_dvd (map_ne_zero hne) ⟨map
       (algebraMap (ZMod p) (GaloisField p (2 * n))) q, ?_⟩
@@ -341,7 +341,7 @@ lemma Etingof.scalar_eq_fieldExtEmbed
   change g.val i j = (b.repr ((algebraMap (GaloisField p n) (GaloisField p (2 * n)))
     (g.val 0 0) * b j)) i
   rw [Algebra.algebraMap_eq_smul_one, smul_mul_assoc, one_mul,
-    map_smul, Finsupp.smul_apply, smul_eq_mul, b.repr_self,
+    map_smul, smul_apply, smul_eq_mul, b.repr_self,
     Finsupp.single_apply]
   fin_cases i <;> fin_cases j <;> simp [h01, h10, h00_eq_11]
 
@@ -1283,7 +1283,8 @@ lemma Etingof.complementaryChar_parabolic_val
           open Polynomial in
           set f := (X ^ (p ^ n) - X : Polynomial (GaloisField p (2 * n)))
           have hf_ne : f ≠ 0 :=
-            FiniteField.X_pow_card_pow_sub_X_ne_zero (GaloisField p (2 * n)) hn hp.out.one_lt
+            Polynomial.X_pow_sub_X_ne_zero (R := GaloisField p (2 * n))
+              (Nat.one_lt_pow hn hp.out.one_lt)
           calc fixed.card
             ≤ f.roots.toFinset.card := Finset.card_le_card (by
                 intro y hy
@@ -1293,8 +1294,8 @@ lemma Etingof.complementaryChar_parabolic_val
                 exact sub_eq_zero.mpr hy)
             _ ≤ Multiset.card f.roots := Multiset.toFinset_card_le _
             _ ≤ f.natDegree := Polynomial.card_roots' _
-            _ = p ^ n := FiniteField.X_pow_card_pow_sub_X_natDegree_eq
-                  (GaloisField p (2 * n)) hn hp.out.one_lt
+            _ = p ^ n := Polynomial.natDegree_X_pow_sub_X (R := GaloisField p (2 * n))
+              (Nat.one_lt_pow hn hp.out.one_lt)
         have : fixed = img :=
           (Finset.eq_of_subset_of_card_le himg_sub (himg_card ▸ hfixed_le)).symm
         rw [this] at hα_mem
@@ -1309,14 +1310,14 @@ lemma Etingof.complementaryChar_parabolic_val
             Algebra.leftMulMatrix b (α : GaloisField p (2 * n)) := by
           unfold GL2.fieldExtEmbed; simp only [dite_eq_right hn]; rfl
         have hentry : ∀ i j : Fin 2,
-            (GL2.fieldExtEmbed p n α).val i j = a * if j = i then 1 else 0 := by
+            (GL2.fieldExtEmbed p n α).val i j = a * if i = j then 1 else 0 := by
           intro i j
           rw [show (GL2.fieldExtEmbed p n α).val i j =
               (Algebra.leftMulMatrix b (α : GaloisField p (2 * n))) i j from
             congr_fun (congr_fun hval i) j]
           rw [Algebra.leftMulMatrix_eq_repr_mul, ← ha,
             Algebra.algebraMap_eq_smul_one, smul_mul_assoc, one_mul,
-            map_smul, Finsupp.smul_apply, smul_eq_mul, b.repr_self,
+            map_smul, smul_apply, smul_eq_mul, b.repr_self,
             Finsupp.single_apply]
         refine ⟨?_, ?_, ?_⟩
         · change (GL2.fieldExtEmbed p n α).val 0 1 = 0; rw [hentry]; simp
@@ -1778,7 +1779,8 @@ lemma Etingof.parabolic_conj_not_in_ellipticSubgroup
         open Polynomial in
         set f := (X ^ (p ^ n) - X : Polynomial (GaloisField p (2 * n)))
         have hf_ne : f ≠ 0 :=
-          FiniteField.X_pow_card_pow_sub_X_ne_zero (GaloisField p (2 * n)) hn hp.out.one_lt
+          Polynomial.X_pow_sub_X_ne_zero (R := GaloisField p (2 * n))
+            (Nat.one_lt_pow hn hp.out.one_lt)
         have hfixed_sub_roots : fixed ⊆ f.roots.toFinset := by
           intro x hx
           simp only [Finset.mem_filter, Finset.mem_univ, true_and, fixed] at hx
@@ -1790,8 +1792,8 @@ lemma Etingof.parabolic_conj_not_in_ellipticSubgroup
           _ ≤ f.natDegree := Polynomial.card_roots' _
           _ = p ^ n := by
               simp only [f]
-              exact FiniteField.X_pow_card_pow_sub_X_natDegree_eq
-                (GaloisField p (2 * n)) hn hp.out.one_lt
+              exact Polynomial.natDegree_X_pow_sub_X (R := GaloisField p (2 * n))
+                (Nat.one_lt_pow hn hp.out.one_lt)
       -- By sandwich: img ⊆ fixed and |img| = |fixed| = p^n, so img = fixed
       have : fixed = img :=
         (Finset.eq_of_subset_of_card_le himg_sub (himg_card ▸ hfixed_le)).symm
@@ -1810,14 +1812,14 @@ lemma Etingof.parabolic_conj_not_in_ellipticSubgroup
         unfold GL2.fieldExtEmbed; simp only [dite_eq_right hn]; rfl
       have hentry : ∀ i j : Fin 2,
           (GL2.fieldExtEmbed p n α).val i j =
-            a * if j = i then 1 else 0 := by
+            a * if i = j then 1 else 0 := by
         intro i j
         rw [show (GL2.fieldExtEmbed p n α).val i j =
             (Algebra.leftMulMatrix b (α : GaloisField p (2 * n))) i j from
           congr_fun (congr_fun hval i) j]
         rw [Algebra.leftMulMatrix_eq_repr_mul, ← ha,
           Algebra.algebraMap_eq_smul_one, smul_mul_assoc, one_mul,
-          map_smul, Finsupp.smul_apply, smul_eq_mul, b.repr_self,
+          map_smul, smul_apply, smul_eq_mul, b.repr_self,
           Finsupp.single_apply]
       refine ⟨?_, ?_, ?_⟩
       · change (GL2.fieldExtEmbed p n α).val 0 1 = 0

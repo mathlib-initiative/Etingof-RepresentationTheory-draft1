@@ -61,7 +61,7 @@ private lemma transElem_comp_self (bV : Basis (Fin d) k V) {i j : Fin d} (hij : 
   ext x
   simp only [LinearMap.comp_apply, LinearMap.smulRight_apply, LinearMap.zero_apply, map_smul,
     Basis.coord_apply, Basis.repr_self, smul_smul]
-  rw [Finsupp.single_apply, ite_eq_right hij]
+  rw [Finsupp.single_apply, ite_eq_right hij.symm]
   simp
 
 /-- The transvection `1 + Eᵢⱼ` as a linear automorphism of `V` (`i ≠ j`), with inverse `1 - Eᵢⱼ`. -/
@@ -149,10 +149,10 @@ theorem transvection_repr_ne_zero [CharZero k]
           (symmetricPowerMonomialBasis bV (toMonomial p)))
         (toMonomial (Function.update p m₀ i)) ≠ 0 := by
   classical
-  rw [symmetricPowerMap_transvection_eq_sum, map_sum, Finsupp.finsetSum_apply]
+  rw [symmetricPowerMap_transvection_eq_sum, map_sum, sum_apply]
   simp only [Basis.repr_self, Finsupp.single_apply]
   rw [Finset.sum_boole, Ne, Nat.cast_eq_zero, Finset.card_eq_zero,
-    ← Ne, ← Finset.nonempty_iff_ne_empty]
+    ← Ne, Finset.ne_empty_iff_nonempty]
   -- The single-move witness `s = {m₀}`.
   refine ⟨{m₀}, Finset.mem_filter.mpr ⟨Finset.mem_powerset.mpr ?_, ?_⟩⟩
   · exact Finset.singleton_subset_iff.mpr (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hm₀⟩)

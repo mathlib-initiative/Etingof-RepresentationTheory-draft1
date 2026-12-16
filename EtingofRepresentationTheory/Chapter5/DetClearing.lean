@@ -177,7 +177,7 @@ theorem IsAlgebraicCoefficientFamily.exists_detPow_twist_isPolynomial
   -- Reduce the LHS coefficient of the twisted rep (no heavy `glCoordToPoly` in this `rw`).
   have e1 : b.repr (((Matrix.GeneralLinearGroup.det g : k) ^ s • ρ g) (b c)) a
       = (Matrix.GeneralLinearGroup.det g : k) ^ s * Etingof.evalAtGL g (P a c) := by
-    rw [LinearMap.smul_apply, map_smul, Finsupp.smul_apply, smul_eq_mul, hP g a c]
+    rw [LinearMap.smul_apply, map_smul, smul_apply, smul_eq_mul, hP g a c]
   -- The cleared RHS, as a direct term application (no `rw` over the heavy `glCoordToPoly`).
   have e3 := eval_clearPoly g (glCoordToPoly k N (P a c)) s hdeg
   -- Combine via `congrArg` with explicit motives, so no `rw`/kabstract whnf-reduces the

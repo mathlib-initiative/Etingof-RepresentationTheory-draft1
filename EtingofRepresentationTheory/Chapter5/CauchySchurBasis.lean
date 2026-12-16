@@ -106,7 +106,7 @@ theorem coeff_powerSumCycleProduct_schur (σ : Equiv.Perm (Fin d)) (μ : Fin N �
   rw [powerSumCycleProduct_eq_psumPart, Proposition5_21_1_univ, coeff_sum]
   apply Finset.sum_congr rfl
   intro ν _
-  rw [coeff_smul, smul_eq_mul]
+  rw [AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul]
 
 /-! ### Step 3: `eval 1` as a sum over degree-`d` monomials -/
 

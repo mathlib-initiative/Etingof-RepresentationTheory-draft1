@@ -109,7 +109,7 @@ lemma Q₂Rep.restrict_chainOperator_pow_coe (ρ : Q₂Rep ℂ)
   induction j with
   | zero => rfl
   | succ j ih =>
-      rw [pow_succ', pow_succ', Module.End.mul_apply, Module.End.mul_apply]
+      rw [pow_succ', pow_succ', mul_apply_eq_comp, mul_apply_eq_comp]
       rw [ρ.restrict_chainOperator_coe V' W' hA hB]
       exact congrArg ρ.chainOperator ih
 
@@ -125,7 +125,7 @@ lemma Q₂Rep.restrict_AB_pow_coe (ρ : Q₂Rep ℂ)
   induction j with
   | zero => rfl
   | succ j ih =>
-      rw [pow_succ', pow_succ', Module.End.mul_apply, Module.End.mul_apply,
+      rw [pow_succ', pow_succ', mul_apply_eq_comp, mul_apply_eq_comp,
         LinearMap.comp_apply, LinearMap.comp_apply]
       change ρ.A (ρ.B (↑((((ρ.restrict V' W' hA hB).A.comp
         (ρ.restrict V' W' hA hB).B) ^ j) w : W'))) = _
@@ -396,7 +396,7 @@ private lemma aeval_equiv_pow_intertwines
   induction j generalizing x with
   | zero => simp
   | succ j ih =>
-      rw [pow_succ, pow_succ, Module.End.mul_apply, Module.End.mul_apply]
+      rw [pow_succ, pow_succ, mul_apply_eq_comp, mul_apply_eq_comp]
       rw [ih (x := S x), hST]
 
 /-- A nilpotent chain operator with one-dimensional kernel is a single
@@ -439,7 +439,7 @@ theorem Etingof.Problem6_9_1c_exists_pureChainBasis_of_ker_finrank_eq_one
       induction r with
       | zero => simp
       | succ r ih =>
-          rw [pow_succ', Module.End.mul_apply, ih, map_smul]
+          rw [pow_succ', mul_apply_eq_comp, ih, map_smul]
           rw [Etingof.Example_2_3_14.jordanBlock_e0, smul_smul, pow_succ']
           simp [mul_comm]
     rw [heigen] at hJpow
@@ -558,7 +558,7 @@ theorem Etingof.Problem6_9_1c_exists_compatibleChainBasis (ρ : Q₂Rep ℂ)
     exact h _ ρ rfl hAB
   intro d
   induction d using Nat.strong_induction_on with
-  | h d ih =>
+  | ind d ih =>
       intro σ hdim hABσ
       by_cases hd0 : d = 0
       · have hV0 : Module.finrank ℂ σ.V = 0 := by omega
@@ -648,13 +648,13 @@ private lemma chain_pow_parity_of_snd_zero {ρ : Q₂Rep ℂ} (p : ρ.V × ρ.W)
   | succ i ih =>
       constructor
       · rw [show 2 * (i + 1) = (2 * i + 1) + 1 by omega, pow_succ',
-          Module.End.mul_apply, ρ.chainOperator_apply]
+          mul_apply_eq_comp, ρ.chainOperator_apply]
         exact map_zero ρ.A ▸ congrArg ρ.A ih.2
       · rw [show 2 * (i + 1) + 1 = (2 * i + 2) + 1 by omega, pow_succ',
-          Module.End.mul_apply, ρ.chainOperator_apply]
+          mul_apply_eq_comp, ρ.chainOperator_apply]
         exact map_zero ρ.B ▸ congrArg ρ.B (by
           rw [show 2 * i + 2 = (2 * i + 1) + 1 by omega, pow_succ',
-            Module.End.mul_apply, ρ.chainOperator_apply]
+            mul_apply_eq_comp, ρ.chainOperator_apply]
           exact map_zero ρ.A ▸ congrArg ρ.A ih.2)
 
 private lemma chain_pow_parity_of_fst_zero {ρ : Q₂Rep ℂ} (p : ρ.V × ρ.W)
@@ -669,13 +669,13 @@ private lemma chain_pow_parity_of_fst_zero {ρ : Q₂Rep ℂ} (p : ρ.V × ρ.W)
   | succ i ih =>
       constructor
       · rw [show 2 * (i + 1) = (2 * i + 1) + 1 by omega, pow_succ',
-          Module.End.mul_apply, ρ.chainOperator_apply]
+          mul_apply_eq_comp, ρ.chainOperator_apply]
         exact map_zero ρ.B ▸ congrArg ρ.B ih.2
       · rw [show 2 * (i + 1) + 1 = (2 * i + 2) + 1 by omega, pow_succ',
-          Module.End.mul_apply, ρ.chainOperator_apply]
+          mul_apply_eq_comp, ρ.chainOperator_apply]
         exact map_zero ρ.A ▸ congrArg ρ.A (by
           rw [show 2 * i + 2 = (2 * i + 1) + 1 by omega, pow_succ',
-            Module.End.mul_apply, ρ.chainOperator_apply]
+            mul_apply_eq_comp, ρ.chainOperator_apply]
           exact map_zero ρ.B ▸ congrArg ρ.B ih.2)
 
 private lemma Q₂Rep_E_zero_A_basis (n : ℕ) (hn : 0 < n) (j : Fin n) :
@@ -686,21 +686,24 @@ private lemma Q₂Rep_E_zero_A_basis (n : ℕ) (hn : 0 < n) (j : Fin n) :
   all_goals
     apply WithLp.ofLp_injective
     funext i
-    simp only [Etingof.Q₂Rep_E, Matrix.ofLp_toLpLin, Matrix.toLin'_apply]
+    simp only [Etingof.Q₂Rep_E, Matrix.ofLp_toLpLin]
     simp [Fin.ext_iff]
-    all_goals omega
+    omega
 
 private lemma Q₂Rep_H_A_basis (n : ℕ) (hn : 0 < n) (j : Fin n) :
     (Etingof.Q₂Rep_H n hn).A ((EuclideanSpace.basisFun (Fin n) ℂ).toBasis j) =
       if h : j.val < n - 1 then
         (EuclideanSpace.basisFun (Fin (n - 1)) ℂ).toBasis ⟨j.val, h⟩ else 0 := by
   split_ifs with hj
-  all_goals
-    apply WithLp.ofLp_injective
+  · apply WithLp.ofLp_injective
     funext i
-    simp only [Etingof.Q₂Rep_H, Matrix.ofLp_toLpLin, Matrix.toLin'_apply]
+    simp only [Etingof.Q₂Rep_H, Matrix.ofLp_toLpLin]
     simp [Fin.ext_iff]
-    all_goals omega
+  · apply WithLp.ofLp_injective
+    funext i
+    simp only [Etingof.Q₂Rep_H, Matrix.ofLp_toLpLin]
+    simp
+    omega
 
 private lemma Q₂Rep_H_B_basis (n : ℕ) (hn : 0 < n) (j : Fin (n - 1)) :
     (Etingof.Q₂Rep_H n hn).B
@@ -708,7 +711,7 @@ private lemma Q₂Rep_H_B_basis (n : ℕ) (hn : 0 < n) (j : Fin (n - 1)) :
       (EuclideanSpace.basisFun (Fin n) ℂ).toBasis ⟨j.val + 1, by omega⟩ := by
   apply WithLp.ofLp_injective
   funext i
-  simp only [Etingof.Q₂Rep_H, Matrix.ofLp_toLpLin, Matrix.toLin'_apply]
+  simp only [Etingof.Q₂Rep_H, Matrix.ofLp_toLpLin]
   simp [Fin.ext_iff]
 
 /-- An even-length chain starting at the `V` vertex is `E_{m,∞}`. -/
@@ -783,7 +786,7 @@ private theorem pureChain_even_snd_zero_iso {ρ : Q₂Rep ℂ}
       ((ρ.chainOperator ^ (2 * (i : ℕ) + 1)) c.head).2
     have hstep : (ρ.chainOperator ^ (2 * (i : ℕ) + 1)) c.head =
         ρ.chainOperator ((ρ.chainOperator ^ (2 * (i : ℕ))) c.head) := by
-      rw [pow_succ', Module.End.mul_apply]
+      rw [pow_succ', mul_apply_eq_comp]
     have hs := congrArg Prod.snd hstep
     rw [ρ.chainOperator_apply] at hs
     exact hs.symm
@@ -793,7 +796,7 @@ private theorem pureChain_even_snd_zero_iso {ρ : Q₂Rep ℂ}
     · have hstep : (ρ.chainOperator ^ (2 * (i : ℕ) + 2)) c.head =
           ρ.chainOperator ((ρ.chainOperator ^ (2 * (i : ℕ) + 1)) c.head) := by
         rw [show 2 * (i : ℕ) + 2 = (2 * (i : ℕ) + 1) + 1 by omega,
-          pow_succ', Module.End.mul_apply]
+          pow_succ', mul_apply_eq_comp]
       change ρ.B ((ρ.chainOperator ^ (2 * (i : ℕ) + 1)) c.head).2 =
         ((ρ.chainOperator ^ (2 * ((⟨i.val + 1, hi⟩ : Fin m) : ℕ))) c.head).1
       have hs := congrArg Prod.fst hstep
@@ -808,7 +811,7 @@ private theorem pureChain_even_snd_zero_iso {ρ : Q₂Rep ℂ}
       have hstep : (ρ.chainOperator ^ (2 * (i : ℕ) + 2)) c.head =
           ρ.chainOperator ((ρ.chainOperator ^ (2 * (i : ℕ) + 1)) c.head) := by
         rw [show 2 * (i : ℕ) + 2 = (2 * (i : ℕ) + 1) + 1 by omega,
-          pow_succ', Module.End.mul_apply]
+          pow_succ', mul_apply_eq_comp]
       have := congrArg Prod.fst (hstep.symm.trans hkill)
       simpa [ρ.chainOperator_apply] using this
   have hmapA : eW.toLinearMap.comp ρ.A = eV.toLinearMap := by
@@ -922,7 +925,7 @@ private theorem pureChain_odd_snd_zero_iso {ρ : Q₂Rep ℂ}
         ((ρ.chainOperator ^ (2 * ((⟨i.val, hi⟩ : Fin m) : ℕ) + 1)) c.head).2
       have hstep : (ρ.chainOperator ^ (2 * (i : ℕ) + 1)) c.head =
           ρ.chainOperator ((ρ.chainOperator ^ (2 * (i : ℕ))) c.head) := by
-        rw [pow_succ', Module.End.mul_apply]
+        rw [pow_succ', mul_apply_eq_comp]
       have hs := congrArg Prod.snd hstep
       rw [ρ.chainOperator_apply] at hs
       simpa using hs.symm
@@ -932,7 +935,7 @@ private theorem pureChain_odd_snd_zero_iso {ρ : Q₂Rep ℂ}
         exact c.killed
       have hstep : (ρ.chainOperator ^ (2 * (i : ℕ) + 1)) c.head =
           ρ.chainOperator ((ρ.chainOperator ^ (2 * (i : ℕ))) c.head) := by
-        rw [pow_succ', Module.End.mul_apply]
+        rw [pow_succ', mul_apply_eq_comp]
       have hs := congrArg Prod.snd (hstep.symm.trans hkill)
       simpa [ρ.chainOperator_apply] using hs
   have hBchain (i : Fin m) : ρ.B (wchain i) =
@@ -942,7 +945,7 @@ private theorem pureChain_odd_snd_zero_iso {ρ : Q₂Rep ℂ}
     have hstep : (ρ.chainOperator ^ (2 * (i : ℕ) + 2)) c.head =
         ρ.chainOperator ((ρ.chainOperator ^ (2 * (i : ℕ) + 1)) c.head) := by
       rw [show 2 * (i : ℕ) + 2 = (2 * (i : ℕ) + 1) + 1 by omega,
-        pow_succ', Module.End.mul_apply]
+        pow_succ', mul_apply_eq_comp]
     have hs := congrArg Prod.fst hstep
     rw [ρ.chainOperator_apply] at hs
     rw [show 2 * ((⟨i.val + 1, by omega⟩ : Fin (m + 1)) : ℕ) =
@@ -994,7 +997,7 @@ private lemma chainOperator_swap_intertwines (ρ : Q₂Rep ℂ) (j : ℕ)
   induction j with
   | zero => simp
   | succ j ih =>
-      rw [pow_succ', pow_succ', Module.End.mul_apply, Module.End.mul_apply, ih]
+      rw [pow_succ', pow_succ', mul_apply_eq_comp, mul_apply_eq_comp, ih]
       rcases (ρ.chainOperator ^ j) x with ⟨v, w⟩
       simp only [LinearEquiv.prodComm_apply, Prod.swap_prod_mk]
       rw [ρ.chainOperator_apply, ρ.swap.chainOperator_apply]
@@ -1187,7 +1190,7 @@ private lemma reverseEuclidean_intertwines (lam : ℂ) (n : ℕ) (hn : 0 < n)
   apply WithLp.ofLp_injective
   funext i
   simp only [reverseEuclidean_apply, Etingof.Example_2_3_14.jordanBlock_apply,
-    Etingof.Q₂Rep_E, Matrix.ofLp_toLpLin, Matrix.toLin'_apply, Matrix.mulVec,
+    Etingof.Q₂Rep_E, Matrix.ofLp_toLpLin, Matrix.mulVec,
     dotProduct, Matrix.of_apply]
   have hentry (j : Fin n) :
       (if i = j then lam else if i.val = j.val + 1 then 1 else 0) * x j.rev =
@@ -1317,7 +1320,7 @@ theorem Etingof.Problem6_9_1b_directSummand (ρ : Q₂Rep.{0, uV, uW} ℂ)
     exact h _ ρ rfl hAB
   intro d
   induction d using Nat.strong_induction_on with
-  | h d ih =>
+  | ind d ih =>
       intro σ hdim hABσ
       have hdpos : 0 < d := by
         by_contra hnot

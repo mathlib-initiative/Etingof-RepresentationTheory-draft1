@@ -170,7 +170,7 @@ theorem pathAlgebraProj_isIndecomposable
   refine ⟨inferInstance, fun W₁ W₂ hc => ?_⟩
   set P := W₁.projection W₂ hc with hPdef
   obtain ⟨c, hcP⟩ :=
-    (finrank_eq_one_iff_of_nonzero' (LinearMap.id :
+    (finrank_eq_one_iff_of_ne_zero' (LinearMap.id :
         pathAlgebraProj k Q i →ₗ[PathAlgebra k Q] pathAlgebraProj k Q i)
       (id_ne_zero i)).mp (finrank_end_pathAlgebraProj hacyclic i) P
   -- `P` is idempotent, so `c` is an idempotent scalar, hence `0` or `1`.
@@ -367,7 +367,7 @@ theorem exists_augModule_iso
   -- Its kernel sits inside `ker π`, by superfluousness of `ker π`.
   have hker : LinearMap.ker f ≤ LinearMap.ker (projToSimple i) := by
     by_contra hcon
-    obtain ⟨y, hyf, hyp⟩ := IsConcreteLE.not_le_iff_exists.mp hcon
+    obtain ⟨y, hyf, hyp⟩ := not_le_iff_exists_mem_notMem.mp hcon
     have hyp' : projToSimple i y ≠ 0 := fun hc => hyp (LinearMap.mem_ker.mpr hc)
     have := augModule_isSimpleModule (k := k) (Q := Q) i
     have hspan : Submodule.span (PathAlgebra k Q) {projToSimple i y} = ⊤ := by

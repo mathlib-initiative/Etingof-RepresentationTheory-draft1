@@ -81,7 +81,9 @@ sequence as the kernel of multiplication by `f` on `Tor₀(k[x], k[x]/g) ≅ k[x
 `k[x]/(f,g)` by `PolyGcd.kerEquiv`, exactly as in part (i).
 -/
 
-set_option backward.isDefEq.respectTransparency false
+-- Under Mathlib v4.37 the project-wide `respectTransparency false` makes the `k[X]` PID and
+-- projectivity instance searches in this file time out; this file elaborates with it on.
+set_option backward.isDefEq.respectTransparency true
 
 namespace Etingof
 

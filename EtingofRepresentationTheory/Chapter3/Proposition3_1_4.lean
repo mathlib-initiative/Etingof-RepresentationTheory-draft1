@@ -375,7 +375,7 @@ theorem subrepresentation_of_semisimple_matrix_pi (n : ι → ℕ)
       rw [Finset.sum_apply] at h
       have h2 : (∑ b, X i b l * (c b).unop) = 0 := h
       have := congrArg (fun f : Module.End A (V i) => f v) h2
-      simpa [Module.End.mul_apply] using this
+      simpa [mul_apply_eq_comp] using this
     -- Every column vector `a ↦ (c a).unop v` is killed by `φ`, hence is zero.
     have hz : ∀ v : V i, ∀ b : Fin (r i), (c b).unop v = 0 := by
       intro v

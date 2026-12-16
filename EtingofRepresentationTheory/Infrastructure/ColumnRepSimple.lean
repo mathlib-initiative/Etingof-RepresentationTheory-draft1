@@ -88,12 +88,12 @@ instance columnRep_isIrreducible : (D.columnRep i).IsIrreducible := by
 /-- Helper: `ρ g⁻¹ (ρ g v) = v` for a group representation. -/
 private lemma columnRep_inv_mul_cancel (g : G) (v : Fin (D.d i) → k) :
     (D.columnRep i) g⁻¹ ((D.columnRep i) g v) = v := by
-  rw [← Module.End.mul_apply, ← map_mul, inv_mul_cancel, map_one, Module.End.one_apply]
+  rw [← mul_apply_eq_comp, ← map_mul, inv_mul_cancel, map_one, one_apply_eq_self]
 
 /-- Helper: `ρ g (ρ g⁻¹ v) = v` for a group representation. -/
 private lemma columnRep_mul_inv_cancel (g : G) (v : Fin (D.d i) → k) :
     (D.columnRep i) g ((D.columnRep i) g⁻¹ v) = v := by
-  rw [← Module.End.mul_apply, ← map_mul, mul_inv_cancel, map_one, Module.End.one_apply]
+  rw [← mul_apply_eq_comp, ← map_mul, mul_inv_cancel, map_one, one_apply_eq_self]
 
 /-- Linear equivalence between linHom invariants and IntertwiningMap. -/
 private noncomputable def invariantsEquivIntertwining :

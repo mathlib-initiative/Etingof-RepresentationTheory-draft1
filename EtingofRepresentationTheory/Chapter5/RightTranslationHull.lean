@@ -129,7 +129,7 @@ theorem localRightRep_mem_rightHull (φ : Localization.Away (detPoly k N))
     rintro _ ⟨_, ⟨g, rfl⟩, rfl⟩
     apply Submodule.subset_span
     refine ⟨h * g, ?_⟩
-    simp only [map_mul, Module.End.mul_apply]
+    simp only [map_mul, mul_apply_eq_comp]
   exact hmap ⟨x, hx, rfl⟩
 
 /-- **The right-translation hull as a subrepresentation** of `localRightRep`. Packages

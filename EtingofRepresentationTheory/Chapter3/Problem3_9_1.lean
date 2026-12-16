@@ -135,7 +135,7 @@ theorem coboundaryOf_eq_zero_iff (X : W →ₗ[k] V) :
 /-- The space `B¹(W, V)` of coboundaries: the image of the coboundary map
 `X ↦ dX`. As the image of a linear map it is a `k`-subspace, here presented as the span of
 the range. -/
-def coboundaries : Submodule k (A →ₗ[k] (W →ₗ[k] V)) :=
+noncomputable def coboundaries : Submodule k (A →ₗ[k] (W →ₗ[k] V)) :=
   Submodule.span k (Set.range (coboundaryOf k A V W))
 
 /-- The coboundary map `X ↦ dX` bundled as a `k`-linear map. Its range is `coboundaries`. -/
@@ -226,7 +226,7 @@ theorem iso_of_sub_mem_coboundaries (f f' : A →ₗ[k] (W →ₗ[k] V))
     have h := LinearMap.congr_fun (LinearMap.congr_fun hX a) w
     rw [coboundaryOf_apply, LinearMap.sub_apply] at h
     exact sub_eq_sub_iff_add_eq_add.1 h
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.coe_ofLinearMap, blockOp_apply,
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.coe_ofLinearMap, blockOp_apply,
     Lapp, smul_add]
   rw [Prod.mk.injEq]
   refine ⟨?_, rfl⟩
@@ -254,7 +254,7 @@ theorem converse_sub_mem_coboundaries_of_unitriangular_intertwines
   ext a w
   -- Off-diagonal `(1,2)`-block of `φ ∘ ρ_{U_f}(a) = ρ_{U_{f'}}(a) ∘ φ`, evaluated at `(0, w)`.
   have h := LinearMap.congr_fun (hφ a) (0, w)
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, blockOp_apply, hφX, smul_zero,
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, blockOp_apply, hφX, smul_zero,
     zero_add] at h
   -- `h : (f a w + X (a • w), a • w) = (a • X w + f' a w, a • w)`.
   rw [Prod.ext_iff] at h
@@ -304,7 +304,7 @@ theorem ext_iso_of_sub_smul_mem_coboundaries (f f' : A →ₗ[k] (W →ₗ[k] V)
     have h := LinearMap.congr_fun (LinearMap.congr_fun hX a) w
     simp only [coboundaryOf_apply, LinearMap.sub_apply, LinearMap.smul_apply] at h
     exact sub_eq_sub_iff_add_eq_add.1 h
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.coe_ofLinearMap, blockOp_apply,
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.coe_ofLinearMap, blockOp_apply,
     Lapp, smul_add, map_smul]
   rw [Prod.mk.injEq]
   refine ⟨?_, ?_⟩
@@ -367,7 +367,7 @@ theorem irreducible_ext_iso_iff_proportional [IsAlgClosed k]
           = (a • P (v, w) + f' a (Q (v, w)), a • Q (v, w)) := by
       intro a v w
       have h := LinearMap.congr_fun (hφ a) (v, w)
-      simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, blockOp_apply] at h
+      simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, blockOp_apply] at h
       rw [h, hφsplit v w, blockOp_apply]
     have EfstP : ∀ a v w, P (a • v + f a w, a • w) = a • P (v, w) + f' a (Q (v, w)) := by
       intro a v w
@@ -706,7 +706,7 @@ noncomputable def equivOfIntertwines (hf : IsCocycle k A V W f) (hf' : IsCocycle
   map_smul' a u := by
     apply ExtMod.ext
     have h := LinearMap.congr_fun (hφ a) u.val
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe] at h
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap] at h
     simpa [val_smul_eq_blockOp, blockOp_apply_prod] using h
   invFun u := ofProd f hf (φ.symm u.val)
   left_inv u := by apply ExtMod.ext; simp
@@ -735,7 +735,7 @@ theorem intertwinesExt_intertwinerOfEquiv
   intro p
   have hkey : ofProd f hf (blockOp k A V W f a p) = a • ofProd f hf p :=
     ExtMod.ext (by rw [val_ofProd, val_smul_eq_blockOp, val_ofProd])
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, intertwinerOfEquiv_apply, hkey,
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, intertwinerOfEquiv_apply, hkey,
     map_smul, val_smul_eq_blockOp]
 
 /-- **Extensions are isomorphic exactly when their block operators are intertwined.** This

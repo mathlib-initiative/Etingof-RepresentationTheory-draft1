@@ -87,7 +87,7 @@ noncomputable def toFinsuppAux (b : Basis κ k V) :
 
 @[simp] lemma toFinsuppAux_basis (b : Basis κ k V) (p : Fin n → κ) :
     toFinsuppAux b (tensorBasis b p) = Finsupp.single (toMonomial p) 1 := by
-  simp only [toFinsuppAux, LinearMap.comp_apply, LinearEquiv.coe_coe, Basis.repr_self,
+  simp only [toFinsuppAux, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, Basis.repr_self,
     Finsupp.lmapDomain_apply, Finsupp.mapDomain_single]
 
 /-- The coordinate map is invariant under permuting the tensor factors: this is the reason it
@@ -100,7 +100,7 @@ lemma toFinsuppAux_reindex (b : Basis κ k V) (σ : Equiv.Perm (Fin n))
       (PiTensorProduct.reindex k (fun _ : Fin n => V) σ).toLinearMap = toFinsuppAux b := by
     apply Basis.ext (tensorBasis b)
     intro p
-    rw [LinearMap.comp_apply, LinearEquiv.coe_coe]
+    rw [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
     have hre : PiTensorProduct.reindex k (fun _ : Fin n => V) σ (tensorBasis b p)
         = tensorBasis b (fun i => p (σ.symm i)) := by
       simp only [tensorBasis, Basis.piTensorProduct_apply, PiTensorProduct.reindex_tprod]

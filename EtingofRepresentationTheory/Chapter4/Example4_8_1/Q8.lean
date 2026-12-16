@@ -236,7 +236,7 @@ def oneDimRep (χ : QuaternionGroup 2 →* ℂ) : Representation ℂ (Quaternion
   map_one' := by rw [map_one, one_smul]; rfl
   map_mul' g h := by
     ext x
-    simp only [map_mul, Module.End.mul_apply, LinearMap.smul_apply, LinearMap.id_coe, id_eq,
+    simp only [map_mul, mul_apply_eq_comp, LinearMap.smul_apply, LinearMap.id_coe, id_eq,
       smul_smul]
 
 /-- The character of a 1-dimensional representation is the defining homomorphism. -/
@@ -340,9 +340,9 @@ lemma rho_apply (g : QuaternionGroup 2) (v : Fin 2 → ℂ) :
 lemma char2_eq (g : QuaternionGroup 2) :
     (FDRep.of rho).character g = (Mhom g).trace := by
   rw [show (FDRep.of rho).character g = LinearMap.trace ℂ (Fin 2 → ℂ) (rho g) from rfl]
-  have h : rho g = Matrix.toLin' (Mhom g) := by
-    ext v; simp [rho_apply, Matrix.toLin'_apply]
-  rw [h, Matrix.trace_toLin'_eq]
+  have h : rho g = Matrix.mulVecLin (Mhom g) := by
+    ext v; simp [rho_apply, Matrix.mulVecLin_apply]
+  rw [h, Matrix.trace_mulVecLin_eq]
 
 /-! #### The five representations and the class representatives -/
 

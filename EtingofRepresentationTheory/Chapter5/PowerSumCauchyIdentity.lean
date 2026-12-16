@@ -127,16 +127,16 @@ private theorem one_sub_mul_partialTarget (σ : Equiv.Perm (Fin N)) (S : Finset 
                  · exact hA.2 i (by rw [Finset.mem_insert, not_or]; exact ⟨hij, hiS⟩)⟩
       simp only [ite_eq_left hA]
       have hle : xyMon N σ j ≤ d := by
-        intro v; simp only [xyMon, Finsupp.coe_add, Pi.add_apply, Finsupp.single_apply]
+        intro v; simp only [xyMon, FunLike.coe_add, Pi.add_apply, Finsupp.single_apply]
         cases v with
         | inl i =>
           by_cases h : i = j
           · subst h; simp; omega
-          · simp [Ne.symm h]
+          · simp [h]
         | inr i =>
           by_cases h : i = σ j
           · subst h; simp; omega
-          · simp [Ne.symm h]
+          · simp [h]
       simp only [ite_eq_left hle]
       have hA' : (∀ i ∈ insert j S,
           (d - xyMon N σ j) (Sum.inl i) = (d - xyMon N σ j) (Sum.inr (σ i))) ∧
@@ -207,8 +207,8 @@ private theorem partialTarget_empty_eq_one (σ : Equiv.Perm (Fin N)) :
     | inl j => exact (h j).1
     | inr i =>
       have := (h (σ⁻¹ i)).2
-      simpa only [Equiv.Perm.inv_def, Equiv.apply_symm_apply, Finsupp.zero_apply] using this
-  · intro h; subst h; exact ⟨fun _ => trivial, fun j => ⟨Finsupp.zero_apply, Finsupp.zero_apply⟩⟩
+      simpa only [Equiv.Perm.inv_def, Equiv.apply_symm_apply, FunLike.coe_zero, Pi.zero_apply] using this
+  · intro h; subst h; exact ⟨fun _ => trivial, fun j => ⟨by simp, by simp⟩⟩
 
 private theorem partialTarget_univ_eq (σ : Equiv.Perm (Fin N)) :
     partialTarget N k σ Finset.univ = cauchyProdTarget N k σ := by

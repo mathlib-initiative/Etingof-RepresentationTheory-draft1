@@ -196,8 +196,7 @@ theorem bookVandermondePoly_eq_smul (n : ℕ) :
 theorem rhoShift_eq_sum_single (n : ℕ) :
     expEmbed n (rhoShift n) = ∑ i : Fin n, Finsupp.single i (#(Finset.Ioi i) : ℤ) := by
   ext j
-  simp [Finsupp.finsetSum_apply, Finsupp.single_apply, Finset.sum_ite_eq', Fin.card_Ioi,
-    rhoShift]
+  simp [Finsupp.single_apply, Fin.card_Ioi, rhoShift]
 
 /-- `x^ρ = ∏_{i<j} x_i`: the variable `x_i` occurs once for each `j > i`. -/
 theorem monomial_rho_eq_prod (n : ℕ) :
@@ -246,7 +245,7 @@ theorem Remark5_15_2_equiv_Theorem5_15_1 (n : ℕ) (e : Fin n →₀ ℕ)
       (vandermondePoly n * P).coeff (e + rhoShift n) =
       (((Equiv.Perm.sign (Fin.revPerm (n := n)) : ℤ) • vandermondePoly n) * P).coeff
         (e + rhoShift n) := by
-    rw [smul_mul_assoc, MvPolynomial.coeff_smul]
+    rw [smul_mul_assoc, AddMonoidAlgebra.coeff_smul_apply]
   rw [hsmul, ← bookVandermondePoly_eq_smul, ← coeff_toLaurent, map_mul,
     ← rho_monomial_mul_frobeniusLaurentFactor, map_add, mul_assoc,
     add_comm (expEmbed n e) (expEmbed n (rhoShift n)),

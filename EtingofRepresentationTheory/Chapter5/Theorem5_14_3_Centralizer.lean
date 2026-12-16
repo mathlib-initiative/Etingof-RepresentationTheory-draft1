@@ -126,11 +126,10 @@ theorem map_centralizer_singleton {G G' : Type*} [Group G] [Group G'] (e : G ≃
   simp only [Subgroup.mem_map, mem_centralizer_singleton_iff, MonoidHom.coe_ofClass]
   constructor
   · rintro ⟨y, hy, rfl⟩
-    rw [← map_mul, ← map_mul, hy]
+    exact hy.map e
   · intro hx
     refine ⟨e.symm x, ?_, e.apply_symm_apply x⟩
-    apply e.injective
-    rw [map_mul, map_mul, e.apply_symm_apply, hx]
+    simpa using hx.map e.symm
 
 /-- Conjugating by `stdEquiv` identifies the centralizer of `g` with the centralizer of the
 standard shift. -/
@@ -259,9 +258,9 @@ variable {α : Type*} [Fintype α] [DecidableEq α] (g : Perm α)
 /-- The `⟨g⟩`-orbit of a non-fixed point `x` is the support of the cycle of `g` through `x`.
 This is the set-level form of the identification of the two notions of "cycle". -/
 theorem orbit_zpowers_eq_support_cycleOf {x : α} (hx : g x ≠ x) :
-    orbit (zpowers g) x = ↑(g.cycleOf x).support := by
+    orbit (zpowers g) x = ↑(g.cycleOf x).supportFinset := by
   ext y
-  rw [Finset.mem_coe, Equiv.Perm.mem_support_cycleOf_iff' hx]
+  rw [Finset.mem_coe, Perm.mem_supportFinset_cycleOf_iff' hx]
   constructor
   · rintro ⟨c, hc⟩
     obtain ⟨i, hi⟩ := c.property
@@ -275,7 +274,7 @@ For a point `x` that `g` does not fix, the minimal period of `x` under `g` equal
 `#(g.cycleOf x).support`. This is the bridge between the orbit description of cycles used in
 this file and Mathlib's `Equiv.Perm.cycleOf` / `Equiv.Perm.cycleType`. -/
 theorem minimalPeriod_eq_card_support_cycleOf {x : α} (hx : g x ≠ x) :
-    minimalPeriod (g • ·) x = #(g.cycleOf x).support := by
+    minimalPeriod (g • ·) x = #(g.cycleOf x).supportFinset := by
   have horb : Nat.card (orbit (zpowers g) x) = minimalPeriod (g • ·) x := by
     rw [Nat.card_congr (orbitZPowersEquiv g x), Nat.card_zmod]
   rw [← horb, Nat.card_congr (Set.equivOfEq (orbit_zpowers_eq_support_cycleOf g hx))]
@@ -285,7 +284,7 @@ variable {g}
 
 /-- A cycle of length `≠ 1` is a cycle in Mathlib's sense too, of the same length. -/
 theorem cycleLen_eq_card_support_cycleOf {q : CycleIdx g} (hq : cycleLen g q ≠ 1) :
-    cycleLen g q = #(g.cycleOf q.out).support :=
+    cycleLen g q = #(g.cycleOf q.out).supportFinset :=
   minimalPeriod_eq_card_support_cycleOf g fun h => hq ((cycleLen_eq_one_iff g q).mpr h)
 
 omit [Fintype α] [DecidableEq α] in
@@ -298,18 +297,18 @@ variable (g)
 /-- **The cycles of length `m ≥ 2` are exactly Mathlib's cyclic factors with support of size
 `m`.** The map sends an orbit to the cycle of `g` through any of its points. -/
 noncomputable def cyclesOfLenEquivCycleFactors {m : ℕ} (hm : 2 ≤ m) :
-    CyclesOfLen g m ≃ {c : Perm α // c ∈ g.cycleFactorsFinset ∧ #c.support = m} := by
+    CyclesOfLen g m ≃ {c : Perm α // c ∈ g.cycleFactorsFinset ∧ #c.supportFinset = m} := by
   have hne : ∀ q : CyclesOfLen g m, g q.val.out ≠ q.val.out := fun q =>
     apply_out_ne_self (by rw [q.property]; omega)
   refine Equiv.ofBijective
     (fun q => ⟨g.cycleOf q.val.out,
-      Equiv.Perm.cycleOf_mem_cycleFactorsFinset_iff.mpr (Equiv.Perm.mem_support.mpr (hne q)),
+      Equiv.Perm.cycleOf_mem_cycleFactorsFinset_iff.mpr (Perm.mem_supportFinset_iff.mpr (hne q)),
       (cycleLen_eq_card_support_cycleOf (by rw [q.property]; omega)).symm.trans q.property⟩)
     ⟨fun q₁ q₂ h => ?_, fun c => ?_⟩
   · -- Injectivity: equal cycles means the representatives lie in the same orbit.
     have hsame : (g.SameCycle · ·) q₁.val.out q₂.val.out :=
-      (Equiv.Perm.sameCycle_iff_cycleOf_eq_of_mem_support
-        (Equiv.Perm.mem_support.mpr (hne q₁)) (Equiv.Perm.mem_support.mpr (hne q₂))).mpr
+      (Perm.sameCycle_iff_cycleOf_eq_of_mem_supportFinset
+        (Perm.mem_supportFinset_iff.mpr (hne q₁)) (Perm.mem_supportFinset_iff.mpr (hne q₂))).mpr
         (Subtype.ext_iff.mp h)
     obtain ⟨i, hi⟩ := hsame.symm
     refine Subtype.ext ?_
@@ -317,9 +316,9 @@ noncomputable def cyclesOfLenEquivCycleFactors {m : ℕ} (hm : 2 ≤ m) :
     exact Quotient.sound' ⟨⟨g ^ i, Subgroup.zpow_mem_zpowers g i⟩, hi⟩
   · -- Surjectivity: every cyclic factor is the cycle through a point of its support.
     obtain ⟨c, hc, hcard⟩ := c
-    obtain ⟨x, hx⟩ := (Equiv.Perm.mem_cycleFactorsFinset_iff.mp hc).1.nonempty_support
+    obtain ⟨x, hx⟩ := (Equiv.Perm.mem_cycleFactorsFinset_iff.mp hc).1.nonempty_supportFinset
     have hgx : g x ≠ x :=
-      Equiv.Perm.mem_support.mp (Equiv.Perm.mem_cycleFactorsFinset_support_le hc hx)
+      Perm.mem_supportFinset_iff.mp (Perm.mem_cycleFactorsFinset_supportFinset_le hc hx)
     -- `q` is the orbit of `x`; its chosen representative lies in the same orbit.
     set q : CycleIdx g := Quotient.mk'' x with hq
     obtain ⟨d, hd⟩ : q.out ∈ orbit (zpowers g) x :=
@@ -344,8 +343,8 @@ theorem cycleCount_eq_cycleType_count {m : ℕ} (hm : 2 ≤ m) :
   classical
   rw [cycleCount, Nat.card_congr (cyclesOfLenEquivCycleFactors g hm), Nat.card_eq_fintype_card,
     Fintype.card_subtype, Equiv.Perm.cycleType_def, Multiset.count_map]
-  have : (Finset.univ.filter fun c : Perm α => c ∈ g.cycleFactorsFinset ∧ #c.support = m) =
-      g.cycleFactorsFinset.filter fun c => m = (Finset.card ∘ Equiv.Perm.support) c := by
+  have : (Finset.univ.filter fun c : Perm α => c ∈ g.cycleFactorsFinset ∧ #c.supportFinset = m) =
+      g.cycleFactorsFinset.filter fun c => m = (Finset.card ∘ Perm.supportFinset) c := by
     ext c
     simp [eq_comm]
   rw [this, ← Finset.filter_val]

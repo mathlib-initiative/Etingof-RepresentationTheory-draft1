@@ -172,7 +172,7 @@ theorem Xlin_pow_mul_Ylin (hqorder : orderOf q = N) (m : ℕ)
     (Xlin α N ^ m) * (Ylin q β N) = (Ylin q β' N) * (Xlin α N ^ m) := by
   refine LinearMap.ext fun f => ?_
   funext k
-  simp only [Module.End.mul_apply, Ylin, LinearMap.coe_mk, AddHom.coe_mk, smul_eq_mul]
+  simp only [mul_apply_eq_comp, Ylin, LinearMap.coe_mk, AddHom.coe_mk, smul_eq_mul]
   rw [Xlin_pow_apply, Xlin_pow_apply, ← wY_shift q β β' N hqorder m hβ k]
   simp only [smul_eq_mul]
   ring
@@ -271,7 +271,7 @@ theorem shiftUnit_inv_apply (m : ℕ) (g : Fin (orderOf q) → ℂ) :
         Module.End ℂ (Fin (orderOf q) → ℂ))
       (((shiftUnit q α m : (Module.End ℂ (Fin (orderOf q) → ℂ))ˣ) :
         Module.End ℂ (Fin (orderOf q) → ℂ)) g) = g := by
-  rw [← Module.End.mul_apply, ← Units.val_mul, inv_mul_cancel, Units.val_one]
+  rw [← mul_apply_eq_comp, ← Units.val_mul, inv_mul_cancel, Units.val_one]
   rfl
 
 /-- Applying the forward shift after the inverse shift fixes every vector. -/
@@ -280,7 +280,7 @@ theorem shiftUnit_apply_inv (m : ℕ) (g : Fin (orderOf q) → ℂ) :
         Module.End ℂ (Fin (orderOf q) → ℂ))
       ((((shiftUnit q α m)⁻¹ : (Module.End ℂ (Fin (orderOf q) → ℂ))ˣ) :
         Module.End ℂ (Fin (orderOf q) → ℂ)) g) = g := by
-  rw [← Module.End.mul_apply, ← Units.val_mul, mul_inv_cancel, Units.val_one]
+  rw [← mul_apply_eq_comp, ← Units.val_mul, mul_inv_cancel, Units.val_one]
   rfl
 
 /-- **The intertwiner.** When `β = β'·qᵐ`, the operator `Xᵐ` is an isomorphism of
@@ -307,7 +307,7 @@ noncomputable def famEquivOfPow (m : ℕ) (hβ : (β : ℂ) = (β' : ℂ) * (q :
           (((shiftUnit q α m : (Module.End ℂ (Fin (orderOf q) → ℂ))ˣ) :
             Module.End ℂ (Fin (orderOf q) → ℂ)) f)
     rw [hconj]
-    simp only [Module.End.mul_apply, shiftUnit_inv_apply]
+    simp only [mul_apply_eq_comp, shiftUnit_inv_apply]
   left_inv f := shiftUnit_inv_apply q α m f
   right_inv f := shiftUnit_apply_inv q α m f
 

@@ -159,7 +159,7 @@ theorem exteriorContraction_basis_of_mem (b : Module.Basis κ k V) (a : κ) (n :
     have hz : (b.coord a) (b ((s : Finset κ).orderEmbOfFin hcard j)) = 0 := by
       rw [Module.Basis.coord_apply, Module.Basis.repr_self, Finsupp.single_apply, ite_eq_right]
       intro hcon
-      exact hj ((((s : Finset κ).orderEmbOfFin hcard).injective (hemb.trans hcon.symm)).symm)
+      exact hj ((((s : Finset κ).orderEmbOfFin hcard).injective (hemb.trans hcon)).symm)
     simp [hsymm, Function.comp_apply, hz]
   · intro h; exact absurd (Finset.mem_univ _) h
 

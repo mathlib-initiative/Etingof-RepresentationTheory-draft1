@@ -134,7 +134,7 @@ lemma zeta3_pow_three : zeta3 ^ 3 = 1 := by
   apply Units.ext
   have hval : ((zeta3 ^ 3 : ℂˣ) : ℂ) = (Complex.exp (2 * Real.pi * Complex.I / 3)) ^ 3 := by
     simp [zeta3]
-  rw [hval, ← Complex.exp_nat_mul,
+  rw [hval, ← Complex.exp_natCast_mul,
     show ((3 : ℕ) : ℂ) * (2 * Real.pi * Complex.I / 3) = 2 * Real.pi * Complex.I by
       push_cast; ring, Complex.exp_two_pi_mul_I, Units.val_one]
 

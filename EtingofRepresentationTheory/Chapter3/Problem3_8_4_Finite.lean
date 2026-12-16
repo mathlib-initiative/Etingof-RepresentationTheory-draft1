@@ -115,7 +115,7 @@ theorem directSummand_of_baseChange_directSummand_finite
         (fW.symm : (Fin (Module.finrank K L) → W) →ₗ[A] _)), ?_⟩
   -- `p' ∘ i' = fV ∘ restrict p ∘ (fW.symm ∘ fW) ∘ restrict i ∘ fV.symm = fV ∘ id ∘ fV.symm = id`.
   refine LinearMap.ext fun x => ?_
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearMap.id_coe, id_eq,
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearMap.id_coe, id_eq,
     LinearEquiv.symm_apply_apply, bcRestrictScalarsMap_apply]
   have : p (i (fV.symm x)) = fV.symm x := LinearMap.congr_fun hpi (fV.symm x)
   rw [this, LinearEquiv.apply_symm_apply]

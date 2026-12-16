@@ -81,7 +81,7 @@ lemma jUnit_apply_e0 : (jUnit : Module.End ℂ (Fin 2 → ℂ)) (e0 2) = e0 2 :=
 lemma jUnit_inv_apply_e0 :
     ((jUnit⁻¹ : (Module.End ℂ (Fin 2 → ℂ))ˣ) : Module.End ℂ (Fin 2 → ℂ)) (e0 2) = e0 2 := by
   change (1 - shift 2 : Module.End ℂ (Fin 2 → ℂ)) (e0 2) = e0 2
-  rw [LinearMap.sub_apply, shift_two_e0, Module.End.one_apply, sub_zero]
+  rw [LinearMap.sub_apply, shift_two_e0, one_apply_eq_self, sub_zero]
 
 /-- **The representation of `ℤ` on `ℂ²` by powers of the Jordan block `J_{1,2}`.**
 Realized as a monoid homomorphism `Multiplicative ℤ →* Module.End ℂ ℂ²` sending the generator to
@@ -102,9 +102,9 @@ lemma repZ_fix_e0 (n : Multiplicative ℤ) : repZ n (e0 2 : Fin 2 → ℂ) = e0 
   rw [repZ_apply]
   generalize Multiplicative.toAdd n = m
   induction m using Int.induction_on with
-  | zero => rw [zpow_zero, Units.val_one, Module.End.one_apply]
-  | succ k ih => rw [zpow_add_one, Units.val_mul, Module.End.mul_apply, jUnit_apply_e0, ih]
-  | pred k ih => rw [zpow_sub_one, Units.val_mul, Module.End.mul_apply, jUnit_inv_apply_e0, ih]
+  | zero => rw [zpow_zero, Units.val_one, one_apply_eq_self]
+  | succ k ih => rw [zpow_add_one, Units.val_mul, mul_apply_eq_comp, jUnit_apply_e0, ih]
+  | pred k ih => rw [zpow_sub_one, Units.val_mul, mul_apply_eq_comp, jUnit_inv_apply_e0, ih]
 
 /-- The eigenline `ℂ·e₀` as a subrepresentation of `repZ`: it is invariant because every group
 element fixes `e₀`. -/

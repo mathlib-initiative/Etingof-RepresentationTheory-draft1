@@ -74,7 +74,7 @@ omit [Group G] in
 private theorem apply_sum_single (c : G → k) (h : G) :
     (∑ g : G, single g (c g)).coeff h = c h := by
   classical
-  rw [MonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply]
+  rw [MonoidAlgebra.coeff_sum, sum_apply]
   rw [Finset.sum_eq_single h]
   · simp
   · intro b _ hbh

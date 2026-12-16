@@ -191,7 +191,7 @@ theorem detPoly_prime (hN : 0 < N) : Prime (detPoly k N) := by
   | zero =>
     have hbase : detPoly k 1 = X ((0 : Fin 1), (0 : Fin 1)) := by
       rw [detPoly, Matrix.det_fin_one, Matrix.mvPolynomialX_apply]
-    rw [hbase]; exact MvPolynomial.X_prime
+    rw [hbase]; exact MvPolynomial.prime_X
   | succ n ih =>
     classical
     set A := Matrix.mvPolynomialX (Fin (n + 2)) (Fin (n + 2)) k with hA

@@ -16,7 +16,7 @@ open scoped BigOperators
 noncomputable def cycleTypePsumProductN (N n : ℕ) (σ : Equiv.Perm (Fin n)) :
     MvPolynomial (Fin N) ℂ :=
   (σ.cycleType.map (MvPolynomial.psum (Fin N) ℂ)).prod *
-    MvPolynomial.psum (Fin N) ℂ 1 ^ (n - σ.support.card)
+    MvPolynomial.psum (Fin N) ℂ 1 ^ (n - σ.supportFinset.card)
 
 /-- A partition exponent padded with zeros to an independently chosen number of variables. -/
 noncomputable def Nat.Partition.toFinsuppN {n : ℕ} (N : ℕ) (la : Nat.Partition n) :
@@ -100,7 +100,7 @@ lemma frobeniusExponentRev_succ {n N : ℕ} (la : Nat.Partition n)
   refine Fin.cases ?_ (fun j => ?_) i
   · change la.sortedParts.getD N 0 = 0
     exact List.getD_eq_default la.sortedParts 0 hlen
-  · simp only [Finsupp.cons_succ, Finsupp.coe_add, Pi.add_apply]
+  · simp only [Finsupp.cons_succ, FunLike.coe_add, Pi.add_apply]
     have hidx : N - (j.val + 1) = N - 1 - j.val := by omega
     change la.sortedParts.getD (N - (j.val + 1)) 0 + (j.val + 1) =
       la.sortedParts.getD (N - 1 - j.val) 0 + j.val + 1
@@ -209,7 +209,7 @@ theorem frobeniusCoefficientRev_self (n : ℕ) (la : Nat.Partition n)
       simpa only [cycleTypePsumProductN_self] using
         (rename_cycleTypePsumProductN n n σ e)
     rw [map_mul, rename_vandermondePoly, hp] at hrename
-    rw [smul_mul_assoc, MvPolynomial.coeff_smul] at hrename
+    rw [smul_mul_assoc, AddMonoidAlgebra.coeff_smul_apply] at hrename
     simpa only [F] using hrename
   have hmain := Theorem5_15_1 n la σ
   change (Equiv.Perm.sign e : ℤ) • spechtModuleCharacter n la σ =
@@ -282,7 +282,7 @@ theorem Theorem5_15_1_general {n N : ℕ} (la : Nat.Partition n)
   rw [← hexp] at hrename
   rw [map_mul, rename_vandermondePoly,
     rename_cycleTypePsumProductN N n σ e] at hrename
-  rw [smul_mul_assoc, MvPolynomial.coeff_smul] at hrename
+  rw [smul_mul_assoc, AddMonoidAlgebra.coeff_smul_apply] at hrename
   rw [frobeniusCoefficientRev_general la σ hlen] at hrename
   simpa only [e, α, F] using hrename
 

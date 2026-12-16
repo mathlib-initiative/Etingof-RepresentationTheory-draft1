@@ -73,7 +73,7 @@ def permRepr : Representation k S3 (Fin 3 → k) where
     refine LinearMap.ext fun f => ?_; funext i; simp [LinearMap.funLeft_apply]
   map_mul' a b := by
     refine LinearMap.ext fun f => ?_; funext i
-    simp only [Module.End.mul_apply, LinearMap.funLeft_apply, mul_inv_rev, Equiv.Perm.coe_mul,
+    simp only [mul_apply_eq_comp, LinearMap.funLeft_apply, mul_inv_rev, Equiv.Perm.coe_mul,
       Function.comp_apply]
 
 omit [CharP k 2] in
@@ -220,7 +220,7 @@ theorem stdMod_isSimpleModule : IsSimpleModule (MonoidAlgebra k S3) (stdRepr k).
       have hmm : stdRepr k (s * s) = stdRepr k s * stdRepr k s := map_mul _ _ _
       rw [hs, map_one] at hmm
       have := LinearMap.congr_fun hmm.symm w
-      simpa [Module.End.mul_apply] using this
+      simpa [mul_apply_eq_comp] using this
     -- `μ² • w = w`
     have e1 : stdRepr k s (stdRepr k s w) = (μ * μ) • w := by
       conv_lhs => rw [← hμ]
@@ -767,6 +767,8 @@ lemma t2gen_sq : (t2gen k) ^ 2 = 0 := by
       ((Polynomial.X : Polynomial k) ^ 2) = 0 := AdjoinRoot.mk_self
   rwa [map_pow, AdjoinRoot.mk_X] at h
 
+-- The project-wide `respectTransparency false` makes the `algebraMap` instance search diverge.
+set_option backward.isDefEq.respectTransparency true in
 /-- `1 + 1 = 0` in `k[t]/(t²)` (characteristic `2` passes to the algebra). -/
 lemma one_add_one_kt2 : (1 : kt2 k) + 1 = 0 := by
   have hk : (1 : k) + 1 = 0 := by
@@ -894,7 +896,7 @@ lemma rhoStd_entry (g : S3) (i j : Fin 2) :
 
 lemma rhoStd_one : rhoStd k (MonoidAlgebra.single (1 : S3) 1) = 1 := by
   ext i j
-  rw [rhoStd_entry, map_one, Module.End.one_apply, LinearEquiv.apply_symm_apply,
+  rw [rhoStd_entry, map_one, one_apply_eq_self, LinearEquiv.apply_symm_apply,
     Pi.single_apply, Matrix.one_apply]
 
 lemma rhoStd_thc : rhoStd k (MonoidAlgebra.single thc 1) = !![0, 1; 1, 1] := by

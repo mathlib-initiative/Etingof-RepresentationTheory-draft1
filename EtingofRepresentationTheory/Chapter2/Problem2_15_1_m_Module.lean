@@ -74,7 +74,7 @@ theorem fIter_eq_toEnd_pow (n : ℕ) (w : M) :
     fIter n w = ((LieModule.toEnd ℂ sl2 M sl2_f) ^ n) w := by
   have hfun : (fun v => ⁅sl2_f, v⁆) = ⇑(LieModule.toEnd ℂ sl2 M sl2_f) := by
     funext v; rw [LieModule.toEnd_apply_apply]
-  rw [fIter, Module.End.pow_apply, hfun]
+  rw [fIter, pow_apply_eq_iterate, hfun]
 
 /-- **Weight ladder.** If `w` is an `H`-eigenvector of weight `ν`, then `F^n w` is an
 `H`-eigenvector of weight `ν - 2n`: each application of `F` lowers the weight by `2`. -/
@@ -144,12 +144,16 @@ end Intertwine
 
 variable (lam mu : ℕ)
 
+set_option synthInstance.maxHeartbeats 100000 in
+-- Synthesizing the Lie bracket on the concrete tensor product needs a larger instance budget.
 /-- The tensor product `V_λ ⊗ V_μ` carries the derivation `sl(2)`-action
 `X • (v ⊗ w) = (X•v) ⊗ w + v ⊗ (X•w)`, recorded here as the bracket on a pure tensor. -/
 theorem lie_tmul (x : sl2) (v : Fin (lam + 1) → ℂ) (w : Fin (mu + 1) → ℂ) :
     ⁅x, v ⊗ₜ[ℂ] w⁆ = ⁅x, v⁆ ⊗ₜ[ℂ] w + v ⊗ₜ[ℂ] ⁅x, w⁆ :=
   TensorProduct.LieModule.lie_tmul_right x v w
 
+set_option synthInstance.maxHeartbeats 100000 in
+-- Synthesizing the Lie bracket on the concrete tensor product needs a larger instance budget.
 /-- `sl(2)` acts `ℂ`-linearly on `V_λ ⊗ V_μ`: `⁅x, c • m⁆ = c • ⁅x, m⁆`.
 
 Restated with the concrete tensor type so the scalar-multiplication instance in its
@@ -644,7 +648,7 @@ theorem cgN_le_casimirGenEigenspace (k : Fin (min lam mu + 1)) :
   -- `casimir M (cgLieHom v) = cgLieHom (casimir V_ν v) = cgLieHom (s_k • v) = s_k • cgLieHom v`
   have heig : casimir _ (cgLieHom lam mu (k : ℕ) hk v)
       = cgCasimirScalar lam mu (k : ℕ) • cgLieHom lam mu (k : ℕ) hk v := by
-    rw [casimir_comp_lieHom, casimir_irrep, LinearMap.smul_apply, Module.End.one_apply,
+    rw [casimir_comp_lieHom, casimir_irrep, LinearMap.smul_apply, one_apply_eq_self,
       map_smul]
     rw [cgCasimirScalar, hcast]
   rw [← LieSubmodule.mem_toSubmodule, casimirGenEigenspace_toSubmodule]
@@ -804,7 +808,7 @@ noncomputable def cgBigLieHom :
 theorem cgBigMap_surjective : Function.Surjective (cgBigMap lam mu) := by
   rw [← LinearMap.range_eq_top, eq_top_iff, ← cgN_iSupP_eq_top lam mu]
   refine iSup_le fun k => ?_
-  rw [IsConcreteLE.le_iff]
+  rw [le_iff_mem_imp_mem]
   intro y hy
   simp only [LieSubmodule.mem_toSubmodule, cgN, LieSubmodule.mem_map] at hy
   obtain ⟨w, -, rfl⟩ := hy

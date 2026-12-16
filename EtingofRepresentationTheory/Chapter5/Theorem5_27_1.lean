@@ -134,12 +134,12 @@ private noncomputable def inducedRepV {G A : Type} [Group G] [CommGroup A] [Fint
           (FDRep.ρ U s) v = v := by
         intro s hs v
         have : s = 1 := Subtype.ext hs
-        rw [this, map_one, Module.End.one_apply]
+        rw [this, map_one, one_apply_eq_self]
       exact this _ (by simp [SemidirectProduct.one_right, inv_mul_cancel]) _
     map_mul' := fun ag₁ ag₂ => by
       apply LinearMap.ext; intro f; funext q
       simp only [SemidirectProduct.mul_left, SemidirectProduct.mul_right,
-        LinearMap.coe_mk, AddHom.coe_mk, Module.End.mul_apply]
+        LinearMap.coe_mk, AddHom.coe_mk, mul_apply_eq_comp]
       set q₁ := ag₁.right⁻¹ • q
       have hcoset : (ag₁.right * ag₂.right)⁻¹ • q = ag₂.right⁻¹ • q₁ := by
         rw [mul_inv_rev, mul_smul]
@@ -178,7 +178,7 @@ private noncomputable def inducedRepV {G A : Type} [Group G] [CommGroup A] [Fint
         (by rw [Subgroup.coe_mul]; exact hstab_val)
         (((χ ((φ q₁.out⁻¹ : MulAut A) ag₂.left) : ℂˣ) : ℂ) •
           f ((ag₁.right * ag₂.right)⁻¹ • q))
-      rw [step1, map_mul, Module.End.mul_apply, map_smul]
+      rw [step1, map_mul, mul_apply_eq_comp, map_smul]
       -- Now: ρ(s₁)(c • ρ(s₂)(f(q'))) = ρ(s₁)(c • ρ(s₂)(f(q₂)))
       -- Reduce to f(q') = f(q₂) which is congr_arg f hcoset
       simp_rw [hcoset]
@@ -219,7 +219,7 @@ private lemma trace_twisted_permutation
       rw [show pb ⟨x, i⟩ = Pi.single x (b i) from Pi.basis_apply _ _]
       rw [hT]; simp only [Pi.single_apply, ite_eq_right hfixed, map_zero]
     rw [Pi.basis_repr]; dsimp only
-    rw [heval, map_zero, Finsupp.zero_apply]
+    rw [heval, map_zero, zero_apply]
 
 -- Helper: the fixed-point condition for the coset action.
 -- σ'(q) = g⁻¹ • q = q iff q.out⁻¹ * g * q.out ∈ H (quotient element is in stabilizer)
@@ -339,7 +339,7 @@ private lemma endo_preserves_cosets {G A : Type} [Group G] [CommGroup A] [Fintyp
         transition_mem_stab φ χ (1 : G) q⟩) (g' ((1 : G)⁻¹ • q)) = _
     have hrho : ∀ (s : ↥(stabAux φ χ)) (hs : (s : G) = 1) (v : ↥U),
         (FDRep.ρ U s) v = v := by
-      intro s hs v; rw [show s = 1 from Subtype.ext hs, map_one, Module.End.one_apply]
+      intro s hs v; rw [show s = 1 from Subtype.ext hs, map_one, one_apply_eq_self]
     simp only [inv_one, one_smul, mul_one]
     congr 1
     exact hrho _ (inv_mul_cancel q.out) _
@@ -470,7 +470,7 @@ private lemma simple_fdRep_isIrreducible {k : Type} [Field k] {G : Type} [Group 
     by_contra h
     rw [not_nontrivial_iff_subsingleton] at h
     -- 𝟙 U = 0 because all morphisms out of a subsingleton object are equal
-    apply id_nonzero U
+    apply id_ne_zero U
     have : Subsingleton (↑U.V.obj) := h
     ext x
     exact Subsingleton.elim _ _
@@ -508,7 +508,7 @@ private lemma simple_fdRep_isIrreducible {k : Type} [Field k] {G : Type} [Group 
           exact this
         simp [Submodule.subtype] at this
         exact this ▸ Submodule.zero_mem _
-      · exact fun hx => IsConcreteLE.le_iff.mp bot_le hx
+      · exact fun hx => le_iff_mem_imp_mem.mp bot_le hx
     · -- ι ≠ 0 ⟹ S = ⊤
       right; have : IsIso ι := (Simple.mono_isIso_iff_nonzero ι).mpr h
       apply Subrepresentation.toSubmodule_injective; ext x; constructor
@@ -571,12 +571,12 @@ private noncomputable def inducedRep_raw {G A : Type} [Group G] [CommGroup A] [F
           (FDRep.ρ U s) v = v := by
         intro s hs v
         have : s = 1 := Subtype.ext hs
-        rw [this, map_one, Module.End.one_apply]
+        rw [this, map_one, one_apply_eq_self]
       exact this _ (by simp [inv_mul_cancel]) _
     map_mul' := fun ag₁ ag₂ => by
       apply LinearMap.ext; intro f; funext q
       simp only [SemidirectProduct.mul_left, SemidirectProduct.mul_right,
-        LinearMap.coe_mk, AddHom.coe_mk, Module.End.mul_apply]
+        LinearMap.coe_mk, AddHom.coe_mk, mul_apply_eq_comp]
       set q₁ := ag₁.right⁻¹ • q
       have hcoset : (ag₁.right * ag₂.right)⁻¹ • q = ag₂.right⁻¹ • q₁ := by
         rw [mul_inv_rev, mul_smul]
@@ -608,7 +608,7 @@ private noncomputable def inducedRep_raw {G A : Type} [Group G] [CommGroup A] [F
         (by rw [Subgroup.coe_mul]; exact hstab_val)
         (((χ ((φ q₁.out⁻¹ : MulAut A) ag₂.left) : ℂˣ) : ℂ) •
           f ((ag₁.right * ag₂.right)⁻¹ • q))
-      rw [step1, map_mul, Module.End.mul_apply, map_smul]
+      rw [step1, map_mul, mul_apply_eq_comp, map_smul]
       simp_rw [hcoset]
       rfl }
 
@@ -626,7 +626,7 @@ private lemma A_action_at_coset {G A : Type} [Group G] [CommGroup A] [Fintype G]
       transition_mem_stab φ χ (1 : G) q⟩) (f ((1 : G)⁻¹ • q)) = _
   have hrho : ∀ (s : ↥(stabAux φ χ)) (hs : (s : G) = 1) (v : ↥U),
       (FDRep.ρ U s) v = v := by
-    intro s hs v; rw [show s = 1 from Subtype.ext hs, map_one, Module.End.one_apply]
+    intro s hs v; rw [show s = 1 from Subtype.ext hs, map_one, one_apply_eq_self]
   simp only [inv_one, one_smul, mul_one]
   congr 1
   exact hrho _ (inv_mul_cancel q.out) _
@@ -851,7 +851,7 @@ private lemma inducedRepV_simple {G A : Type} [Group G] [CommGroup A] [Fintype G
       refine ⟨⊥, ⊤, fun h => ?_⟩
       -- ⊥ = ⊤ means V = {0}. Get contradiction from Simple U.
       -- Simple U implies 𝟙 U ≠ 0, hence ↥U is nontrivial
-      have hid := CategoryTheory.id_nonzero U
+      have hid := CategoryTheory.id_ne_zero U
       apply hid
       -- Show 𝟙 U = 0 when carrier is subsingleton
       have h_sub : (⊥ : Submodule ℂ ((G ⧸ stabAux φ χ) → ↥U)) =
@@ -1042,7 +1042,7 @@ private lemma A_action_scalar {G A : Type} [Group G] [CommGroup A] [Fintype G]
       transition_mem_stab φ χ (1 : G) q⟩) (f ((1 : G)⁻¹ • q)) = _
   have hrho : ∀ (s : ↥(stabAux φ χ)) (hs : (s : G) = 1) (v : ↥U),
       (FDRep.ρ U s) v = v := by
-    intro s hs v; rw [show s = 1 from Subtype.ext hs, map_one, Module.End.one_apply]
+    intro s hs v; rw [show s = 1 from Subtype.ext hs, map_one, one_apply_eq_self]
   simp only [inv_one, one_smul, mul_one]
   congr 1
   exact hrho _ (inv_mul_cancel q.out) _
@@ -1062,14 +1062,14 @@ private lemma inducedRepV_orbit_injectivity {G A : Type} [Group G] [CommGroup A]
     intro ag f
     have h := FDRep.Iso.conj_ρ e ag
     change T (((inducedRepV φ χ₁ U₁).ρ ag) f) = ((inducedRepV φ χ₂ U₂).ρ ag) (T f)
-    simp only [h, LinearEquiv.conj_apply, LinearMap.comp_apply, LinearEquiv.coe_coe]
+    simp only [h, LinearEquiv.conj_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
     change T (((inducedRepV φ χ₁ U₁).ρ ag) f) = T (((inducedRepV φ χ₁ U₁).ρ ag) (T.symm (T f)))
     rw [LinearEquiv.symm_apply_apply]
   -- Get nonzero element of U₁ (Simple implies nontrivial)
   have : Nontrivial ↥U₁ := by
     by_contra h
     rw [not_nontrivial_iff_subsingleton] at h
-    apply CategoryTheory.id_nonzero U₁
+    apply CategoryTheory.id_ne_zero U₁
     have : Subsingleton ↑U₁.V.obj := ‹Subsingleton ↥U₁›
     ext; exact Subsingleton.elim _ _
   obtain ⟨u, hu⟩ := exists_ne (0 : ↥U₁)
@@ -1190,7 +1190,7 @@ private lemma exists_character_in_rep {G A : Type} [Group G] [CommGroup A]
     IsSimpleModule.finrank_eq_one_of_isMulCommutative (MonoidAlgebra ℂ A) m ℂ
   -- Pick nonzero v ∈ m; every element of m is a ℂ-multiple of v
   obtain ⟨v, hv_ne⟩ := exists_ne (0 : m)
-  have h_basis := (finrank_eq_one_iff_of_nonzero' v hv_ne).mp h_dim
+  have h_basis := (finrank_eq_one_iff_of_ne_zero' v hv_ne).mp h_dim
   -- Scalar uniqueness: c₁ • v = c₂ • v → c₁ = c₂
   have h_inj : ∀ c₁ c₂ : ℂ, c₁ • v = c₂ • v → c₁ = c₂ := by
     intro c₁ c₂ h
@@ -1274,7 +1274,7 @@ private lemma weightSpace_stabAux_invariant {G A : Type} [Group G] [CommGroup A]
   -- ρ(a,1)(ρ(1,g)(w)) = ρ((a,1)*(1,g))(w) = ρ((1,g)*(g⁻¹ag,1))(w)
   have step1 : W.ρ ⟨a, (1 : G)⟩ (W.ρ ⟨1, (g : G)⟩ w) =
       W.ρ ⟨1, (g : G)⟩ (W.ρ ⟨(φ (g : G)⁻¹ : MulAut A) a, 1⟩ w) := by
-    rw [← Module.End.mul_apply, ← map_mul, hga, map_mul, Module.End.mul_apply]
+    rw [← mul_apply_eq_comp, ← map_mul, hga, map_mul, mul_apply_eq_comp]
   -- ρ(g⁻¹ag,1)(w) = χ(g⁻¹ag) • w (since w ∈ W_χ)
   have step2 := hw ((φ (g : G)⁻¹ : MulAut A) a)
   -- Since A is commutative: g⁻¹ag = a in A, so χ(g⁻¹ag) = χ(a)
@@ -1303,7 +1303,7 @@ private noncomputable def weightSpaceRep {G A : Type} [Group G] [CommGroup A]
     map_one' := by
       ext ⟨w, hw⟩
       -- Goal: action of 1 ∈ G_χ on (w, hw) = (w, hw)
-      simp only [LinearMap.coe_mk, AddHom.coe_mk, Module.End.one_apply]
+      simp only [LinearMap.coe_mk, AddHom.coe_mk, one_apply_eq_self]
       change (W.ρ ⟨1, ((1 : ↥(stabAux φ χ)) : G)⟩) w = w
       rw [show ((1 : ↥(stabAux φ χ)) : G) = 1 from rfl]
       have : (⟨(1 : A), (1 : G)⟩ : A ⋊[φ] G) = 1 := by
@@ -1311,12 +1311,12 @@ private noncomputable def weightSpaceRep {G A : Type} [Group G] [CommGroup A]
       rw [this, map_one]; rfl
     map_mul' := fun g₁ g₂ => by
       ext ⟨w, hw⟩
-      simp only [LinearMap.coe_mk, AddHom.coe_mk, Module.End.mul_apply]
+      simp only [LinearMap.coe_mk, AddHom.coe_mk, mul_apply_eq_comp]
       -- Goal: ⟨ρ(1,g₁g₂)w, _⟩ = ⟨ρ(1,g₁)(ρ(1,g₂)w), _⟩
       -- (1,g₁)*(1,g₂) = (1,g₁g₂) in A ⋊ G (since φ(g₁)(1) = 1)
       -- Need: ρ(1,g₁g₂)w = ρ(1,g₁)(ρ(1,g₂)w), i.e. the underlying elements match
       change (W.ρ ⟨1, ↑(g₁ * g₂)⟩) w = (W.ρ ⟨1, ↑g₁⟩) ((W.ρ ⟨1, ↑g₂⟩) w)
-      rw [← Module.End.mul_apply, ← map_mul]
+      rw [← mul_apply_eq_comp, ← map_mul]
       congr 1
       ext ; simp [
           Subgroup.coe_mul] }
@@ -1390,7 +1390,7 @@ private lemma exists_simple_subrep {H : Type} [Group H] [Fintype H]
   | succ n ih =>
     intro V hV hfr
     by_cases hS : Simple V
-    · exact ⟨V, hS, 𝟙 V, id_nonzero V⟩
+    · exact ⟨V, hS, 𝟙 V, id_ne_zero V⟩
     · -- V is not simple: extract a nonzero non-iso mono Y ⟶ V
       have h_exists : ∃ (Y : FDRep ℂ H) (f : Y ⟶ V),
           Mono f ∧ f ≠ 0 ∧ ¬ IsIso f := by
@@ -1511,14 +1511,14 @@ private lemma exists_nonzero_map_from_induced {G A : Type} [Group G] [CommGroup 
       -- ι_equiv: ι_W(U.ρ(s)(v r)) = W.ρ(1,s.val)(ι_W(v r))
       rw [ι_equiv]
       -- Combine: W.ρ(1,(g•r).out) ∘ W.ρ(1,s)
-      rw [← Module.End.mul_apply, ← map_mul]
+      rw [← mul_apply_eq_comp, ← map_mul]
       -- Telescope: (1,(g•r).out) * (1,(g•r).out⁻¹*g*r.out) = (1,g*r.out)
       rw [show (⟨1, (g • r).out⟩ : A ⋊[φ] G) *
             ⟨1, (g • r).out⁻¹ * g * r.out⟩ = ⟨1, g * r.out⟩ from by
         ext <;> simp [SemidirectProduct.mul_left,
           SemidirectProduct.mul_right]; group]
       -- Combine RHS: W.ρ(a,g) ∘ W.ρ(1,r.out)
-      rw [← Module.End.mul_apply, ← map_mul,
+      rw [← mul_apply_eq_comp, ← map_mul,
         show (⟨a, g⟩ : A ⋊[φ] G) * ⟨1, r.out⟩ = ⟨a, g * r.out⟩
           from by ext <;> simp [SemidirectProduct.mul_left,
             SemidirectProduct.mul_right]]
@@ -1528,7 +1528,7 @@ private lemma exists_nonzero_map_from_induced {G A : Type} [Group G] [CommGroup 
             ⟨(φ (g * r.out)⁻¹ : MulAut A) a, 1⟩ from by
         ext <;> simp [SemidirectProduct.mul_left,
           SemidirectProduct.mul_right],
-        map_mul, Module.End.mul_apply]
+        map_mul, mul_apply_eq_comp]
       -- Weight space: W.ρ(b,1)(ι_W(v r)) = χ(b) • ι_W(v r)
       rw [ws_prop (v r) ((φ (g * r.out)⁻¹ : MulAut A) a), map_smul]
       -- Remains: χ(φ((g•r).out⁻¹)(a)) = χ(φ((g*r.out)⁻¹)(a))
@@ -1568,11 +1568,11 @@ private lemma exists_nonzero_map_from_induced {G A : Type} [Group G] [CommGroup 
     have hι0 : ∀ u, ι_W u = 0 := by
       intro u
       have h1 := congr_arg (W.ρ ⟨(1 : A), q₀.out⁻¹⟩) (h0 u)
-      rw [map_zero, ← Module.End.mul_apply, ← map_mul] at h1
+      rw [map_zero, ← mul_apply_eq_comp, ← map_mul] at h1
       rwa [show (⟨(1 : A), q₀.out⁻¹⟩ : A ⋊[φ] G) * ⟨1, q₀.out⟩ = 1 from by
         ext <;> simp [
           SemidirectProduct.one_left, SemidirectProduct.one_right],
-        map_one, Module.End.one_apply] at h1
+        map_one, one_apply_eq_self] at h1
     -- ι_W = 0 implies ι = 0 (subtype inclusion is injective)
     apply Action.Hom.ext; apply FGModuleCat.hom_ext
     apply LinearMap.ext; intro u
@@ -1801,10 +1801,10 @@ private noncomputable def rhoEquiv {G A : Type} [Group G] [CommGroup A]
   invFun := FDRep.ρ U s⁻¹
   left_inv x := by
     show FDRep.ρ U s⁻¹ (FDRep.ρ U s x) = x
-    rw [← Module.End.mul_apply, ← map_mul, inv_mul_cancel, map_one, Module.End.one_apply]
+    rw [← mul_apply_eq_comp, ← map_mul, inv_mul_cancel, map_one, one_apply_eq_self]
   right_inv x := by
     show FDRep.ρ U s (FDRep.ρ U s⁻¹ x) = x
-    rw [← Module.End.mul_apply, ← map_mul, mul_inv_cancel, map_one, Module.End.one_apply]
+    rw [← mul_apply_eq_comp, ← map_mul, mul_inv_cancel, map_one, one_apply_eq_self]
 
 @[simp] private lemma rhoEquiv_apply {G A : Type} [Group G] [CommGroup A]
     (φ : G →* MulAut A) {χ₁ : A →* ℂˣ} (U : FDRep ℂ ↥(stabAux φ χ₁)) (s : ↥(stabAux φ χ₁))
@@ -1865,8 +1865,8 @@ private lemma baseChange_comm_G {G A : Type} [Group G] [CommGroup A] [Fintype G]
     baseChangeEquiv φ hg U ((inducedRepV φ χ₂ (transportRep φ hg U)).ρ ⟨1, s⟩ f)
       = (inducedRepV φ χ₁ U).ρ ⟨1, s⟩ (baseChangeEquiv φ hg U f) := by
   funext p
-  rw [baseChangeEquiv_apply, inducedRepV_G_apply, transportRep_ρ_apply, ← Module.End.mul_apply,
-    ← map_mul, inducedRepV_G_apply, baseChangeEquiv_apply, ← Module.End.mul_apply, ← map_mul]
+  rw [baseChangeEquiv_apply, inducedRepV_G_apply, transportRep_ρ_apply, ← mul_apply_eq_comp,
+    ← map_mul, inducedRepV_G_apply, baseChangeEquiv_apply, ← mul_apply_eq_comp, ← map_mul]
   have hcoset := cosetEquiv_smul φ hg s p
   have hout : Quotient.out (s⁻¹ • cosetEquiv φ hg p) = Quotient.out (cosetEquiv φ hg (s⁻¹ • p)) :=
     congrArg Quotient.out hcoset
@@ -1882,8 +1882,8 @@ private lemma baseChange_comm {G A : Type} [Group G] [CommGroup A] [Fintype G]
       = (inducedRepV φ χ₁ U).ρ x (baseChangeEquiv φ hg U f) := by
   have hx : x = (⟨x.left, 1⟩ : A ⋊[φ] G) * ⟨1, x.right⟩ := by
     apply SemidirectProduct.ext <;> simp
-  rw [hx, map_mul, Module.End.mul_apply, baseChange_comm_A, baseChange_comm_G,
-    ← Module.End.mul_apply, ← map_mul]
+  rw [hx, map_mul, mul_apply_eq_comp, baseChange_comm_A, baseChange_comm_G,
+    ← mul_apply_eq_comp, ← map_mul]
 
 /-- **Base-point independence of the little-group construction.**
 If `χ₂ = g · χ₁` (i.e. `dualSmulAux φ g χ₁ = χ₂`) and `U` is a representation of
@@ -1994,7 +1994,7 @@ private noncomputable def inducedRepV_U_iso {G A : Type} [Group G] [CommGroup A]
     intro ag f
     have h := FDRep.Iso.conj_ρ e ag
     change T (((inducedRepV φ χ U).ρ ag) f) = ((inducedRepV φ χ U').ρ ag) (T f)
-    simp only [h, LinearEquiv.conj_apply, LinearMap.comp_apply, LinearEquiv.coe_coe]
+    simp only [h, LinearEquiv.conj_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
     change T (((inducedRepV φ χ U).ρ ag) f)
       = T (((inducedRepV φ χ U).ρ ag) (T.symm (T f)))
     rw [LinearEquiv.symm_apply_apply]

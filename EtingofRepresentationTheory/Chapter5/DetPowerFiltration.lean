@@ -253,7 +253,7 @@ noncomputable def filtrToQuot (k : Type*) [Field k] (N : ℕ) (r : ℕ) :
 @[simp] theorem filtrToQuot_numToFiltr (r : ℕ) (Q : MvPolynomial (Fin N × Fin N) k) :
     filtrToQuot k N r ⟨numToFiltr k N r Q, LinearMap.mem_range_self _ _⟩
       = Submodule.Quotient.mk Q := by
-  rw [filtrToQuot, LinearMap.comp_apply, LinearEquiv.coe_coe, Submodule.mkQ_apply]
+  rw [filtrToQuot, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, Submodule.mkQ_apply]
   congr 1
   rw [LinearEquiv.symm_apply_eq]
   exact Subtype.ext (numEquiv_coe_apply r Q).symm

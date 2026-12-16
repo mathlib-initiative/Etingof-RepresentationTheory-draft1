@@ -253,7 +253,7 @@ def oneDimRep (χ : QuaternionGroup 2 →* ℂ) : Representation ℂ (Quaternion
   map_one' := by rw [map_one, one_smul]; rfl
   map_mul' g h := by
     ext
-    simp only [map_mul, Module.End.mul_apply, LinearMap.smul_apply, LinearMap.id_coe, id_eq,
+    simp only [map_mul, mul_apply_eq_comp, LinearMap.smul_apply, LinearMap.id_coe, id_eq,
       smul_smul]
 
 /-- The character of a 1-dimensional representation is the defining homomorphism. -/
@@ -323,8 +323,8 @@ lemma char2_eq (g : QuaternionGroup 2) :
   rw [show repFD.character g = LinearMap.trace ℂ (Fin 2 → ℂ) (repLin g) from rfl]
   have h : repLin g = Matrix.toLin' (rep g) := by
     apply LinearMap.ext; intro v
-    rw [repLin_apply, Matrix.toLin'_apply]
-  rw [h, Matrix.trace_toLin'_eq]
+    rw [repLin_apply, Matrix.toLin'_apply', Matrix.mulVecLin_apply]
+  rw [h, Matrix.toLin'_apply', Matrix.trace_mulVecLin_eq]
 
 /-! 2-dimensional character values at the eight elements: `χ(1) = 2`, `χ(-1) = -2`, and `0`
 on all six elements of order 4. -/

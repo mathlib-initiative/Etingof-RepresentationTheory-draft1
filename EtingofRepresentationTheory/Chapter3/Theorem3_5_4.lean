@@ -37,7 +37,7 @@ theorem Etingof.structure_mod_radical (k : Type*) (A : Type u)
   have hφ_surj : Function.Surjective φ :=
     Etingof.density_theorem_part2 k A ι V h_noniso
   -- Rad(A) ≤ ker(φ): elements of the radical annihilate all simple modules
-  have hrad_le_ker : Etingof.Radical A ≤ RingHom.ker φ.toRingHom := by
+  have hrad_le_ker : Etingof.Radical A ≤ RingHom.ker (φ : A →+* ∀ i, Module.End k (V i)) := by
     intro a ha
     rw [RingHom.mem_ker]
     ext i : 1
@@ -46,7 +46,7 @@ theorem Etingof.structure_mod_radical (k : Type*) (A : Type u)
     change a • v = 0
     exact (Etingof.mem_radical_iff A a).mp ha (V i) v
   -- ker(φ) ≤ Rad(A): elements acting by 0 on all V_i are in the radical
-  have hker_le_rad : RingHom.ker φ.toRingHom ≤ Etingof.Radical A := by
+  have hker_le_rad : RingHom.ker (φ : A →+* ∀ i, Module.End k (V i)) ≤ Etingof.Radical A := by
     -- For each maximal left ideal J, A/J is a simple A-module, hence ≅ some V_j.
     -- If a ∈ ker φ, then a annihilates V_j, hence annihilates A/J, so a ∈ J.
     -- Thus a ∈ ⋂ maximal ideals = Rad A.
@@ -66,7 +66,7 @@ theorem Etingof.structure_mod_radical (k : Type*) (A : Type u)
     -- By completeness, A ⧸ J ≅ V j for some j
     obtain ⟨j, ⟨e⟩⟩ := h_complete (A ⧸ J)
     -- a ∈ ker φ means a acts as 0 on V j
-    have ha_ker : a ∈ RingHom.ker φ.toRingHom := ha
+    have ha_ker : a ∈ RingHom.ker (φ : A →+* ∀ i, Module.End k (V i)) := ha
     rw [RingHom.mem_ker] at ha_ker
     have ha_Vj : ∀ v : V j, a • v = 0 := by
       intro v
@@ -83,7 +83,7 @@ theorem Etingof.structure_mod_radical (k : Type*) (A : Type u)
     rwa [← Submodule.Quotient.mk_smul, smul_eq_mul, mul_one,
       Submodule.Quotient.mk_eq_zero] at h1
   -- ker(φ) = Rad(A)
-  have hker_eq : RingHom.ker φ.toRingHom = Etingof.Radical A :=
+  have hker_eq : RingHom.ker (φ : A →+* ∀ i, Module.End k (V i)) = Etingof.Radical A :=
     le_antisymm hker_le_rad hrad_le_ker
   -- Compose: A/Rad(A) ≅ A/ker(φ) ≅ ∏ End(V_i)
   exact ⟨(Ideal.quotientEquivAlgOfEq k hker_eq.symm).trans

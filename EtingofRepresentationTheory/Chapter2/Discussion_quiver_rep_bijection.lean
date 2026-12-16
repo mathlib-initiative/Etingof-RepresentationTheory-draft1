@@ -185,7 +185,7 @@ theorem vertexProj_mem_vertexSpace (i : Q) (v : V) :
 theorem vertexProj_eq_self_of_mem {i : Q} {x : V} (hx : x ∈ (vertexSpace i : Submodule k V)) :
     (vertexProj i : Module.End k V) x = x := by
   obtain ⟨y, rfl⟩ := hx
-  rw [← Module.End.mul_apply, (completeOrthogonalIdempotents_vertexProj.idem i).eq]
+  rw [← mul_apply_eq_comp, (completeOrthogonalIdempotents_vertexProj.idem i).eq]
 
 /-! ## Arrow maps and the forward functor `V ↦ (pᵢ V, aₑ ↾)`
 
@@ -304,7 +304,7 @@ theorem pathEnd_comp (R : Etingof.QuiverRepresentation k Qᵒᵖ) {a b d : Q}
     (p : Quiver.Path a b) (q : Quiver.Path b d) :
     pathEnd R ⟨a, b, p⟩ * pathEnd R ⟨b, d, q⟩ = pathEnd R ⟨a, d, p.comp q⟩ := by
   ext m
-  simp only [Module.End.mul_apply, pathEnd_mk, LinearMap.comp_apply,
+  simp only [mul_apply_eq_comp, pathEnd_mk, LinearMap.comp_apply,
     DirectSum.component.lof_self, pathMap_comp]
 
 /-- On non-composable basis paths the endomorphisms compose to `0`: the middle `component b ∘ lof c`
@@ -313,7 +313,7 @@ theorem pathEnd_comp_zero (R : Etingof.QuiverRepresentation k Qᵒᵖ) {a b c d 
     (p : Quiver.Path a b) (q : Quiver.Path c d) (h : b ≠ c) :
     pathEnd R ⟨a, b, p⟩ * pathEnd R ⟨c, d, q⟩ = 0 := by
   ext m
-  simp only [Module.End.mul_apply, pathEnd_mk, LinearMap.comp_apply, LinearMap.zero_apply]
+  simp only [mul_apply_eq_comp, pathEnd_mk, LinearMap.comp_apply, LinearMap.zero_apply]
   rw [DirectSum.component.of, dite_eq_right (Ne.symm h), map_zero, map_zero]
 
 /-- The path action as a `k`-linear map `P_Q →ₗ End k M`: the `Finsupp`-extension of `pathEnd`. -/
@@ -465,7 +465,7 @@ theorem isInternal_vertexSpace :
     rw [eq_top_iff]
     intro v _
     have hsum : (∑ i : Q, (vertexProj i : Module.End k V)) v = v := by
-      rw [completeOrthogonalIdempotents_vertexProj.complete, Module.End.one_apply]
+      rw [completeOrthogonalIdempotents_vertexProj.complete, one_apply_eq_self]
     rw [← hsum, LinearMap.sum_apply]
     exact Submodule.sum_mem _ fun i _ =>
       Submodule.mem_iSup_of_mem i (vertexProj_mem_vertexSpace i v)
@@ -1281,7 +1281,7 @@ theorem pathEnd_comp (R : QuiverRepresentation k Q) {i j l : Q}
     pathEnd k Q R ⟨j, l, q⟩ * pathEnd k Q R ⟨i, j, p⟩ =
       pathEnd k Q R ⟨i, l, p.comp q⟩ := by
   ext x
-  simp only [Module.End.mul_apply, pathEnd_mk, LinearMap.comp_apply,
+  simp only [mul_apply_eq_comp, pathEnd_mk, LinearMap.comp_apply,
     DirectSum.component.lof_self, pathMap_comp]
 
 omit [Fintype Q] in
@@ -1289,7 +1289,7 @@ theorem pathEnd_comp_zero (R : QuiverRepresentation k Q) {i j l m : Q}
     (p : Quiver.Path i j) (q : Quiver.Path l m) (h : j ≠ l) :
     pathEnd k Q R ⟨l, m, q⟩ * pathEnd k Q R ⟨i, j, p⟩ = 0 := by
   ext x
-  simp only [Module.End.mul_apply, pathEnd_mk, LinearMap.comp_apply, LinearMap.zero_apply]
+  simp only [mul_apply_eq_comp, pathEnd_mk, LinearMap.comp_apply, LinearMap.zero_apply]
   rw [DirectSum.component.of, dite_eq_right h, map_zero, map_zero]
 
 /-- Linear extension of the covariant path action on the underlying path basis. It is an
@@ -1459,7 +1459,7 @@ theorem isInternal_vertexSpace {V : Type*} [AddCommGroup V] [Module k V]
   · rw [eq_top_iff]
     intro x _
     have hsum : (∑ i : Q, vertexProj (k := k) (V := V) i) x = x := by
-      rw [sum_vertexProj_eq_one k Q, Module.End.one_apply]
+      rw [sum_vertexProj_eq_one k Q, one_apply_eq_self]
     rw [← hsum, LinearMap.sum_apply]
     exact Submodule.sum_mem _ fun i _ =>
       Submodule.mem_iSup_of_mem i (vertexProj_mem_vertexSpace k Q i x)

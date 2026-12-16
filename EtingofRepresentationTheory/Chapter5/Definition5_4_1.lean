@@ -58,22 +58,22 @@ theorem hasAbelianSeries_iff_isSolvable {G : Type*} [Group G] :
   constructor
   · rintro ⟨n, H, htop, hbot, hstep⟩
     refine ⟨⟨n, le_antisymm ?_ bot_le⟩⟩
-    have hderived : ∀ i : ℕ, i ≤ n → derivedSeries G i ≤ H i := by
+    have hderived : ∀ i : ℕ, i ≤ n → Subgroup.derivedSeries G i ≤ H i := by
       intro i hi
       induction i with
       | zero => simp [htop]
       | succ i ih =>
-          rw [derivedSeries_succ]
+          rw [Subgroup.derivedSeries_succ]
           exact (Subgroup.commutator_mono (ih (Nat.le_trans (Nat.le_succ i) hi))
             (ih (Nat.le_trans (Nat.le_succ i) hi))).trans
               (hstep i (Nat.lt_of_succ_le hi)).2
     exact (hderived n le_rfl).trans hbot.le
   · intro hsolvable
     obtain ⟨n, hn⟩ := hsolvable.solvable
-    refine ⟨n, derivedSeries G, derivedSeries_zero G, hn, ?_⟩
+    refine ⟨n, Subgroup.derivedSeries G, Subgroup.derivedSeries_zero G, hn, ?_⟩
     intro i _
-    refine ⟨derivedSeries_antitone G (Nat.le_succ i), ?_⟩
-    rw [derivedSeries_succ]
+    refine ⟨Subgroup.derivedSeries_antitone G (Nat.le_succ i), ?_⟩
+    rw [Subgroup.derivedSeries_succ]
 
 end Etingof
 

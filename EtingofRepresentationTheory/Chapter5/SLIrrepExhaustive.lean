@@ -77,9 +77,9 @@ private theorem exists_scalar_action_of_central
       apply_mem_toSubmodule := fun g v hv => by
         rw [Module.End.mem_eigenspace_iff] at hv ⊢
         calc
-          σ z (σ g v) = σ (z * g) v := by rw [map_mul, Module.End.mul_apply]
+          σ z (σ g v) = σ (z * g) v := by rw [map_mul, mul_apply_eq_comp]
           _ = σ (g * z) v := by rw [hz]
-          _ = σ g (σ z v) := by rw [map_mul, Module.End.mul_apply]
+          _ = σ g (σ z v) := by rw [map_mul, mul_apply_eq_comp]
           _ = σ g (c • v) := by rw [hv]
           _ = c • σ g v := by rw [map_smul] }
   have hS_ne : S ≠ ⊥ := by
@@ -248,7 +248,7 @@ private lemma root_average
       have h := he.add_left (n - d)
       have h' : n - d + e ≡ n [MOD n] := by
         convert h using 1
-        all_goals omega
+        omega
       have hzero : n ≡ 0 [MOD n] := Nat.modEq_zero_iff_dvd.2 (dvd_refl n)
       exact h'.trans hzero
     have hzpow : zeta ^ (n - d + e) = 1 :=
@@ -587,7 +587,7 @@ private def scalarSpecialAction
   map_mul' p q := by
     ext v
     simp only [Prod.fst_mul, Prod.snd_mul, Units.val_mul, mul_pow, map_mul,
-      Module.End.mul_apply, LinearMap.smul_apply, map_smul]
+      mul_apply_eq_comp, LinearMap.smul_apply, map_smul]
     rw [mul_comm, mul_smul]
 
 private theorem scalarSpecialAction_ker_le
@@ -745,8 +745,8 @@ theorem hasAlgebraicGLExtension_of_isSimple
         b.repr
             (rho (scalarGL k n s * Matrix.SpecialLinearGroup.toGL h) (b c)) a =
           (s : k) ^ d * b.repr (sigma h (b c)) a := by
-      rw [map_mul, hscalar s, Module.End.mul_apply, LinearMap.smul_apply,
-        LinearMap.id_coe, id_eq, map_smul, Finsupp.smul_apply, smul_eq_mul, hres_h]
+      rw [map_mul, hscalar s, mul_apply_eq_comp, LinearMap.smul_apply,
+        LinearMap.id_coe, id_eq, map_smul, smul_apply, smul_eq_mul, hres_h]
     rw [hcoeff, hP h a c]
     symm
     apply eval_slExtensionPolynomial hn hd hzeta (P a c) s h
@@ -772,8 +772,8 @@ theorem hasAlgebraicGLExtension_of_isSimple
       rw [← hres_z, show Matrix.SpecialLinearGroup.toGL z = scalarGL k n uj by
         simp [z], hscalar uj, huj]
     rw [hzentries, eval_slEntryPolynomial, eval_slEntryPolynomial,
-      ← hP (z * h) a c, ← hP h a c, map_mul, hzaction, Module.End.mul_apply,
-      LinearMap.smul_apply, LinearMap.id_coe, id_eq, map_smul, Finsupp.smul_apply,
+      ← hP (z * h) a c, ← hP h a c, map_mul, hzaction, mul_apply_eq_comp,
+      LinearMap.smul_apply, LinearMap.id_coe, id_eq, map_smul, smul_apply,
       smul_eq_mul]
 
 /-- Liftable algebraicity implies intrinsic algebraicity on `SL_n`. -/

@@ -128,11 +128,13 @@ noncomputable def glLinearEquiv {p : ℕ} (g : GL (Fin p) k) :
   LinearEquiv.ofLinearMap (Matrix.toLin' (g : Matrix _ _ k))
     (Matrix.toLin' ((g⁻¹ : GL (Fin p) k) : Matrix _ _ k))
     (by
-      rw [← Matrix.toLin'_mul, ← Matrix.GeneralLinearGroup.coe_mul, mul_inv_cancel,
-        Matrix.GeneralLinearGroup.coe_one, Matrix.toLin'_one])
+      rw [Matrix.toLin'_apply', Matrix.toLin'_apply', ← Matrix.mulVecLin_mul,
+        ← Matrix.GeneralLinearGroup.coe_mul, mul_inv_cancel,
+        Matrix.GeneralLinearGroup.coe_one, Matrix.mulVecLin_one])
     (by
-      rw [← Matrix.toLin'_mul, ← Matrix.GeneralLinearGroup.coe_mul, inv_mul_cancel,
-        Matrix.GeneralLinearGroup.coe_one, Matrix.toLin'_one])
+      rw [Matrix.toLin'_apply', Matrix.toLin'_apply', ← Matrix.mulVecLin_mul,
+        ← Matrix.GeneralLinearGroup.coe_mul, inv_mul_cancel,
+        Matrix.GeneralLinearGroup.coe_one, Matrix.mulVecLin_one])
 
 @[simp]
 theorem glLinearEquiv_toLinearMap {p : ℕ} (g : GL (Fin p) k) :
@@ -171,7 +173,8 @@ theorem orbit_iff_isomorphic (m : Fin n → ℕ) (x y : repSpace (k := k) m) :
     refine ⟨fun i => glLinearEquiv (g i), ?_⟩
     intro a b f
     rw [repOfPoint_mapLinear, repOfPoint_mapLinear, glLinearEquiv_toLinearMap,
-      glLinearEquiv_toLinearMap, ← Matrix.toLin'_mul, ← Matrix.toLin'_mul,
+      glLinearEquiv_toLinearMap, Matrix.toLin'_apply', Matrix.toLin'_apply', Matrix.toLin'_apply',
+      Matrix.toLin'_apply', ← Matrix.mulVecLin_mul, ← Matrix.mulVecLin_mul,
       repSpace_smul_apply]
     congr 1
     rw [Matrix.mul_assoc, ← Matrix.GeneralLinearGroup.coe_mul, inv_mul_cancel,
@@ -187,8 +190,8 @@ theorem orbit_iff_isomorphic (m : Fin n → ℕ) (x y : repSpace (k := k) m) :
       have h := he f
       apply_fun LinearMap.toMatrix' at h
       rwa [LinearMap.toMatrix'_comp, LinearMap.toMatrix'_comp,
-        repOfPoint_mapLinear, repOfPoint_mapLinear, LinearMap.toMatrix'_toLin',
-        LinearMap.toMatrix'_toLin'] at h
+        repOfPoint_mapLinear, repOfPoint_mapLinear, Matrix.toLin'_apply', Matrix.toLin'_apply',
+        Matrix.toMatrix'_mulVecLin, Matrix.toMatrix'_mulVecLin] at h
     rw [repSpace_smul_apply, glOfLinearEquiv_coe, key, ← glOfLinearEquiv_coe,
       Matrix.mul_assoc, ← Matrix.GeneralLinearGroup.coe_mul, mul_inv_cancel,
       Matrix.GeneralLinearGroup.coe_one, Matrix.mul_one]

@@ -168,10 +168,10 @@ theorem Problem_8_1_3_iii :
   -- Each coordinate functional `L → ℂ[x]` is zero, so `s 1 = 0`, hence `1 = 0` in `L`.
   have hs1 : s (1 : L) = 0 := by
     refine Finsupp.ext fun q => ?_
-    have hzero : (Finsupp.lapply q ∘ₗ s : L →ₗ[ℂ[X]] ℂ[X]) = 0 :=
-      homToBase_eq_zero (Finsupp.lapply q ∘ₗ s)
+    have hzero : (FunLike.evalLinearMap ℂ[X] (L →₀ ℂ[X]) q ∘ₗ s : L →ₗ[ℂ[X]] ℂ[X]) = 0 :=
+      homToBase_eq_zero (FunLike.evalLinearMap ℂ[X] (L →₀ ℂ[X]) q ∘ₗ s)
     have := LinearMap.congr_fun hzero (1 : L)
-    simpa [Finsupp.lapply_apply] using this
+    simpa [FunLike.evalLinearMap_apply] using this
   have h1 : (1 : L) = 0 := by
     have := hs (1 : L)
     rw [hs1, map_zero] at this

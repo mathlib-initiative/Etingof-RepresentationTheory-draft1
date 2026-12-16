@@ -140,7 +140,7 @@ theorem invariants_eq_bot_of_nontrivial_irreducible (ρ : Representation ℂ G V
     ext v
     have hv : v ∈ Representation.invariants ρ :=
       (mem_stableSubmodule ρ _ hP v).mp (h ▸ Submodule.mem_top)
-    rw [Module.End.one_apply]
+    rw [one_apply_eq_self]
     exact (Representation.mem_invariants ρ v).mp hv g
 
 /-- For a nontrivial irreducible representation of a finite group of odd order,

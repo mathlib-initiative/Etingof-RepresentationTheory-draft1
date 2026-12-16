@@ -43,10 +43,10 @@ noncomputable def periodicSubalg : Subalgebra ℝ C(ℝ, ℝ) where
   carrier := {f | ∀ x : ℝ, f (x + 1) = f x}
   mul_mem' := by
     intro f g hf hg x
-    simp only [ContinuousMap.mul_apply, hf x, hg x]
+    simp only [mul_apply, hf x, hg x]
   add_mem' := by
     intro f g hf hg x
-    simp only [ContinuousMap.add_apply, hf x, hg x]
+    simp only [add_apply, hf x, hg x]
   algebraMap_mem' := by
     intro r x
     simp
@@ -58,7 +58,7 @@ noncomputable def antiperiodicSubmod : Submodule (periodicSubalg) C(ℝ, ℝ) wh
   carrier := {f | ∀ x : ℝ, f (x + 1) = - f x}
   add_mem' := by
     intro f g hf hg x
-    simp only [ContinuousMap.add_apply, hf x, hg x]
+    simp only [add_apply, hf x, hg x]
     ring
   zero_mem' := by
     intro x
@@ -223,7 +223,7 @@ noncomputable def sM : antiperiodicSubmod := ⟨sinπ, sinπ_mem⟩
 noncomputable def antiMul (f g : antiperiodicSubmod) : periodicSubalg :=
   ⟨(f : C(ℝ, ℝ)) * (g : C(ℝ, ℝ)), by
     intro x
-    simp only [ContinuousMap.mul_apply, f.2 x, g.2 x]
+    simp only [mul_apply, f.2 x, g.2 x]
     ring⟩
 
 @[simp] lemma antiMul_coe_apply (f g : antiperiodicSubmod) (x : ℝ) :
@@ -241,7 +241,7 @@ lemma antiperiodic_frame_decomp (f : antiperiodicSubmod) :
     f = antiMul cM f • cM + antiMul sM f • sM := by
   apply Subtype.ext
   ext x
-  simp only [Submodule.coe_add, ContinuousMap.add_apply, smul_apply_coe, antiMul_coe_apply,
+  simp only [Submodule.coe_add, add_apply, smul_apply_coe, antiMul_coe_apply,
     cM_coe, sM_coe]
   have h := cosπ_sq_add_sinπ_sq x
   linear_combination (-((f : C(ℝ, ℝ)) x)) * h
@@ -286,7 +286,7 @@ theorem antiperiodic_isIndecomposable :
       apply Subtype.ext
       ext x
       rw [he_def]
-      simp only [Submodule.coe_add, Subalgebra.coe_add, ContinuousMap.add_apply, smul_apply_coe,
+      simp only [Submodule.coe_add, Subalgebra.coe_add, add_apply, smul_apply_coe,
         antiMul_coe_apply, cM_coe, sM_coe]
       ring
     -- `e` is idempotent: `(e*e)•f = e•f` for all `f`, tested against `c` and `s`.
@@ -376,12 +376,12 @@ noncomputable def antiMulL (h : antiperiodicSubmod) :
   toFun f := antiMul h f
   map_add' f g := by
     apply Subtype.ext; ext t
-    simp only [Subalgebra.coe_add, ContinuousMap.add_apply, antiMul_coe_apply, Submodule.coe_add]
+    simp only [Subalgebra.coe_add, add_apply, antiMul_coe_apply, Submodule.coe_add]
     ring
   map_smul' a f := by
     apply Subtype.ext; ext t
     simp only [RingHom.id_apply, antiMul_coe_apply, smul_apply_coe, smul_eq_mul,
-      Subalgebra.coe_mul, ContinuousMap.mul_apply]
+      Subalgebra.coe_mul, mul_apply]
     ring
 
 /-- The rotation map `M × M →ₗ[A] A × A`, `(f, g) ↦ (cos·f − sin·g, sin·f + cos·g)`. Each output
@@ -394,23 +394,23 @@ noncomputable def rotInv :
     refine Prod.ext_iff.mpr ⟨?_, ?_⟩
     · apply Subtype.ext; ext t
       simp only [Prod.fst_add, Prod.snd_add, Subalgebra.coe_add, Subalgebra.coe_sub,
-        ContinuousMap.add_apply, ContinuousMap.sub_apply, antiMul_coe_apply, Submodule.coe_add]
+        add_apply, sub_apply, antiMul_coe_apply, Submodule.coe_add]
       ring
     · apply Subtype.ext; ext t
-      simp only [Prod.fst_add, Prod.snd_add, Subalgebra.coe_add, ContinuousMap.add_apply,
+      simp only [Prod.fst_add, Prod.snd_add, Subalgebra.coe_add, add_apply,
         antiMul_coe_apply, Submodule.coe_add]
       ring
   map_smul' a x := by
     refine Prod.ext_iff.mpr ⟨?_, ?_⟩
     · apply Subtype.ext; ext t
       simp only [RingHom.id_apply, Prod.smul_fst, Prod.smul_snd, Subalgebra.coe_sub,
-        ContinuousMap.sub_apply, antiMul_coe_apply, smul_apply_coe, smul_eq_mul,
-        Subalgebra.coe_mul, ContinuousMap.mul_apply]
+        sub_apply, antiMul_coe_apply, smul_apply_coe, smul_eq_mul,
+        Subalgebra.coe_mul, mul_apply]
       ring
     · apply Subtype.ext; ext t
       simp only [RingHom.id_apply, Prod.smul_fst, Prod.smul_snd, Subalgebra.coe_add,
-        ContinuousMap.add_apply, antiMul_coe_apply, smul_apply_coe, smul_eq_mul,
-        Subalgebra.coe_mul, ContinuousMap.mul_apply]
+        add_apply, antiMul_coe_apply, smul_apply_coe, smul_eq_mul,
+        Subalgebra.coe_mul, mul_apply]
       ring
 
 /-- The inverse rotation `A × A →ₗ[A] M × M`, `(p, q) ↦ (cos·p + sin·q, −sin·p + cos·q)`. Each
@@ -422,25 +422,25 @@ noncomputable def rotFwd :
   map_add' x y := by
     refine Prod.ext_iff.mpr ⟨?_, ?_⟩
     · apply Subtype.ext; ext t
-      simp only [Prod.fst_add, Prod.snd_add, Submodule.coe_add, ContinuousMap.add_apply,
+      simp only [Prod.fst_add, Prod.snd_add, Submodule.coe_add, add_apply,
         smul_apply_coe, Subalgebra.coe_add, cM_coe, sM_coe]
       ring
     · apply Subtype.ext; ext t
       simp only [Prod.fst_add, Prod.snd_add, Submodule.coe_add, Submodule.coe_neg,
-        ContinuousMap.add_apply, ContinuousMap.neg_apply, smul_apply_coe, Subalgebra.coe_add,
+        add_apply, neg_apply, smul_apply_coe, Subalgebra.coe_add,
         cM_coe, sM_coe]
       ring
   map_smul' a x := by
     refine Prod.ext_iff.mpr ⟨?_, ?_⟩
     · apply Subtype.ext; ext t
       simp only [RingHom.id_apply, Prod.smul_fst, Prod.smul_snd, Submodule.coe_add,
-        ContinuousMap.add_apply, smul_apply_coe, smul_eq_mul, Subalgebra.coe_mul,
-        ContinuousMap.mul_apply, cM_coe, sM_coe]
+        add_apply, smul_apply_coe, smul_eq_mul, Subalgebra.coe_mul,
+        mul_apply, cM_coe, sM_coe]
       ring
     · apply Subtype.ext; ext t
       simp only [RingHom.id_apply, Prod.smul_fst, Prod.smul_snd, Submodule.coe_add,
-        Submodule.coe_neg, ContinuousMap.add_apply, ContinuousMap.neg_apply, smul_apply_coe,
-        smul_eq_mul, Subalgebra.coe_mul, ContinuousMap.mul_apply, cM_coe, sM_coe]
+        Submodule.coe_neg, add_apply, neg_apply, smul_apply_coe,
+        smul_eq_mul, Subalgebra.coe_mul, mul_apply, cM_coe, sM_coe]
       ring
 
 @[simp] lemma rotInv_apply (fg : antiperiodicSubmod × antiperiodicSubmod) :
@@ -454,14 +454,14 @@ lemma rotInv_rotFwd (pq : periodicSubalg × periodicSubalg) : rotInv (rotFwd pq)
   obtain ⟨p, q⟩ := pq
   refine Prod.ext_iff.mpr ⟨?_, ?_⟩
   · apply Subtype.ext; ext t
-    simp only [rotFwd_apply, rotInv_apply, Subalgebra.coe_sub, ContinuousMap.sub_apply,
-      antiMul_coe_apply, Submodule.coe_add, Submodule.coe_neg, ContinuousMap.add_apply,
-      ContinuousMap.neg_apply, smul_apply_coe, cM_coe, sM_coe, cosπ_apply, sinπ_apply]
+    simp only [rotFwd_apply, rotInv_apply, Subalgebra.coe_sub, sub_apply,
+      antiMul_coe_apply, Submodule.coe_add, Submodule.coe_neg, add_apply,
+      neg_apply, smul_apply_coe, cM_coe, sM_coe, cosπ_apply, sinπ_apply]
     linear_combination ((p : C(ℝ, ℝ)) t) * Real.sin_sq_add_cos_sq (Real.pi * t)
   · apply Subtype.ext; ext t
-    simp only [rotFwd_apply, rotInv_apply, Subalgebra.coe_add, ContinuousMap.add_apply,
-      antiMul_coe_apply, Submodule.coe_add, Submodule.coe_neg, ContinuousMap.add_apply,
-      ContinuousMap.neg_apply, smul_apply_coe, cM_coe, sM_coe, cosπ_apply, sinπ_apply]
+    simp only [rotFwd_apply, rotInv_apply, Subalgebra.coe_add, add_apply,
+      antiMul_coe_apply, Submodule.coe_add, Submodule.coe_neg, add_apply,
+      neg_apply, smul_apply_coe, cM_coe, sM_coe, cosπ_apply, sinπ_apply]
     linear_combination ((q : C(ℝ, ℝ)) t) * Real.sin_sq_add_cos_sq (Real.pi * t)
 
 /-- `rotFwd ∘ rotInv = id` on `M × M`: `cos² + sin² = 1`. -/
@@ -470,13 +470,13 @@ lemma rotFwd_rotInv (fg : antiperiodicSubmod × antiperiodicSubmod) : rotFwd (ro
   refine Prod.ext_iff.mpr ⟨?_, ?_⟩
   · apply Subtype.ext; ext t
     simp only [rotFwd_apply, rotInv_apply, Subalgebra.coe_sub, Subalgebra.coe_add,
-      ContinuousMap.sub_apply, ContinuousMap.add_apply, antiMul_coe_apply, Submodule.coe_add,
-      ContinuousMap.add_apply, smul_apply_coe, cM_coe, sM_coe, cosπ_apply, sinπ_apply]
+      sub_apply, add_apply, antiMul_coe_apply, Submodule.coe_add,
+      add_apply, smul_apply_coe, cM_coe, sM_coe, cosπ_apply, sinπ_apply]
     linear_combination ((f : C(ℝ, ℝ)) t) * Real.sin_sq_add_cos_sq (Real.pi * t)
   · apply Subtype.ext; ext t
     simp only [rotFwd_apply, rotInv_apply, Subalgebra.coe_sub, Subalgebra.coe_add,
-      ContinuousMap.sub_apply, ContinuousMap.add_apply, antiMul_coe_apply, Submodule.coe_add,
-      Submodule.coe_neg, ContinuousMap.neg_apply, smul_apply_coe, cM_coe, sM_coe,
+      sub_apply, add_apply, antiMul_coe_apply, Submodule.coe_add,
+      Submodule.coe_neg, neg_apply, smul_apply_coe, cM_coe, sM_coe,
       cosπ_apply, sinπ_apply]
     linear_combination ((g : C(ℝ, ℝ)) t) * Real.sin_sq_add_cos_sq (Real.pi * t)
 

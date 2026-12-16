@@ -127,7 +127,7 @@ theorem Etingof.symPowEmbedding_equivariant (ρ : Representation k G V) (n : ℕ
   have hy : y = Etingof.Example5_19_3_symmetricEquiv n x := by
     rw [hx, LinearEquiv.apply_symm_apply]
   simp only [LinearMap.comp_apply, symPowRep_apply, diagTensorPow_apply,
-    Etingof.symPowEmbedding, LinearEquiv.coe_coe, Submodule.subtype_apply]
+    Etingof.symPowEmbedding, LinearEquiv.coe_toLinearMap, Submodule.subtype_apply]
   -- reduce the symmetric side through equivariance of the iso
   rw [hy, LinearEquiv.symm_apply_apply,
     ← Etingof.Example5_19_3_symmetric_equivariant n (ρ g) x,
@@ -154,7 +154,7 @@ theorem Etingof.dual_eq_one_imp_eq_one {ρ : Representation ℂ G V} (hρ : Func
   have hfix : ρ g⁻¹ = ρ (1 : G) := by
     apply LinearMap.ext
     intro v
-    rw [map_one, Module.End.one_apply]
+    rw [map_one, one_apply_eq_self]
     -- `f (ρ g⁻¹ v) = f v` for all functionals `f`, hence `ρ g⁻¹ v = v`.
     have hsub : ∀ f : Module.Dual ℂ V, f (ρ g⁻¹ v - v) = 0 := by
       intro f
@@ -199,7 +199,7 @@ theorem Etingof.exists_trivialStabilizer_covector [Finite G]
   by_contra hg1
   refine hu (Set.mem_iUnion.mpr ⟨⟨g, hg1⟩, ?_⟩)
   simp only [hFix, SetLike.mem_coe, LinearMap.mem_ker, LinearMap.sub_apply,
-    Module.End.one_apply, sub_eq_zero]
+    one_apply_eq_self, sub_eq_zero]
   exact hgu
 
 end Covector

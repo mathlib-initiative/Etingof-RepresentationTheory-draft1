@@ -686,7 +686,7 @@ theorem isIntertwining_of_slEquiv_of_total_eq {lam mu : DominantWeight n} (hn : 
     (g : Matrix.GeneralLinearGroup (Fin n) k) (v : AlgIrrepGL n lam k) :
     f (algIrrepGLRepρ n lam k g v) = algIrrepGLRepρ n mu k g (f v) := by
   obtain ⟨s, h, rfl⟩ := specialLinearFactor hn g
-  rw [map_mul, Module.End.mul_apply, map_mul, Module.End.mul_apply,
+  rw [map_mul, mul_apply_eq_comp, map_mul, mul_apply_eq_comp,
     algIrrepGLRepρ_scalarGL, map_smul, algIrrepGLRepρ_scalarGL, htot]
   -- The scalar factors are now literally equal, and `hf` handles the `SL_N` factor.
   exact congrArg _ (hf h v)

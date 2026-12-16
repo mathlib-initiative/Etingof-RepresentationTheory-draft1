@@ -444,8 +444,8 @@ private lemma GL2.card_disc_zero_g01_ne (hp2 : p ≠ 2) (hn : n ≠ 0)
     have : (toMat c s d).det = (↑s : F) ^ 2 := by
       -- det = (s+d)(s-d) + c·(d²·c⁻¹) = s²-d²+d² = s²
       simp only [toMat, Matrix.det_fin_two]; simp
-      -- Goal: (↑s + d) * (↑s - d) - ↑c * -(d ^ 2 * (↑c)⁻¹) = ↑s ^ 2
-      rw [mul_neg, sub_neg_eq_add, cancel_inv _ _ hc_ne]; ring
+      -- Goal: (↑s + d) * (↑s - d) + ↑c * (d ^ 2 * (↑c)⁻¹) = ↑s ^ 2
+      rw [cancel_inv _ _ hc_ne]; ring
     rw [this]; exact pow_ne_zero 2 s.ne_zero
   let toGL : Fˣ × Fˣ × F → GL2' p n := fun ⟨c, s, d⟩ =>
     Matrix.GeneralLinearGroup.mkOfDetNeZero (toMat c s d) (toMat_det c s d)

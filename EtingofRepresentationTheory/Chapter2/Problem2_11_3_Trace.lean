@@ -255,15 +255,16 @@ theorem trace_symPowMap (h : IsTriangularizedBy A b lam) (n : ℕ) :
   simp_rw [hA]
   rw [MultilinearMap.map_sum]
   simp_rw [MultilinearMap.map_smul_univ]
-  rw [map_sum, Finsupp.finsetSum_apply]
-  simp_rw [map_smul, Finsupp.smul_apply, symPowBasis_repr_symTprod, smul_eq_mul]
+  rw [map_sum, sum_apply]
+  simp_rw [map_smul, smul_apply, symPowBasis_repr_symTprod, smul_eq_mul]
   -- only the tuple `g` itself survives
   rw [Finset.sum_eq_single g]
   · rw [Finsupp.single_eq_same, mul_one, hprod]
     exact Finset.prod_congr rfl fun i _ => h.diag (g i)
   · intro f _ hfg
     by_cases hfs : tupleSym f = tupleSym g
-    · rw [prod_toMatrix_eq_zero_of_ne h hfs hfg, zero_mul]
+    · simp only [RingHom.id_apply]
+      rw [prod_toMatrix_eq_zero_of_ne h hfs hfg, zero_mul]
     · rw [Finsupp.single_eq_of_ne' hfs, mul_zero]
   · exact fun hg => absurd (Finset.mem_univ g) hg
 

@@ -211,7 +211,8 @@ theorem rearrangeBidegree_naturality :
           | add y y' hy hy' =>
               simp only [tmul_add, QuotientAddGroup.mk_add, map_add, hy, hy']
           | tmul n₁ n₂ =>
-              simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, rearrangeBidegree_mk_tmul,
+              simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
+                  rearrangeBidegree_mk_tmul,
                 TensorProduct.map_tmul, tensorOverMapₖ_mk, restrictK_apply]
 
 end Naturality

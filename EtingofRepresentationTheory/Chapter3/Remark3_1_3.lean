@@ -118,21 +118,23 @@ theorem evalTensor_injective : Function.Injective (evalTensor k A X V) := by
   set n := Module.finrank k (X →ₗ[A] V) with hn
   set b : Module.Basis (Fin n) k (X →ₗ[A] V) := Module.finBasis k (X →ₗ[A] V) with hb
   -- the assembled A-linear map G : (Fin n →₀ X) → V, y ↦ ∑ⱼ bⱼ(yⱼ)
-  set G : (Fin n →₀ X) →ₗ[A] V := ∑ j, (b j).comp (Finsupp.lapply j) with hG_def
+  set G : (Fin n →₀ X) →ₗ[A] V :=
+    ∑ j, (b j).comp (FunLike.evalLinearMap A (Fin n →₀ X) j) with hG_def
   -- the basis-induced k-linear map F : (Fin n →₀ X) → Hom ⊗ X, single j x ↦ bⱼ ⊗ x
   set F : (Fin n →₀ X) →ₗ[k] (X →ₗ[A] V) ⊗[k] X :=
-    ∑ j, (TensorProduct.mk k (X →ₗ[A] V) X (b j)).comp (Finsupp.lapply j) with hF_def
+    ∑ j, (TensorProduct.mk k (X →ₗ[A] V) X (b j)).comp
+      (FunLike.evalLinearMap k (Fin n →₀ X) j) with hF_def
   have hFsingle : ∀ (j : Fin n) (x : X), F (Finsupp.single j x) = b j ⊗ₜ[k] x := by
     intro j x
     simp only [hF_def, LinearMap.coe_sum, Finset.sum_apply, LinearMap.comp_apply,
-      Finsupp.lapply_apply, TensorProduct.mk_apply]
+      FunLike.evalLinearMap_apply, TensorProduct.mk_apply]
     rw [Finset.sum_eq_single j
       (fun l _ hl => by rw [Finsupp.single_eq_of_ne hl, TensorProduct.tmul_zero])
       (fun h => absurd (Finset.mem_univ j) h), Finsupp.single_eq_same]
   have hGF : ∀ y : Fin n →₀ X, evalTensor k A X V (F y) = G y := by
     intro y
     simp only [hF_def, hG_def, LinearMap.coe_sum, Finset.sum_apply, map_sum,
-      LinearMap.comp_apply, Finsupp.lapply_apply, TensorProduct.mk_apply, evalTensor_tmul]
+      LinearMap.comp_apply, FunLike.evalLinearMap_apply, TensorProduct.mk_apply, evalTensor_tmul]
   have hFsurj : Function.Surjective F := by
     rw [← LinearMap.range_eq_top, eq_top_iff]
     rintro t -
@@ -156,7 +158,8 @@ theorem evalTensor_injective : Function.Injective (evalTensor k A X V) := by
       have : Nontrivial S := hSsimple.nontrivial
       have hincl_inj : Function.Injective S.subtype := S.subtype_injective
       -- some projection S → X is nonzero
-      have hex : ∃ j, ((Finsupp.lapply j).comp S.subtype : S →ₗ[A] X) ≠ 0 := by
+      have hex :
+          ∃ j, ((FunLike.evalLinearMap A (Fin n →₀ X) j).comp S.subtype : S →ₗ[A] X) ≠ 0 := by
         by_contra hall
         push Not at hall
         obtain ⟨s, hs⟩ := exists_ne (0 : S)
@@ -164,21 +167,22 @@ theorem evalTensor_injective : Function.Injective (evalTensor k A X V) := by
         apply hincl_inj
         rw [map_zero]
         ext j
-        have h2 : ((Finsupp.lapply j).comp S.subtype) s = 0 := by rw [hall j]; rfl
-        simpa [Finsupp.lapply_apply] using h2
+        have h2 : ((FunLike.evalLinearMap A (Fin n →₀ X) j).comp S.subtype) s = 0 := by
+          rw [hall j]; rfl
+        simpa [FunLike.evalLinearMap_apply] using h2
       obtain ⟨j₀, hj₀⟩ := hex
-      have hbij : Function.Bijective ((Finsupp.lapply j₀).comp S.subtype) :=
-        ((Finsupp.lapply j₀).comp S.subtype).bijective_of_ne_zero hj₀
+      have hbij : Function.Bijective ((FunLike.evalLinearMap A (Fin n →₀ X) j₀).comp S.subtype) :=
+        ((FunLike.evalLinearMap A (Fin n →₀ X) j₀).comp S.subtype).bijective_of_ne_zero hj₀
       set e : S ≃ₗ[A] X := LinearEquiv.ofBijective _ hbij with he
       -- component maps S → X are scalars
       have hc : ∀ l : Fin n, ∃ c : k, ∀ x : X,
           (S.subtype (e.symm x)) l = c • x := by
         intro l
         obtain ⟨c, hcl⟩ := Etingof.Corollary_2_3_10 (k := k)
-          (((Finsupp.lapply l).comp S.subtype).comp e.symm.toLinearMap)
+          (((FunLike.evalLinearMap A (Fin n →₀ X) l).comp S.subtype).comp e.symm.toLinearMap)
         refine ⟨c, fun x => ?_⟩
         have := hcl x
-        simpa [Finsupp.lapply_apply] using this
+        simpa [FunLike.evalLinearMap_apply] using this
       choose c hc using hc
       -- ∑ cₗ bₗ = 0
       have hsum0 : (∑ l, c l • b l) = 0 := by
@@ -188,7 +192,7 @@ theorem evalTensor_injective : Function.Injective (evalTensor k A X V) := by
           LinearMap.mem_ker.mp (hSle (Submodule.coe_mem (e.symm x)))
         have hGexp : G (S.subtype (e.symm x)) = ∑ l, b l ((S.subtype (e.symm x)) l) := by
           simp only [hG_def, LinearMap.coe_sum, Finset.sum_apply, LinearMap.comp_apply,
-            Finsupp.lapply_apply]
+            FunLike.evalLinearMap_apply]
         rw [hGz] at hGexp
         rw [Finset.sum_congr rfl (fun l _ => ?_), ← hGexp]
         rw [LinearMap.smul_apply, ← (b l).map_smul_of_tower (c l) x, hc l x]

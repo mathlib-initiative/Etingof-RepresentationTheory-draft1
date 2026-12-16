@@ -259,7 +259,7 @@ private theorem lie_rhoH_rhoE (d : ℕ) :
     ⁅rhoH d, rhoE d⁆ = (2 : ℂ) • rhoE d := by
   apply LinearMap.ext; intro v; funext k
   simp only [LieRing.of_associative_ring_bracket, LinearMap.sub_apply,
-    Module.End.mul_apply, LinearMap.smul_apply, Pi.sub_apply, Pi.smul_apply,
+    mul_apply_eq_comp, LinearMap.smul_apply, Pi.sub_apply, Pi.smul_apply,
     smul_eq_mul, rhoH, rhoE, LinearMap.coe_mk, AddHom.coe_mk]
   by_cases he : (k : ℕ) + 1 < d
   · simp only [he, dite_true]
@@ -271,7 +271,7 @@ private theorem lie_rhoH_rhoF (d : ℕ) :
     ⁅rhoH d, rhoF d⁆ = -((2 : ℂ) • rhoF d) := by
   apply LinearMap.ext; intro v; funext k
   simp only [LieRing.of_associative_ring_bracket, LinearMap.sub_apply,
-    Module.End.mul_apply, LinearMap.smul_apply, LinearMap.neg_apply,
+    mul_apply_eq_comp, LinearMap.smul_apply, LinearMap.neg_apply,
     Pi.sub_apply, Pi.smul_apply, Pi.neg_apply,
     smul_eq_mul, rhoH, rhoF, LinearMap.coe_mk, AddHom.coe_mk]
   by_cases hf : 0 < (k : ℕ)
@@ -286,7 +286,7 @@ private theorem lie_rhoE_rhoF (d : ℕ) :
     ⁅rhoE d, rhoF d⁆ = rhoH d := by
   apply LinearMap.ext; intro v; funext k
   simp only [LieRing.of_associative_ring_bracket, LinearMap.sub_apply,
-    Module.End.mul_apply, Pi.sub_apply,
+    mul_apply_eq_comp, Pi.sub_apply,
     rhoH, rhoE, rhoF, LinearMap.coe_mk, AddHom.coe_mk]
   have hfin_k : ∀ (h : (k : ℕ) < d), (⟨(k : ℕ), h⟩ : Fin d) = k :=
     fun _ => by ext; rfl
@@ -559,7 +559,7 @@ theorem irrep_isIrreducible (d : ℕ) [NeZero d] :
       · -- At most one nonzero component: w = w(k) • e_k
         have hcard := Finset.card_le_one.mp hn1
         have hne : (Finset.univ.filter (fun k => w k ≠ 0)).Nonempty := by
-          rw [Finset.nonempty_iff_ne_empty]; intro hempty
+          rw [← Finset.ne_empty_iff_nonempty]; intro hempty
           apply hw_ne; ext k
           by_contra hk
           have : k ∈ (∅ : Finset (Fin d)) :=
@@ -717,8 +717,8 @@ private theorem casimir_rhoEFH (d : ℕ) :
     rhoE d * rhoF d + rhoF d * rhoE d + (2⁻¹ : ℂ) • (rhoH d * rhoH d)
       = (((d : ℂ) - 1) * ((d : ℂ) + 1) / 2) • (1 : Module.End ℂ (Fin d → ℂ)) := by
   apply LinearMap.ext; intro v; funext k
-  simp only [LinearMap.add_apply, LinearMap.smul_apply, Module.End.mul_apply,
-    Pi.add_apply, Pi.smul_apply, smul_eq_mul, Module.End.one_apply,
+  simp only [LinearMap.add_apply, LinearMap.smul_apply, mul_apply_eq_comp,
+    Pi.add_apply, Pi.smul_apply, smul_eq_mul, one_apply_eq_self,
     rhoH, rhoE, rhoF, LinearMap.coe_mk, AddHom.coe_mk]
   have hfin_k : ∀ (h : (k : ℕ) < d), (⟨(k : ℕ), h⟩ : Fin d) = k :=
     fun _ => by ext; rfl

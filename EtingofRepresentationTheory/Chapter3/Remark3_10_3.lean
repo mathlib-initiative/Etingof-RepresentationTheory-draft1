@@ -138,26 +138,26 @@ private lemma partials_commute (i j : Fin 2) :
   apply LinearMap.ext
   intro p
   have hp := DFunLike.congr_fun hbracket p
-  simpa [pderivEnd, Derivation.commutator_apply, Module.End.mul_apply] using sub_eq_zero.mp hp
+  simpa [pderivEnd, Derivation.commutator_apply, mul_apply_eq_comp] using sub_eq_zero.mp hp
 
 private lemma partial_mulVar_self (i : Fin 2) :
     pderivEnd i * mulVar i = mulVar i * pderivEnd i + 1 := by
   apply LinearMap.ext
   intro p
-  simp [pderivEnd, mulVar, Module.End.mul_apply]
+  simp [pderivEnd, mulVar, mul_apply_eq_comp]
 
 private lemma partial_mulVar_of_ne {i j : Fin 2} (h : j ≠ i) :
     pderivEnd i * mulVar j = mulVar j * pderivEnd i := by
   apply LinearMap.ext
   intro p
-  simp [pderivEnd, mulVar, Module.End.mul_apply,
+  simp [pderivEnd, mulVar, mul_apply_eq_comp,
     MvPolynomial.pderiv_X_of_ne h]
 
 private lemma mulVars_commute (i j : Fin 2) :
     mulVar i * mulVar j = mulVar j * mulVar i := by
   apply LinearMap.ext
   intro p
-  simp [mulVar, Module.End.mul_apply]
+  simp [mulVar, mul_apply_eq_comp]
   ring
 
 /-- The first Weyl generator `x`, acting by multiplication by `x`. -/
@@ -201,7 +201,8 @@ theorem firstY_secondY_commute : Commute firstY secondY := by
   intro p
   have hp := LinearMap.congr_fun (partials_commute 0 1) p
   dsimp [firstY, secondY, pderivEnd, mulVar] at hp ⊢
-  simp only [map_add, Derivation.leibniz, pderiv_X_self, smul_eq_mul] at ⊢
+  simp only [mul_apply_eq_comp, LinearMap.add_apply, LinearMap.coe_mk, AddHom.coe_mk,
+    Derivation.coeFn_coe, map_add, Derivation.leibniz, pderiv_X_self, smul_eq_mul] at hp ⊢
   rw [hp]
   ring
 
@@ -315,22 +316,22 @@ theorem tensorModule_isSimpleModule :
   have hact (a : A) (q : WeylCounterexampleModule) : a • q = tensorRep a q := rfl
   have hX0 (q : WeylCounterexampleModule) (hq : q ∈ S) : X 0 * q ∈ S := by
     have := S.smul_mem ((Etingof.WeylAlgebra.x ℂ) ⊗ₜ[ℂ] (1 : Etingof.WeylAlgebra ℂ)) hq
-    simpa [hact, tensorRep_tmul, firstX, mulVar, Module.End.mul_apply] using this
+    simpa [hact, tensorRep_tmul, firstX, mulVar, mul_apply_eq_comp] using this
   have hX1 (q : WeylCounterexampleModule) (hq : q ∈ S) : X 1 * q ∈ S := by
     have := S.smul_mem ((1 : Etingof.WeylAlgebra ℂ) ⊗ₜ[ℂ] Etingof.WeylAlgebra.x ℂ) hq
-    simpa [hact, tensorRep_tmul, secondX, mulVar, Module.End.mul_apply] using this
+    simpa [hact, tensorRep_tmul, secondX, mulVar, mul_apply_eq_comp] using this
   have hD0 (q : WeylCounterexampleModule) (hq : q ∈ S) : pderiv 0 q ∈ S := by
     have := S.smul_mem
       (((Etingof.WeylAlgebra.y ℂ) ⊗ₜ[ℂ] (1 : Etingof.WeylAlgebra ℂ)) -
         ((1 : Etingof.WeylAlgebra ℂ) ⊗ₜ[ℂ] Etingof.WeylAlgebra.x ℂ)) hq
     simpa [sub_smul, hact, tensorRep_tmul, firstY, secondX, pderivEnd, mulVar,
-      Module.End.mul_apply] using this
+      mul_apply_eq_comp] using this
   have hD1 (q : WeylCounterexampleModule) (hq : q ∈ S) : pderiv 1 q ∈ S := by
     have := S.smul_mem
       (((1 : Etingof.WeylAlgebra ℂ) ⊗ₜ[ℂ] Etingof.WeylAlgebra.y ℂ) -
         ((Etingof.WeylAlgebra.x ℂ) ⊗ₜ[ℂ] (1 : Etingof.WeylAlgebra ℂ))) hq
     simpa [sub_smul, hact, tensorRep_tmul, secondY, firstX, pderivEnd, mulVar,
-      Module.End.mul_apply] using this
+      mul_apply_eq_comp] using this
   let e := Polynomial.Bivariate.equivMvPolynomial ℂ
   let q : ℂ[X][X] := e.symm p
   have hp_eq : e q = p := e.apply_symm_apply p
@@ -488,7 +489,7 @@ private lemma firstY_pow_one (j : ℕ) :
   induction j with
   | zero => simp
   | succ j ih =>
-      rw [pow_succ', Module.End.mul_apply, ih]
+      rw [pow_succ', mul_apply_eq_comp, ih]
       simp only [firstY, pderivEnd, Fin.isValue, mulVar, LinearMap.add_apply,
         Derivation.coeFn_coe, Derivation.leibniz_pow, pderiv_X, ne_eq, one_ne_zero,
         not_false_eq_true, Pi.single_eq_of_ne, smul_eq_mul, mul_zero, nsmul_zero,
@@ -499,11 +500,11 @@ private lemma firstY_pow_one (j : ℕ) :
     firstOrbit (Etingof.WeylAlgebra.monomial ℂ i j) = X 0 ^ i * X 1 ^ j := by
   change firstRep (Etingof.WeylAlgebra.monomial ℂ i j) 1 = _
   rw [Etingof.WeylAlgebra.monomial, map_mul, map_pow, map_pow,
-    Module.End.mul_apply, firstRep_x, firstRep_y, firstY_pow_one]
+    mul_apply_eq_comp, firstRep_x, firstRep_y, firstY_pow_one]
   induction i with
   | zero => simp
   | succ i ih =>
-      rw [pow_succ', Module.End.mul_apply, ih]
+      rw [pow_succ', mul_apply_eq_comp, ih]
       simp [firstX, mulVar]
       ring
 
@@ -531,7 +532,7 @@ private noncomputable def firstOrbitLinear :
   map_add' a b := by simp
   map_smul' a b := by
     change firstRep (a * b) 1 = firstRep a (firstRep b 1)
-    rw [map_mul, Module.End.mul_apply]
+    rw [map_mul, mul_apply_eq_comp]
 
 private theorem firstOrbitLinear_bijective : Function.Bijective firstOrbitLinear := by
   have h : Function.Bijective firstOrbit := by
@@ -636,7 +637,7 @@ theorem tensorModule_not_equiv_tensorProduct_of_simple_left
       map_smul' := fun a v => by
         change e ((a • v) ⊗ₜ[ℂ] w) = firstRep a (e (v ⊗ₜ[ℂ] w))
         have h := hequiv a 1 (v ⊗ₜ[ℂ] w)
-        simpa [TensorProduct.map_tmul, Algebra.lsmul_coe, Module.End.mul_apply] using h }
+        simpa [TensorProduct.map_tmul, Algebra.lsmul_coe, mul_apply_eq_comp] using h }
   have hf : Function.Injective f := by
     intro v v' hv
     have ht : v ⊗ₜ[ℂ] w = v' ⊗ₜ[ℂ] w := e.injective hv

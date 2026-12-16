@@ -347,7 +347,7 @@ theorem barCocycleEquivProblem3Cocycle_apply
   exact coeffEquiv1_apply k A W V _ a w
 
 /-- The Problem-3.9.1 coboundaries, regarded as an additive subgroup of its cocycles. -/
-abbrev problem3CoboundariesInCocycles (k A V W : Type u)
+noncomputable abbrev problem3CoboundariesInCocycles (k A V W : Type u)
     [Field k] [Ring A] [Algebra k A]
     [AddCommGroup V] [Module k V] [Module A V] [IsScalarTower k A V]
     [AddCommGroup W] [Module k W] [Module A W] [IsScalarTower k A W] :

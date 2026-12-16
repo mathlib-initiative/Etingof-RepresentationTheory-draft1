@@ -101,13 +101,13 @@ theorem TensorProduct.dualDistrib_not_surjective (k : Type u) [Field k] :
   intro hsurj
   -- The diagonal functional `Ψ (eᵢ ⊗ eⱼ) = δᵢⱼ`, built from the coordinate functionals.
   set D : (ℕ →₀ k) →ₗ[k] Module.Dual k (ℕ →₀ k) :=
-    Finsupp.linearCombination k (fun i => Finsupp.lapply i) with hD
+    Finsupp.linearCombination k (fun i => FunLike.evalLinearMap k (ℕ →₀ k) i) with hD
   set Ψ : Module.Dual k ((ℕ →₀ k) ⊗[k] (ℕ →₀ k)) := TensorProduct.lift D with hΨ
   obtain ⟨t, ht⟩ := hsurj Ψ
   -- The slot map of `t` has Noetherian range.
   have : IsNoetherian k ↥(LinearMap.range (diagCurry k t)) := hasNoetherianRange_diagCurry t
   -- Every coordinate functional lies in that range: `diagCurry k t (eᵢ) = eᵢ*`.
-  have hmem : ∀ i, (Finsupp.lapply i : Module.Dual k (ℕ →₀ k)) ∈
+  have hmem : ∀ i, (FunLike.evalLinearMap k (ℕ →₀ k) i : Module.Dual k (ℕ →₀ k)) ∈
       LinearMap.range (diagCurry k t) := by
     intro i
     refine ⟨Finsupp.single i 1, ?_⟩
@@ -115,19 +115,22 @@ theorem TensorProduct.dualDistrib_not_surjective (k : Type u) [Field k] :
     rw [diagCurry_apply_apply, ht, hΨ, TensorProduct.lift.tmul, hD,
       Finsupp.linearCombination_single, one_smul]
   -- The coordinate functionals are linearly independent.
-  have hli : LinearIndependent k (fun i : ℕ => (Finsupp.lapply i : Module.Dual k (ℕ →₀ k))) := by
+  have hli : LinearIndependent k
+      (fun i : ℕ => (FunLike.evalLinearMap k (ℕ →₀ k) i : Module.Dual k (ℕ →₀ k))) := by
     rw [linearIndependent_iff']
     intro s c hsum i hi
-    have h0 : (∑ j ∈ s, c j • Finsupp.lapply (R := k) (M := k) j) (Finsupp.single i 1) = 0 := by
+    have h0 :
+        (∑ j ∈ s, c j • FunLike.evalLinearMap k (ℕ →₀ k) j) (Finsupp.single i 1) = 0 := by
       rw [hsum]; simp
     simpa [Finsupp.single_apply, Finset.sum_ite_eq, hi] using h0
   -- Transport them into the (Noetherian) range submodule, where an infinite independent family
   -- cannot exist.
   set W := LinearMap.range (diagCurry k t)
-  set w : ℕ → W := fun i => ⟨Finsupp.lapply i, hmem i⟩ with hw
+  set w : ℕ → W := fun i => ⟨FunLike.evalLinearMap k (ℕ →₀ k) i, hmem i⟩ with hw
   have hwli : LinearIndependent k w := by
     apply LinearIndependent.of_comp W.subtype
-    change LinearIndependent k (fun i : ℕ => (Finsupp.lapply i : Module.Dual k (ℕ →₀ k)))
+    change LinearIndependent k
+      (fun i : ℕ => (FunLike.evalLinearMap k (ℕ →₀ k) i : Module.Dual k (ℕ →₀ k)))
     exact hli
   have : Finite ℕ := hwli.finite_of_isNoetherian
   exact not_finite ℕ

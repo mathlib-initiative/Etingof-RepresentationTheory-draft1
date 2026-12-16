@@ -41,14 +41,16 @@ theorem columns_span_iff_rows_linearIndependent
   constructor
   · intro hspan
     apply linearIndependent_iff_card_eq_finrank_span.mpr
-    rw [Set.finrank, ← M.rank_eq_finrank_span_row,
-      M.rank_eq_finrank_span_cols, hspan, finrank_top,
+    rw [Set.finrank, M.finrank_span_range_row,
+      ← M.finrank_span_range_col, hspan, finrank_top,
       Module.finrank_fintype_fun_eq_card]
   · intro hrows
     apply Submodule.eq_top_iff_finrank_eq.mpr
-    rw [← M.rank_eq_finrank_span_cols, hrows.rank_matrix,
+    rw [M.finrank_span_range_col, hrows.rank_matrix,
       Module.finrank_fintype_fun_eq_card]
 
+-- The project-wide `respectTransparency false` makes the `FaithfulSMul ℚ ℂ` search time out.
+set_option backward.isDefEq.respectTransparency true in
 /-- Full column span of an integral matrix is unchanged when the coefficient field
 is extended from `ℚ` to `ℂ`. -/
 theorem rational_columns_span_iff_complex_columns_span (M : Matrix ι κ ℤ) :

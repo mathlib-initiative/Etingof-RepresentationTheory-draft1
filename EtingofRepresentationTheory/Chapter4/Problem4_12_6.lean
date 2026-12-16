@@ -460,10 +460,10 @@ def permRep : Representation ℂ (Affine K) (K → ℂ) where
   toFun g := LinearMap.funLeft ℂ ℂ (act g⁻¹)
   map_one' := by
     refine LinearMap.ext fun f => ?_; funext x
-    simp only [LinearMap.funLeft_apply, inv_one, act_one, Module.End.one_apply]
+    simp only [LinearMap.funLeft_apply, inv_one, act_one, one_apply_eq_self]
   map_mul' a b := by
     refine LinearMap.ext fun f => ?_; funext x
-    simp only [Module.End.mul_apply, LinearMap.funLeft_apply, mul_inv_rev]
+    simp only [mul_apply_eq_comp, LinearMap.funLeft_apply, mul_inv_rev]
     rw [act_mul]
 
 @[simp] lemma permRep_apply (g : Affine K) (f : K → ℂ) (x : K) :
@@ -810,13 +810,13 @@ lemma mem_zeroSum_iff [Fintype K] (f : K → ℂ) : f ∈ zeroSum K ↔ sumLM K 
 lemma permRep_eq_toLin' [Fintype K] [DecidableEq K] (g : Affine K) :
     (permRep g) = (Equiv.Perm.permMatrix ℂ (actEquiv g⁻¹)).toLin' := by
   apply LinearMap.ext; intro f; funext x
-  rw [Matrix.toLin'_apply, Matrix.permMatrix_mulVec, permRep_apply]
+  rw [Matrix.toLin'_apply', Matrix.mulVecLin_apply, Matrix.permMatrix_mulVec, permRep_apply]
   rfl
 
 /-- **Permutation character.** The trace of `permRep g` is the number of fixed points of `g`. -/
 lemma trace_permRep [Fintype K] [DecidableEq K] (g : Affine K) :
     LinearMap.trace ℂ (K → ℂ) (permRep g) = (affineFixCard g : ℂ) := by
-  rw [permRep_eq_toLin', Matrix.trace_toLin'_eq, Matrix.trace_permutation, affineFixCard_eq_ncard]
+  rw [permRep_eq_toLin', Matrix.toLin'_apply', Matrix.trace_mulVecLin_eq, Matrix.trace_permutation, affineFixCard_eq_ncard]
 
 /-- **Character of `V`.** The character of the `(q-1)`-dimensional irreducible `V` at `g` is the
 number of fixed points of `g` on `K`, minus one:
@@ -1119,7 +1119,7 @@ def smulChar (χ : Affine K →* ℂˣ) {W : Type*} [AddCommGroup W] [Module ℂ
   map_one' := by simp
   map_mul' g h := by
     ext x
-    simp only [map_mul, Module.End.mul_apply, LinearMap.smul_apply,
+    simp only [map_mul, mul_apply_eq_comp, LinearMap.smul_apply,
       Units.val_mul, map_smul, smul_smul, mul_comm]
 
 @[simp] lemma smulChar_apply (χ : Affine K →* ℂˣ) {W : Type*} [AddCommGroup W] [Module ℂ W]
@@ -1157,7 +1157,7 @@ def tprodCharRepEquivSmulChar (χ : Affine K →* ℂˣ) {W : Type*} [AddCommGro
     (Representation.tprod (charRep χ) ρ).Equiv (smulChar χ ρ) :=
   Representation.Equiv.mk (TensorProduct.lid ℂ W) fun g => by
     refine TensorProduct.ext' fun c w => ?_
-    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap,
       Representation.tprod_apply, TensorProduct.map_tmul, TensorProduct.lid_tmul,
       charRep_apply, smulChar_apply, map_smul, smul_smul, smul_eq_mul]
     rw [mul_comm]
@@ -1647,11 +1647,11 @@ theorem exists_charRep_equiv_of_finrank_one
   have hc1 : c 1 = 1 := by
     have hσ1 : σ (1 : Affine K) = 1 := map_one σ
     rw [hcdef, hσ1]
-    simp only [Module.End.one_apply, LinearEquiv.apply_symm_apply]
+    simp only [one_apply_eq_self, LinearEquiv.apply_symm_apply]
   have hcmul : ∀ g h : Affine K, c (g * h) = c g * c h := by
     intro g h
     have hmul : σ (g * h) = σ g * σ h := map_mul σ g h
-    rw [hcdef, hmul, Module.End.mul_apply, hkey g (σ h (e.symm 1)), ← hcdef h]
+    rw [hcdef, hmul, mul_apply_eq_comp, hkey g (σ h (e.symm 1)), ← hcdef h]
   have hcne : ∀ g : Affine K, c g ≠ 0 := by
     intro g hg0
     have h1 : c g * c g⁻¹ = 1 := by rw [← hcmul, mul_inv_cancel, hc1]
@@ -1665,7 +1665,7 @@ theorem exists_charRep_equiv_of_finrank_one
   have hχval : ∀ g, ((χ g : ℂˣ) : ℂ) = c g := fun _ => rfl
   refine ⟨χ, ⟨Representation.Equiv.mk e (fun g => ?_)⟩⟩
   ext x
-  simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply]
+  simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply]
   rw [hkey g x]
   change c g * e x = ((χ g : ℂˣ) : ℂ) • (e x)
   rw [hχval, smul_eq_mul]

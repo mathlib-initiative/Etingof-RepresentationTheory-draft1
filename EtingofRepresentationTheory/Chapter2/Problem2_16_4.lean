@@ -98,7 +98,7 @@ theorem lie_rhoH_rhoE (d : ℕ) :
     ⁅rhoH k d, rhoE k d⁆ = (2 : k) • rhoE k d := by
   apply LinearMap.ext; intro v; funext k'
   simp only [LieRing.of_associative_ring_bracket, LinearMap.sub_apply,
-    Module.End.mul_apply, LinearMap.smul_apply, Pi.sub_apply, Pi.smul_apply,
+    mul_apply_eq_comp, LinearMap.smul_apply, Pi.sub_apply, Pi.smul_apply,
     smul_eq_mul, rhoH, rhoE, LinearMap.coe_mk, AddHom.coe_mk]
   by_cases he : (k' : ℕ) + 1 < d
   · simp only [he, dite_true]
@@ -110,7 +110,7 @@ theorem lie_rhoH_rhoF (d : ℕ) :
     ⁅rhoH k d, rhoF k d⁆ = -((2 : k) • rhoF k d) := by
   apply LinearMap.ext; intro v; funext k'
   simp only [LieRing.of_associative_ring_bracket, LinearMap.sub_apply,
-    Module.End.mul_apply, LinearMap.smul_apply, LinearMap.neg_apply,
+    mul_apply_eq_comp, LinearMap.smul_apply, LinearMap.neg_apply,
     Pi.sub_apply, Pi.smul_apply, Pi.neg_apply,
     smul_eq_mul, rhoH, rhoF, LinearMap.coe_mk, AddHom.coe_mk]
   by_cases hf : 0 < (k' : ℕ)
@@ -125,7 +125,7 @@ theorem lie_rhoE_rhoF (d : ℕ) :
     ⁅rhoE k d, rhoF k d⁆ = rhoH k d := by
   apply LinearMap.ext; intro v; funext k'
   simp only [LieRing.of_associative_ring_bracket, LinearMap.sub_apply,
-    Module.End.mul_apply, Pi.sub_apply,
+    mul_apply_eq_comp, Pi.sub_apply,
     rhoH, rhoE, rhoF, LinearMap.coe_mk, AddHom.coe_mk]
   have hfin_k : ∀ (h : (k' : ℕ) < d), (⟨(k' : ℕ), h⟩ : Fin d) = k' :=
     fun _ => by ext; rfl
@@ -354,7 +354,7 @@ theorem irrep_isIrreducible (p : ℕ) [CharP k p] (hp2 : 2 < p) (d : ℕ) [NeZer
       · -- At most one nonzero component: w = w(k) • e_k
         have hcard := Finset.card_le_one.mp hn1
         have hne : (Finset.univ.filter (fun k' => w k' ≠ 0)).Nonempty := by
-          rw [Finset.nonempty_iff_ne_empty]; intro hempty
+          rw [← Finset.ne_empty_iff_nonempty]; intro hempty
           apply hw_ne; ext k'
           by_contra hk
           have : k' ∈ (∅ : Finset (Fin d)) :=
@@ -868,7 +868,7 @@ theorem finrank_irreducible_le_char [IsAlgClosed k] (p : ℕ) [Fact p.Prime] [Ch
       rw [Ne, LinearMap.ker_eq_bot]
       intro hEinj
       have hEpinj : Function.Injective (E ^ p) := by
-        rw [Module.End.coe_pow]; exact hEinj.iterate p
+        rw [FunLike.coe_pow_eq_iterate]; exact hEinj.iterate p
       rw [hEnil] at hEpinj
       obtain ⟨a, b, hab⟩ := exists_pair_ne M
       exact hab (hEpinj (by simp))
@@ -879,7 +879,7 @@ theorem finrank_irreducible_le_char [IsAlgClosed k] (p : ℕ) [Fact p.Prime] [Ch
       have hEH : E * H = H * E - (2 : k) • E := by rw [hHE]; abel
       have hEHv : E (H v) = (E * H) v := rfl
       rw [hEHv, hEH]
-      simp only [LinearMap.sub_apply, LinearMap.smul_apply, Module.End.mul_apply, hv]
+      simp only [LinearMap.sub_apply, LinearMap.smul_apply, mul_apply_eq_comp, hv]
       simp
     -- Highest weight vector: an `H`-eigenvector inside `ker E`.
     have : Nontrivial (LinearMap.ker E) := (Submodule.nontrivial_iff_ne_bot).mpr hKne
@@ -903,13 +903,13 @@ theorem finrank_irreducible_le_char [IsAlgClosed k] (p : ℕ) [Fact p.Prime] [Ch
       refine fun w hw => span_closed_of_gens F _ ?_ hw
       rintro s ⟨i, rfl⟩
       have hFg : F (g (i : ℕ)) = g ((i : ℕ) + 1) := by
-        simp only [hgdef]; rw [← Module.End.mul_apply, ← pow_succ']
+        simp only [hgdef]; rw [← mul_apply_eq_comp, ← pow_succ']
       rw [hFg]
       by_cases hip : (i : ℕ) + 1 < p
       · exact hmemgen _ hip
       · have hip1 : (i : ℕ) + 1 = p := by omega
         have hval : g ((i : ℕ) + 1) = β • v0 := by
-          simp only [hgdef, hip1, hβ, LinearMap.smul_apply, Module.End.one_apply]
+          simp only [hgdef, hip1, hβ, LinearMap.smul_apply, one_apply_eq_self]
         rw [hval]
         exact W.smul_mem β (hg0 ▸ hmemgen 0 (by omega))
     have hgW : ∀ j, g j ∈ W := by
@@ -918,7 +918,7 @@ theorem finrank_irreducible_le_char [IsAlgClosed k] (p : ℕ) [Fact p.Prime] [Ch
       | zero => exact hg0 ▸ hmemgen 0 (by omega)
       | succ j ih =>
         have hFg : g (j + 1) = F (g j) := by
-          simp only [hgdef]; rw [← Module.End.mul_apply, ← pow_succ']
+          simp only [hgdef]; rw [← mul_apply_eq_comp, ← pow_succ']
         rw [hFg]; exact hFW _ ih
     -- `H`-closure.
     have hHW : ∀ w ∈ W, H w ∈ W := by
@@ -926,8 +926,8 @@ theorem finrank_irreducible_le_char [IsAlgClosed k] (p : ℕ) [Fact p.Prime] [Ch
       rintro s ⟨i, rfl⟩
       have hval : H (g (i : ℕ)) = lam • g (i : ℕ) - ((2 * (i : ℕ) : ℕ) : k) • g (i : ℕ) := by
         simp only [hgdef]
-        rw [← Module.End.mul_apply, hHFpow (i : ℕ)]
-        simp only [LinearMap.sub_apply, LinearMap.smul_apply, Module.End.mul_apply, hHv0, map_smul]
+        rw [← mul_apply_eq_comp, hHFpow (i : ℕ)]
+        simp only [LinearMap.sub_apply, LinearMap.smul_apply, mul_apply_eq_comp, hHv0, map_smul]
       rw [hval]
       exact W.sub_mem (W.smul_mem _ (hmemgen _ i.isLt)) (W.smul_mem _ (hmemgen _ i.isLt))
     -- `E`-closure.
@@ -942,9 +942,9 @@ theorem finrank_irreducible_le_char [IsAlgClosed k] (p : ℕ) [Fact p.Prime] [Ch
           have hEF' : E * F = F * E + H := by rw [← hEF]; abel
           have hstep : E (g (j + 1)) = F (E (g j)) + H (g j) := by
             have hFg : g (j + 1) = F (g j) := by
-              simp only [hgdef]; rw [← Module.End.mul_apply, ← pow_succ']
-            rw [hFg, ← Module.End.mul_apply, hEF']
-            simp only [LinearMap.add_apply, Module.End.mul_apply]
+              simp only [hgdef]; rw [← mul_apply_eq_comp, ← pow_succ']
+            rw [hFg, ← mul_apply_eq_comp, hEF']
+            simp only [LinearMap.add_apply, mul_apply_eq_comp]
           rw [hstep]
           exact W.add_mem (hFW _ ih) (hHW _ (hgW j))
       refine fun w hw => span_closed_of_gens E _ ?_ hw
@@ -962,12 +962,12 @@ theorem finrank_irreducible_le_char [IsAlgClosed k] (p : ℕ) [Fact p.Prime] [Ch
       have hEpinj : Function.Injective (E ^ p) := by
         rw [hα]
         intro a b hab
-        simp only [LinearMap.smul_apply, Module.End.one_apply] at hab
+        simp only [LinearMap.smul_apply, one_apply_eq_self] at hab
         exact smul_right_injective M hα0 hab
       intro a b hab
       apply hEpinj
       have hsplit : E ^ p = E ^ (p - 1) * E := by rw [← pow_succ]; congr 1; omega
-      rw [hsplit, Module.End.mul_apply, Module.End.mul_apply, hab]
+      rw [hsplit, mul_apply_eq_comp, mul_apply_eq_comp, hab]
     obtain ⟨lam, hlam⟩ := Module.End.exists_eigenvalue H
     -- `F·E` commutes with `H`, so preserves the `lam`-eigenspace of `H`.
     have hFEmaps : ∀ v ∈ H.eigenspace lam, (F * E) v ∈ H.eigenspace lam := by
@@ -1008,7 +1008,7 @@ theorem finrank_irreducible_le_char [IsAlgClosed k] (p : ℕ) [Fact p.Prime] [Ch
       rw [hEFv0, map_smul, map_smul]
       have hEp : E ((E ^ (p - 1)) v0) = α • v0 := by
         have hmul : E * E ^ (p - 1) = E ^ p := by rw [← pow_succ']; congr 1; omega
-        rw [← Module.End.mul_apply, hmul, hα, LinearMap.smul_apply, Module.End.one_apply]
+        rw [← mul_apply_eq_comp, hmul, hα, LinearMap.smul_apply, one_apply_eq_self]
       rw [hEp, smul_smul α⁻¹ α v0, inv_mul_cancel₀ hα0, one_smul]
     -- The `E`-orbit of `v0` spans `W`.
     set g : ℕ → M := fun j => (E ^ j) v0 with hgdef
@@ -1021,13 +1021,13 @@ theorem finrank_irreducible_le_char [IsAlgClosed k] (p : ℕ) [Fact p.Prime] [Ch
       refine fun w hw => span_closed_of_gens E _ ?_ hw
       rintro s ⟨i, rfl⟩
       have hEg : E (g (i : ℕ)) = g ((i : ℕ) + 1) := by
-        simp only [hgdef]; rw [← Module.End.mul_apply, ← pow_succ']
+        simp only [hgdef]; rw [← mul_apply_eq_comp, ← pow_succ']
       rw [hEg]
       by_cases hip : (i : ℕ) + 1 < p
       · exact hmemgen _ hip
       · have hip1 : (i : ℕ) + 1 = p := by omega
         have hval : g ((i : ℕ) + 1) = α • v0 := by
-          simp only [hgdef, hip1, hα, LinearMap.smul_apply, Module.End.one_apply]
+          simp only [hgdef, hip1, hα, LinearMap.smul_apply, one_apply_eq_self]
         rw [hval]
         exact W.smul_mem α (hg0 ▸ hmemgen 0 (by omega))
     have hgW : ∀ j, g j ∈ W := by
@@ -1036,7 +1036,7 @@ theorem finrank_irreducible_le_char [IsAlgClosed k] (p : ℕ) [Fact p.Prime] [Ch
       | zero => exact hg0 ▸ hmemgen 0 (by omega)
       | succ j ih =>
         have hEg : g (j + 1) = E (g j) := by
-          simp only [hgdef]; rw [← Module.End.mul_apply, ← pow_succ']
+          simp only [hgdef]; rw [← mul_apply_eq_comp, ← pow_succ']
         rw [hEg]; exact hEW _ ih
     -- `H`-closure.
     have hHW : ∀ w ∈ W, H w ∈ W := by
@@ -1044,8 +1044,8 @@ theorem finrank_irreducible_le_char [IsAlgClosed k] (p : ℕ) [Fact p.Prime] [Ch
       rintro s ⟨i, rfl⟩
       have hval : H (g (i : ℕ)) = lam • g (i : ℕ) + ((2 * (i : ℕ) : ℕ) : k) • g (i : ℕ) := by
         simp only [hgdef]
-        rw [← Module.End.mul_apply, hHEpow (i : ℕ)]
-        simp only [LinearMap.add_apply, LinearMap.smul_apply, Module.End.mul_apply, hHv0, map_smul]
+        rw [← mul_apply_eq_comp, hHEpow (i : ℕ)]
+        simp only [LinearMap.add_apply, LinearMap.smul_apply, mul_apply_eq_comp, hHv0, map_smul]
       rw [hval]
       exact W.add_mem (W.smul_mem _ (hmemgen _ i.isLt)) (W.smul_mem _ (hmemgen _ i.isLt))
     -- `F`-closure.
@@ -1062,9 +1062,9 @@ theorem finrank_irreducible_le_char [IsAlgClosed k] (p : ℕ) [Fact p.Prime] [Ch
           have hFE' : F * E = E * F - H := by rw [← hEF]; abel
           have hstep : F (g (j + 1)) = E (F (g j)) - H (g j) := by
             have hEg : g (j + 1) = E (g j) := by
-              simp only [hgdef]; rw [← Module.End.mul_apply, ← pow_succ']
-            rw [hEg, ← Module.End.mul_apply, hFE']
-            simp only [LinearMap.sub_apply, Module.End.mul_apply]
+              simp only [hgdef]; rw [← mul_apply_eq_comp, ← pow_succ']
+            rw [hEg, ← mul_apply_eq_comp, hFE']
+            simp only [LinearMap.sub_apply, mul_apply_eq_comp]
           rw [hstep]
           exact W.sub_mem (hEW _ ih) (hHW _ (hgW j))
       refine fun w hw => span_closed_of_gens F _ ?_ hw

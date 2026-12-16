@@ -50,7 +50,7 @@ private lemma aeval_mem {W : Submodule k M} (hW : ∀ x ∈ W, T x ∈ W) (q : k
     intro z hz; rw [map_add, LinearMap.add_apply]; exact W.add_mem (hp z hz) (hq z hz)
   | monomial n a ih =>
     intro z hz
-    rw [show C a * X ^ (n + 1) = (C a * X ^ n) * X by ring, map_mul, Module.End.mul_apply, aeval_X]
+    rw [show C a * X ^ (n + 1) = (C a * X ^ n) * X by ring, map_mul, mul_apply_eq_comp, aeval_X]
     exact ih (T z) (hW z hz)
 
 /-- **Diagonal operator ⟹ coordinate submodule.** If `T` acts diagonally on the basis `b` with

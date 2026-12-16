@@ -618,7 +618,7 @@ theorem support_of_sum_eq_two {Q : Type*} [Fintype Q] (d : Q → ℕ) (h2 : ∑ 
     rw [← hsum, Finset.card_eq_sum_ones]
     exact Finset.sum_le_sum fun v hv => Nat.one_le_iff_ne_zero.mpr ((hmemS v).mp hv)
   have hne : S.Nonempty := by
-    rw [Finset.nonempty_iff_ne_empty]
+    rw [← Finset.ne_empty_iff_nonempty]
     intro h
     rw [h, Finset.sum_empty] at hsum
     omega
@@ -933,7 +933,7 @@ theorem isIndecomposable_of_equiv {ρ σ : QuiverRepresentation k Q}
         ρ.mapLinear e x ∈ Submodule.comap (φ.equivAt b).toLinearMap (W b) := by
     intro W hW a b e x hx
     rw [Submodule.mem_comap] at hx ⊢
-    rw [LinearEquiv.coe_coe, φ.commutes e]
+    rw [LinearEquiv.coe_toLinearMap, φ.commutes e]
     exact hW e _ hx
   have hcompl' : ∀ v, IsCompl (Submodule.comap (φ.equivAt v).toLinearMap (W₁ v))
       (Submodule.comap (φ.equivAt v).toLinearMap (W₂ v)) := by

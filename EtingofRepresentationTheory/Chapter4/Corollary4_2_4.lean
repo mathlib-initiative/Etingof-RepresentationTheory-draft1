@@ -185,7 +185,7 @@ lemma biprod_of_nonzero_from_simple
     (S W : FDRep k G) [Simple S] (f : S ⟶ W) (hf : f ≠ 0) :
     ∃ (W' : FDRep k G), Nonempty (W ≅ S ⊞ W') := by
   -- f is mono since S is simple and f ≠ 0
-  have : Mono f := mono_of_nonzero_from_simple hf
+  have : Mono f := mono_of_ne_zero_from_simple hf
   -- S is Injective by Maschke's theorem, so f is a split mono
   have : NeZero (Nat.card G : k) := ⟨Nat.cast_ne_zero.mpr Nat.card_pos.ne'⟩
   have : Injective S := inferInstance

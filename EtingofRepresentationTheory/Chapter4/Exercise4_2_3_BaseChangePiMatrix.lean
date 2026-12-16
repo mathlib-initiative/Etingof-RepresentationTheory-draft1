@@ -42,18 +42,14 @@ noncomputable section
 variable (k K : Type u) [Field k] [Field K] [Algebra k K]
 
 /-- Upgrade a `k`-algebra equivalence that is also `K`-linear to a `K`-algebra equivalence.
-The ring-equivalence data is scalar-independent; only the `K`-scalar compatibility `commutes'`
+The ring-equivalence data is scalar-independent; only the `K`-scalar compatibility `map_smul'`
 requires the extra `K`-linearity hypothesis `h`. -/
 private def upgradeToK {X Y : Type u} [Semiring X] [Semiring Y]
     [Algebra k X] [Algebra k Y] [Algebra K X] [Algebra K Y]
     [IsScalarTower k K X] [IsScalarTower k K Y]
     (f : X ≃ₐ[k] Y) (h : ∀ (c : K) (x : X), f (c • x) = c • f x) : X ≃ₐ[K] Y :=
   { f with
-    commutes' := fun r => by
-      have hh := h r 1
-      rw [map_one] at hh
-      rw [Algebra.algebraMap_eq_smul_one, Algebra.algebraMap_eq_smul_one]
-      exact hh }
+    map_smul' := h }
 
 /-- Base change commutes with matrices: `K ⊗[k] Matrix n n D ≃ₐ[K] Matrix n n (K ⊗[k] D)`. -/
 private def matrixBaseChange (n : ℕ) (D : Type u) [Ring D] [Algebra k D] :

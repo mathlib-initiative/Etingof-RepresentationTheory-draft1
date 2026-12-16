@@ -195,8 +195,28 @@ private def projImage (n : ℕ) (D : IrrepDecomp ℂ (G' n)) (j₀ : Fin D.n)
     exact ⟨a * l, L.smul_mem a hl, by
       rw [map_mul, ha, he, smul_eq_mul]⟩
 
-set_option maxHeartbeats 12800000 in
--- The nested pullback submodule construction elaborates slowly with opaque `MonoidAlgebra`.
+/-- The pullback to `L` of a submodule `N` of the block matrix algebra. -/
+private def blockPullback (n : ℕ) (D : IrrepDecomp ℂ (G' n)) (j₀ : Fin D.n)
+    (L : Submodule (A' n) (A' n))
+    (N : Submodule (Matrix (Fin (D.d j₀)) (Fin (D.d j₀)) ℂ)
+      (Matrix (Fin (D.d j₀)) (Fin (D.d j₀)) ℂ)) :
+    Submodule (A' n) L where
+  carrier := {l : L | D.projRingHom j₀ ↑l ∈ N}
+  zero_mem' := by simp [N.zero_mem]
+  add_mem' := fun {a b} ha hb => by
+    change D.projRingHom j₀ (↑a + ↑b) ∈ N
+    rw [map_add]; exact N.add_mem ha hb
+  smul_mem' := fun c {l} hl => by
+    change D.projRingHom j₀ ↑(c • l) ∈ N
+    rw [Submodule.coe_smul, smul_eq_mul, map_mul]; exact N.smul_mem _ hl
+
+private lemma mem_blockPullback (n : ℕ) (D : IrrepDecomp ℂ (G' n)) (j₀ : Fin D.n)
+    (L : Submodule (A' n) (A' n))
+    (N : Submodule (Matrix (Fin (D.d j₀)) (Fin (D.d j₀)) ℂ)
+      (Matrix (Fin (D.d j₀)) (Fin (D.d j₀)) ℂ)) {l : L} :
+    l ∈ blockPullback n D j₀ L N ↔ D.projRingHom j₀ ↑l ∈ N :=
+  Iff.rfl
+
 /-- The projImage of a simple left ideal (in the correct block) is simple as a Matj-module. -/
 private lemma projImage_isSimple (n : ℕ) (D : IrrepDecomp ℂ (G' n)) (j₀ : Fin D.n)
     (L : Submodule (A' n) (A' n)) [IsSimpleModule (A' n) L]
@@ -219,15 +239,8 @@ private lemma projImage_isSimple (n : ℕ) (D : IrrepDecomp ℂ (G' n)) (j₀ : 
     by_contra hN_ne_bot
     have hN_le := le_of_lt hN
     -- Pullback: {l ∈ L | proj(l) ∈ N}
-    set N' : Submodule (A' n) L :=
-      { carrier := {l : L | D.projRingHom j₀ ↑l ∈ N}
-        zero_mem' := by simp [N.zero_mem]
-        add_mem' := fun {a b} ha hb => by
-          change D.projRingHom j₀ (↑a + ↑b) ∈ N
-          rw [map_add]; exact N.add_mem ha hb
-        smul_mem' := fun c {l} hl => by
-          change D.projRingHom j₀ (c * ↑l) ∈ N
-          rw [map_mul]; exact N.smul_mem _ hl } with N'_def
+    obtain ⟨N', N'_def⟩ : ∃ N' : Submodule (A' n) L, N' = blockPullback n D j₀ L N :=
+      ⟨_, rfl⟩
     -- N' ≠ ⊤ since N < projImage
     have hN'_ne_top : N' ≠ ⊤ := by
       intro h_eq
@@ -236,9 +249,7 @@ private lemma projImage_isSimple (n : ℕ) (D : IrrepDecomp ℂ (G' n)) (j₀ : 
       intro m hm
       obtain ⟨l, hl, he⟩ := hm
       have : (⟨l, hl⟩ : L) ∈ N' := h_eq ▸ Submodule.mem_top
-      rw [N'_def] at this
-      simp only [Submodule.mem_mk, AddSubmonoid.mem_mk,
-        AddSubsemigroup.mem_mk, Set.mem_ofPred_eq] at this
+      rw [N'_def, mem_blockPullback] at this
       rw [← he]; exact this
     have hN'_bot :=
       (IsSimpleOrder.eq_bot_or_eq_top N').resolve_right hN'_ne_top
@@ -248,9 +259,7 @@ private lemma projImage_isSimple (n : ℕ) (D : IrrepDecomp ℂ (G' n)) (j₀ : 
     have hm_pi := hN_le hmN
     obtain ⟨l, hl, he⟩ := hm_pi
     have : (⟨l, hl⟩ : L) ∈ N' := by
-      rw [N'_def]
-      simp only [Submodule.mem_mk, AddSubmonoid.mem_mk,
-        AddSubsemigroup.mem_mk, Set.mem_ofPred_eq]
+      rw [N'_def, mem_blockPullback]
       rw [he]; exact hmN
     rw [hN'_bot] at this
     rw [Submodule.mem_bot] at this

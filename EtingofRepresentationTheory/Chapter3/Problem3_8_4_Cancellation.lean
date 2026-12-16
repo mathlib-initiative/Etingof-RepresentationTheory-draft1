@@ -518,9 +518,9 @@ private theorem summand_of_index_embedding {A V W : Type*} [Ring A]
     -- `ιS (lof i₀ x) = lof (φ i₀) (θ i₀ x)`
     have hι : ιS (DirectSum.lof A (Fin p) (fun i => (DV i)) i₀ x)
         = DirectSum.lof A (Fin q) (fun j => (DW j)) (φ i₀) (θ i₀ x) := by
-      simp only [ιS, DirectSum.toModule_lof, LinearMap.comp_apply, LinearEquiv.coe_coe]
+      simp only [ιS, DirectSum.toModule_lof, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
     rw [hι]
-    simp only [πS, LinearMap.sum_apply, LinearMap.comp_apply, LinearEquiv.coe_coe]
+    simp only [πS, LinearMap.sum_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
     rw [Finset.sum_eq_single i₀]
     · rw [DirectSum.component.lof_self]
       simp only [LinearEquiv.symm_apply_apply]
@@ -532,7 +532,7 @@ private theorem summand_of_index_embedding {A V W : Type*} [Ring A]
       (eV.symm : (⨁ i, (DV i)) →ₗ[A] V).comp (πS.comp (eW.symm : W →ₗ[A] (⨁ j, (DW j)))), ?_⟩
   apply LinearMap.ext
   intro v
-  simp only [LinearMap.comp_apply, LinearMap.id_coe, id_eq, LinearEquiv.coe_coe]
+  simp only [LinearMap.comp_apply, LinearMap.id_coe, id_eq, LinearEquiv.coe_toLinearMap]
   rw [eW.symm_apply_apply]
   have he : πS (ιS (eV v)) = eV v := LinearMap.congr_fun hsplit (eV v)
   rw [he, eV.symm_apply_apply]
@@ -570,7 +570,7 @@ theorem directSummand_pow_cancel (k A V W : Type*) [Field k] [Ring A] [Algebra k
     apply Subtype.ext
     have hpv : pmap (x : Fin n → W) = v := by rw [← hv]; exact LinearMap.congr_fun hpi v
     have hfx : f0 (x : Fin n → W) = iRange v := by
-      simp only [f0, LinearMap.comp_apply, LinearEquiv.coe_coe, hpv]
+      simp only [f0, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, hpv]
     rw [hfx]
     change (imap v : Fin n → W) = (x : Fin n → W)
     exact hv

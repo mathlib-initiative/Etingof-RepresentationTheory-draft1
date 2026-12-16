@@ -230,7 +230,7 @@ lemma weightLine_restrictScalars (b : Fin n → ℂ) (w : U)
     (hb : ∀ i, (X i : polyAlg n) • w = b i • w) :
     (Submodule.span (polyAlg n) {w}).restrictScalars ℂ = Submodule.span ℂ {w} := by
   apply le_antisymm
-  · rw [IsConcreteLE.le_iff]
+  · rw [le_iff_mem_imp_mem]
     intro x hx
     rw [Submodule.restrictScalars_mem, Submodule.mem_span_singleton] at hx
     obtain ⟨p, rfl⟩ := hx

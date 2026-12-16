@@ -203,8 +203,7 @@ noncomputable def expDerivAut (t : ℝ) : A ≃ₐ[ℝ] A where
     simpa using h
   map_mul' a b := expDeriv_map_mul D hD t a b
   map_add' a b := map_add (exp (t • D)) a b
-  commutes' r := by
-    rw [Algebra.algebraMap_eq_smul_one, map_smul, expDeriv_map_one D hD t]
+  map_smul' r a := map_smul (exp (t • D)) r a
 
 @[simp] theorem expDerivAut_apply (t : ℝ) (a : A) : expDerivAut D hD t a = exp (t • D) a := rfl
 

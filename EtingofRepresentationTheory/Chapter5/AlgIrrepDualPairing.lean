@@ -69,7 +69,7 @@ theorem ker_eq_bot_of_invariant_of_simple
     ext w
     simp only [LinearMap.zero_apply]
     have hgg : ρW g (ρW g⁻¹ w) = w := by
-      rw [← Module.End.mul_apply, ← map_mul, mul_inv_cancel, map_one, Module.End.one_apply]
+      rw [← mul_apply_eq_comp, ← map_mul, mul_inv_cancel, map_one, one_apply_eq_self]
     have h1 : B (ρV g x) w = B (ρV g x) (ρW g (ρW g⁻¹ w)) := by rw [hgg]
     rw [h1, hinv g x (ρW g⁻¹ w), hx]
     simp

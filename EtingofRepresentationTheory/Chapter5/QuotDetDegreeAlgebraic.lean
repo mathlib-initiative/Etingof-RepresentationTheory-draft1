@@ -229,9 +229,9 @@ theorem polyRightDegreeFDRep_isAlgebraic (k : Type*) [Field k] (N d : ℕ) :
       rw [map_sum]
       exact Finset.sum_congr rfl fun s _ => by rw [map_smul, hbv s]
     rw [hexp, MvPolynomial.coeff_sum]
-    simp only [MvPolynomial.coeff_smul, smul_eq_mul, MvPolynomial.coeff_monomial]
+    simp only [AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul, MvPolynomial.coeff_monomial]
     rw [Finset.sum_eq_single a
-      (fun s _ hsa => by rw [ite_eq_right (fun h => hsa (Subtype.ext h)), mul_zero])
+      (fun s _ hsa => by rw [ite_eq_right (fun h => hsa (Subtype.ext h.symm)), mul_zero])
       (fun ha => absurd (Finset.mem_univ a) ha)]
     rw [ite_eq_left rfl, mul_one]
   -- conclude: the matrix coefficients are `rightTransPoly`

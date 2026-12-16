@@ -76,7 +76,7 @@ abelian it kills the commutator subgroup, which equals `ker det`. -/
 theorem det_ker_le_ker (hn : 0 < n) (hq : 2 < Nat.card (GaloisField p n))
     (ρ : G p n →* ℂˣ) : (detHom p n).ker ≤ ρ.ker := by
   rw [det_ker_eq_commutator p n hn hq]
-  exact Abelianization.commutator_subset_ker ρ
+  exact Group.Abelianization.commutator_le_ker ρ
 
 /-- **Classification of 1-dimensional representations of `GL₂(𝔽_q)`** (Etingof,
 Discussion 5.25). The map `ξ ↦ ξ ∘ det` is a bijection from characters of `𝔽_q^×`

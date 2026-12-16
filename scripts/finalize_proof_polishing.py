@@ -59,8 +59,13 @@ def category(message: str) -> str:
         and ("does nothing" in message or "should be replaced with `;` or be removed" in message)
     ):
         return "no_op_tactic"
-    if "tactic is never executed" in message:
+    if "tactic is never executed" in message or (
+        message.startswith("Unused tactic linter:") and "is never executed" in message
+    ):
         return "unreachable_tactic"
+    if message.startswith("Unused tactic linter:"):
+        # Lean v4.37 wording: "... does not change the goal", "... can be removed".
+        return "no_op_tactic"
     if "try 'simp' instead of 'simpa'" in message:
         return "unnecessary_simpa"
     if "`refine'` tactic is discouraged" in message:
@@ -102,7 +107,11 @@ def category(message: str) -> str:
         return "unused_variable"
     if "did not consume the patterns" in message:
         return "unused_pattern"
-    if "missing space in the source" in message or "do not place empty lines within commands" in message:
+    if (
+        "missing space in the source" in message
+        or "do not place empty lines within commands" in message
+        or message.startswith("Code element could be more specific")
+    ):
         return "source_formatting"
     if "universes" in message and "only occur together" in message:
         return "universe_style"

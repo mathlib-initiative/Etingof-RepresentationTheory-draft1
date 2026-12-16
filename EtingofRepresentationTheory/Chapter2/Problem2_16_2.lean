@@ -224,7 +224,7 @@ theorem lieEquiv_toEnd_pow {M N : Type*} [AddCommGroup M] [Module k M] [LieRingM
   induction n generalizing m with
   | zero => simp
   | succ j ih =>
-    rw [pow_succ, pow_succ, Module.End.mul_apply, Module.End.mul_apply, ih,
+    rw [pow_succ, pow_succ, mul_apply_eq_comp, mul_apply_eq_comp, ih,
       LieModule.toEnd_apply_apply, LieModule.toEnd_apply_apply]
     exact congrArg _ (LieModuleHom.map_lie φ.toLieModuleHom Z m)
 
@@ -612,7 +612,7 @@ theorem bracket_famDiag_famShift (a : k) (γ : kˣ) :
     ⁅famDiag k p a, famShift k p γ⁆ = famShift k p γ := by
   refine LinearMap.ext fun v => funext fun i => ?_
   have h : lam k p i - lam k p (i - 1) = 1 := by rw [← map_sub, sub_sub_cancel, map_one]
-  simp only [Ring.lie_def, LinearMap.sub_apply, Module.End.mul_apply, Pi.sub_apply,
+  simp only [Ring.lie_def, LinearMap.sub_apply, mul_apply_eq_comp, Pi.sub_apply,
     famDiag_apply, famShift_apply]
   linear_combination ((γ : k) * v (i - 1)) * h
 
@@ -943,7 +943,7 @@ theorem shiftOp_pow_apply (n : ℕ) : ∀ (v : ZMod p → k) (i : ZMod p),
   | zero => intro v i; simp
   | succ m ih =>
     intro v i
-    rw [pow_succ, Module.End.mul_apply, ih, shiftOp_apply]
+    rw [pow_succ, mul_apply_eq_comp, ih, shiftOp_apply]
     congr 1
     push_cast
     ring
@@ -952,7 +952,7 @@ omit [CharP k p] in
 /-- The cyclic shift has order dividing `p`. -/
 theorem shiftOp_pow_char : shiftOp k p ^ p = 1 := by
   refine LinearMap.ext fun v => funext fun i => ?_
-  rw [shiftOp_pow_apply, ZMod.natCast_self, sub_zero, Module.End.one_apply]
+  rw [shiftOp_pow_apply, ZMod.natCast_self, sub_zero, one_apply_eq_self]
 
 omit [CharP k p] in
 /-- The `p`-th power of the `Y`-operator of `V(γ, a)` is the scalar `γᵖ`. -/
@@ -967,7 +967,7 @@ theorem toEnd_Y_pow_apply (γ : kˣ) (a : k) (n : ℕ) : ∀ v : Fam k p γ a,
   | zero => intro v; simp
   | succ m ih =>
     intro v
-    rw [pow_succ, pow_succ, Module.End.mul_apply, Module.End.mul_apply,
+    rw [pow_succ, pow_succ, mul_apply_eq_comp, mul_apply_eq_comp,
       LieModule.toEnd_apply_apply, fam_lie_Y]
     exact ih _
 
@@ -1196,7 +1196,7 @@ theorem exists_iso_fam_of_lie_Y_ne_zero [IsAlgClosed k] (M : Type*) [AddCommGrou
     | zero => intro x y h; simpa using h
     | succ j ih =>
       intro x y h
-      rw [pow_succ, Module.End.mul_apply, Module.End.mul_apply] at h
+      rw [pow_succ, mul_apply_eq_comp, mul_apply_eq_comp] at h
       exact hBinj (ih h)
   -- the commutation `A Bⁿ = Bⁿ (A + n)`
   have hApow : ∀ (n : ℕ) (m : M), A ((B ^ n) m) = (B ^ n) (A m) + (n : k) • (B ^ n) m := by
@@ -1205,7 +1205,7 @@ theorem exists_iso_fam_of_lie_Y_ne_zero [IsAlgClosed k] (M : Type*) [AddCommGrou
     | zero => intro m; simp
     | succ j ih =>
       intro m
-      simp only [pow_succ, Module.End.mul_apply]
+      simp only [pow_succ, mul_apply_eq_comp]
       rw [ih (B m), hrel m, map_add, Nat.cast_succ]
       module
   -- `Bᵖ` commutes with everything, hence is a scalar
@@ -1218,7 +1218,7 @@ theorem exists_iso_fam_of_lie_Y_ne_zero [IsAlgClosed k] (M : Type*) [AddCommGrou
       rw [hApow p x, CharP.cast_eq_zero k p, zero_smul, add_zero]
     have hBcomm : ∀ x : M, (B ^ p) (B x) = B ((B ^ p) x) := by
       intro x
-      rw [← Module.End.mul_apply, ← Module.End.mul_apply, ← pow_succ, ← pow_succ']
+      rw [← mul_apply_eq_comp, ← mul_apply_eq_comp, ← pow_succ, ← pow_succ']
     have hX : ∀ x ∈ Module.End.eigenspace (B ^ p) β,
         ⁅X k, x⁆ ∈ Module.End.eigenspace (B ^ p) β := by
       intro x hx
@@ -1258,7 +1258,7 @@ theorem exists_iso_fam_of_lie_Y_ne_zero [IsAlgClosed k] (M : Type*) [AddCommGrou
     intro n
     have hcc : c * c⁻¹ ^ (n + 1) = c⁻¹ ^ n := by
       rw [pow_succ', ← mul_assoc, mul_inv_cancel₀ hc0, one_mul]
-    rw [htdef n, htdef (n + 1), map_smul, smul_smul, hcc, ← Module.End.mul_apply, ← pow_succ']
+    rw [htdef n, htdef (n + 1), map_smul, smul_smul, hcc, ← mul_apply_eq_comp, ← pow_succ']
   have ht0 : ∀ n : ℕ, t n ≠ 0 := by
     intro n h
     rw [htdef n] at h
@@ -1268,7 +1268,7 @@ theorem exists_iso_fam_of_lie_Y_ne_zero [IsAlgClosed k] (M : Type*) [AddCommGrou
   have htper : ∀ n : ℕ, t (n + p) = t n := by
     intro n
     have h1 : (B ^ (n + p)) v = β • (B ^ n) v := by
-      rw [pow_add, Module.End.mul_apply, hβ v, map_smul]
+      rw [pow_add, mul_apply_eq_comp, hβ v, map_smul]
     have hpinv : c⁻¹ ^ p * c ^ p = 1 := by
       rw [← mul_pow, inv_mul_cancel₀ hc0, one_pow]
     have hscal : c⁻¹ ^ (n + p) * β = c⁻¹ ^ n := by

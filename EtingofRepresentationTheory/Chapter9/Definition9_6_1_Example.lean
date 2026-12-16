@@ -120,7 +120,7 @@ theorem fgModuleCat_end_algEquiv_of_simple (X : FGModuleCat.{u} A) (hX : Simple 
   have := hX
   have : FiniteDimensional k (X ⟶ X) := fgModuleCat_hom_finiteDimensional k A X X
   have : Nontrivial (End X) :=
-    nontrivial_of_ne (1 : End X) 0 fun h => id_nonzero X (congrArg End.asHom h)
+    nontrivial_of_ne (1 : End X) 0 fun h => id_ne_zero X (congrArg End.asHom h)
   have hsurj : Function.Surjective (algebraMap k (End X)) := by
     intro f
     obtain ⟨c, hc⟩ := endomorphism_simple_eq_smul_id k f.asHom

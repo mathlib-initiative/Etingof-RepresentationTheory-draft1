@@ -41,7 +41,7 @@ private lemma monoidAlgebra_fintype_sum_apply {ι R G : Type*} [Fintype ι] [Sem
     (f : ι → MonoidAlgebra R G) (a : G) :
     (∑ i, f i) a = ∑ i, f i a := by
   classical
-  simpa only [Finsupp.finsetSum_apply] using
+  simpa only [sum_apply] using
     Finsupp.ext_iff.mp (MonoidAlgebra.coeff_sum Finset.univ f) a
 
 instance neZero_card_perm (n : ℕ) : NeZero (Nat.card (G' n) : ℂ) :=

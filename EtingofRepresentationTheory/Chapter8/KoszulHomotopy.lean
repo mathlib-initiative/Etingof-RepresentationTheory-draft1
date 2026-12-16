@@ -68,10 +68,10 @@ theorem sub_single_add_single {α : κ →₀ ℕ} {a : κ} (h : 1 ≤ α a) :
     α - Finsupp.single a 1 + Finsupp.single a 1 = α := by
   ext x
   rcases eq_or_ne a x with rfl | hne
-  · simp only [Finsupp.add_apply, Finsupp.tsub_apply, Finsupp.single_eq_same]
+  · simp only [add_apply, Finsupp.tsub_apply, Finsupp.single_eq_same]
     omega
   · have h0 : (Finsupp.single a (1 : ℕ)) x = 0 := Finsupp.single_eq_of_ne hne.symm
-    simp only [Finsupp.add_apply, Finsupp.tsub_apply]
+    simp only [add_apply, Finsupp.tsub_apply]
     omega
 
 /-- Putting one copy of `xₐ` back after removing one copy of `x_p` is the same as doing it the
@@ -82,28 +82,28 @@ theorem sub_single_add_single_comm {α : κ →₀ ℕ} {p a : κ} (h : 1 ≤ α
   ext x
   rcases eq_or_ne p x with rfl | hne
   · rcases eq_or_ne a p with rfl | hne'
-    · simp only [Finsupp.add_apply, Finsupp.tsub_apply, Finsupp.single_eq_same]
+    · simp only [add_apply, Finsupp.tsub_apply, Finsupp.single_eq_same]
       omega
     · have h0 : (Finsupp.single a (1 : ℕ)) p = 0 := Finsupp.single_eq_of_ne hne'.symm
-      simp only [Finsupp.add_apply, Finsupp.tsub_apply, Finsupp.single_eq_same]
+      simp only [add_apply, Finsupp.tsub_apply, Finsupp.single_eq_same]
       omega
   · have h0 : (Finsupp.single p (1 : ℕ)) x = 0 := Finsupp.single_eq_of_ne hne.symm
-    simp only [Finsupp.add_apply, Finsupp.tsub_apply]
+    simp only [add_apply, Finsupp.tsub_apply]
     omega
 
 /-- Adding one copy of `xₐ` and then removing it again is the identity. -/
 theorem add_single_sub_single {α : κ →₀ ℕ} {a : κ} :
     α + Finsupp.single a 1 - Finsupp.single a 1 = α := by
   ext x
-  simp only [Finsupp.add_apply, Finsupp.tsub_apply]
+  simp only [add_apply, Finsupp.tsub_apply]
   omega
 
 /-- The support of `α + eₐ` is `insert a (supp α)`. -/
 theorem mem_support_add_single {α : κ →₀ ℕ} {a m : κ} :
     m ∈ (α + Finsupp.single a 1).support ↔ m = a ∨ m ∈ α.support := by
   rcases eq_or_ne m a with rfl | hne
-  · simp [Finsupp.mem_support_iff, Finsupp.add_apply]
-  · simp [Finsupp.mem_support_iff, Finsupp.add_apply, hne]
+  · simp [Finsupp.mem_support_iff]
+  · simp [Finsupp.mem_support_iff, hne]
 
 end Exponent
 

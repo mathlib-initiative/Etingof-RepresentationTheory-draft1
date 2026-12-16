@@ -74,7 +74,7 @@ lemma ker_averageMap : LinearMap.ker (averageMap σ) = Coinvariants.ker σ := by
       congr 1
       rw [← Equiv.sum_comp (Equiv.mulRight g) (fun h => σ h x)]
       refine Finset.sum_congr rfl (fun h _ => ?_)
-      simp only [Equiv.coe_mulRight, map_mul, Module.End.mul_apply]
+      simp only [Equiv.coe_mulRight, map_mul, mul_apply_eq_comp]
     rw [key, sub_self]
 
 omit [Invertible (Fintype.card Γ : k)] [Fintype Γ] [Module.Finite k W] in
@@ -165,7 +165,7 @@ lemma trace_lmapDomain {k : Type*} [Field k] {ι : Type*} [Fintype ι] [Decidabl
   rw [LinearMap.trace_eq_matrix_trace k Finsupp.basisSingleOne, Matrix.trace]
   refine Finset.sum_congr rfl fun x _ => ?_
   rw [Matrix.diag_apply, LinearMap.toMatrix_apply, Finsupp.coe_basisSingleOne]
-  simp [Finsupp.lmapDomain_apply, Finsupp.mapDomain_single, Finsupp.single_apply]
+  simp [Finsupp.lmapDomain_apply, Finsupp.mapDomain_single, Finsupp.single_apply, eq_comm]
 
 /-- The trace of the corresponding domain map on a monoid algebra counts fixed points. -/
 lemma trace_monoidAlgebra_mapDomain {k : Type*} [Field k] {ι : Type*}
@@ -177,7 +177,8 @@ lemma trace_monoidAlgebra_mapDomain {k : Type*} [Field k] {ι : Type*}
   rw [Matrix.diag_apply, LinearMap.toMatrix_apply]
   rw [MonoidAlgebra.basis_apply, MonoidAlgebra.mapDomainLinearMap_single]
   change (Finsupp.single (φ x) 1) x = _
-  exact Finsupp.single_apply
+  rw [Finsupp.single_apply]
+  exact if_congr eq_comm rfl rfl
 
 /-- A sum over a subgroup `H` of an indicator on the coercion `↑h = a` picks out the unique
 preimage when `a ∈ H`. -/

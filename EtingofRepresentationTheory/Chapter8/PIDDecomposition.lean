@@ -213,6 +213,8 @@ theorem exists_pidDecomposition_int (M : Type) [AddCommGroup M] [Module.Finite �
     Nonempty (PIDDecomposition ℤ M) :=
   exists_pidDecomposition ℤ M
 
+-- The project-wide `respectTransparency false` makes the `k[X]` PID instance search time out.
+set_option backward.isDefEq.respectTransparency true in
 open Polynomial in
 /-- **Problem 8.2.7(ii)**: every finitely generated `k[X]`-module decomposes into a free part and
 cyclic parts `k[X] ⧸ (f)`. -/

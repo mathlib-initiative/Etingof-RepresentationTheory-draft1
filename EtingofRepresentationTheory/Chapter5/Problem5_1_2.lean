@@ -53,7 +53,7 @@ noncomputable def complexToRealGEnd (ρ : Representation ℂ G V) :
     rw [realGEndAlgebra, Subalgebra.mem_centralizer_iff]
     rintro _ ⟨g, rfl⟩
     ext v
-    simp only [Module.End.mul_apply, LinearMap.restrictScalars_apply, Algebra.lsmul_apply,
+    simp only [mul_apply_eq_comp, LinearMap.restrictScalars_apply, Algebra.lsmul_apply,
       map_smul])
 
 omit [Fintype G] [Module.Finite ℂ V] in
@@ -153,17 +153,17 @@ theorem exists_invariant_posdef_hermitian (ρ : Representation ℂ G V) :
       ?_ ?_ ?_ ?_, ?_, ?_, ?_⟩
   · -- additive in the first slot
     intro v₁ v₂ w
-    simp only [map_add, Finsupp.add_apply, add_mul, Finset.sum_add_distrib]
+    simp only [map_add, add_apply, add_mul, Finset.sum_add_distrib]
   · -- ℂ-linear in the first slot
     intro c v w
-    simp only [map_smul, Finsupp.smul_apply, smul_eq_mul, RingHom.id_apply, Finset.mul_sum,
+    simp only [map_smul, smul_apply, smul_eq_mul, RingHom.id_apply, Finset.mul_sum,
       mul_assoc]
   · -- additive in the second slot
     intro v w₁ w₂
-    simp only [map_add, Finsupp.add_apply, map_add, mul_add, Finset.sum_add_distrib]
+    simp only [map_add, add_apply, map_add, mul_add, Finset.sum_add_distrib]
   · -- conjugate-linear in the second slot
     intro c v w
-    simp only [map_smul, Finsupp.smul_apply, smul_eq_mul, map_mul, Finset.mul_sum]
+    simp only [map_smul, smul_apply, smul_eq_mul, map_mul, Finset.mul_sum]
     refine Finset.sum_congr rfl fun g _ => Finset.sum_congr rfl fun i _ => by ring
   · -- G-invariance
     intro h v w
@@ -182,7 +182,7 @@ theorem exists_invariant_posdef_hermitian (ρ : Representation ℂ G V) :
     rw [hcast, Complex.ofReal_re]
     refine Finset.sum_pos' (fun g _ => Finset.sum_nonneg fun i _ => Complex.normSq_nonneg _) ?_
     refine ⟨1, Finset.mem_univ 1, ?_⟩
-    simp only [map_one, Module.End.one_apply]
+    simp only [map_one, one_apply_eq_self]
     obtain ⟨i, hi⟩ : ∃ i, b.repr v i ≠ 0 := by
       by_contra hcon
       push Not at hcon
@@ -267,7 +267,7 @@ theorem hermToDual_equivariant (H : V →ₗ[ℂ] V →ₗ⋆[ℂ] ℂ)
   rw [Representation.dual_apply, Module.Dual.transpose_apply, LinearMap.comp_apply,
     hermToDual_apply, hermToDual_apply]
   have hgg : (ρ g) ((ρ g⁻¹) v) = v := by
-    rw [← Module.End.mul_apply, ← map_mul, mul_inv_cancel, map_one, Module.End.one_apply]
+    rw [← mul_apply_eq_comp, ← map_mul, mul_inv_cancel, map_one, one_apply_eq_self]
   have := hinv g (ρ g⁻¹ v) w
   rwa [hgg] at this
 
@@ -388,11 +388,11 @@ theorem exists_antilinear_j_of_invariant_nondegenerate
     -- `B v (ρ g w) = H v (ρ g (j0 w))`
     have hBv : B v (ρ g w) = B (ρ g⁻¹ v) w := by
       have hgg : (ρ g) ((ρ g⁻¹) v) = v := by
-        rw [← Module.End.mul_apply, ← map_mul, mul_inv_cancel, map_one, Module.End.one_apply]
+        rw [← mul_apply_eq_comp, ← map_mul, mul_inv_cancel, map_one, one_apply_eq_self]
       have := hinvB g (ρ g⁻¹ v) w
       rwa [hgg] at this
-    rw [hBv, ← hdefn, ← hHinv g, ← Module.End.mul_apply, ← map_mul, mul_inv_cancel, map_one,
-      Module.End.one_apply]
+    rw [hBv, ← hdefn, ← hHinv g, ← mul_apply_eq_comp, ← map_mul, mul_inv_cancel, map_one,
+      one_apply_eq_self]
   -- `φ := j0 ∘ j0` is `ℂ`-linear equivariant, hence a scalar `c` by Schur.
   let φ : V →ₗ[ℂ] V :=
     { toFun := fun v => j0 (j0 v)
@@ -461,7 +461,7 @@ theorem exists_normalized_antilinear_of_isRealType
     rw [realGEndAlgebra, Subalgebra.mem_centralizer_iff]
     rintro _ ⟨g, rfl⟩
     ext v
-    simp only [Module.End.mul_apply, LinearMap.restrictScalars_apply]
+    simp only [mul_apply_eq_comp, LinearMap.restrictScalars_apply]
     exact (hjequiv g v).symm
   set X : realGEndAlgebra ρ := ⟨jm, hmem⟩ with hXdef
   -- `X² = lam • 1`.
@@ -469,8 +469,8 @@ theorem exists_normalized_antilinear_of_isRealType
     apply Subtype.ext
     rw [Subalgebra.coe_mul, hXdef]
     ext v
-    simp only [Module.End.mul_apply, SetLike.val_smul, Subalgebra.coe_one, LinearMap.smul_apply,
-      Module.End.one_apply]
+    simp only [mul_apply_eq_comp, SetLike.val_smul, Subalgebra.coe_one, LinearMap.smul_apply,
+      one_apply_eq_self]
     change j0 (j0 v) = lam • v
     rw [hjsq v, rcs lam v]
   -- `X` anticommutes with `J = ·i`.
@@ -478,7 +478,7 @@ theorem exists_normalized_antilinear_of_isRealType
     apply Subtype.ext
     rw [Subalgebra.coe_mul, Subalgebra.coe_neg, Subalgebra.coe_mul, hXdef]
     ext v
-    simp only [Module.End.mul_apply, LinearMap.neg_apply, realJ, complexToRealGEnd_coe_apply]
+    simp only [mul_apply_eq_comp, LinearMap.neg_apply, realJ, complexToRealGEnd_coe_apply]
     change Complex.I • j0 v = -(j0 (Complex.I • v))
     rw [map_smulₛₗ, Complex.conj_I, neg_smul, neg_neg]
   have hsqrt : Real.sqrt lam * Real.sqrt lam = lam := Real.mul_self_sqrt hpos.le
@@ -519,7 +519,7 @@ theorem exists_normalized_antilinear_of_isQuaternionicType
     rw [realGEndAlgebra, Subalgebra.mem_centralizer_iff]
     rintro _ ⟨g, rfl⟩
     ext v
-    simp only [Module.End.mul_apply, LinearMap.restrictScalars_apply]
+    simp only [mul_apply_eq_comp, LinearMap.restrictScalars_apply]
     exact (hjequiv g v).symm
   set X : realGEndAlgebra ρ := ⟨jm, hmem⟩ with hXdef
   -- `X² = lam • 1`.
@@ -527,8 +527,8 @@ theorem exists_normalized_antilinear_of_isQuaternionicType
     apply Subtype.ext
     rw [Subalgebra.coe_mul, hXdef]
     ext v
-    simp only [Module.End.mul_apply, SetLike.val_smul, Subalgebra.coe_one, LinearMap.smul_apply,
-      Module.End.one_apply]
+    simp only [mul_apply_eq_comp, SetLike.val_smul, Subalgebra.coe_one, LinearMap.smul_apply,
+      one_apply_eq_self]
     change j0 (j0 v) = lam • v
     rw [hjsq v, rcs lam v]
   -- `X` anticommutes with `J = ·i`.
@@ -536,7 +536,7 @@ theorem exists_normalized_antilinear_of_isQuaternionicType
     apply Subtype.ext
     rw [Subalgebra.coe_mul, Subalgebra.coe_neg, Subalgebra.coe_mul, hXdef]
     ext v
-    simp only [Module.End.mul_apply, LinearMap.neg_apply, realJ, complexToRealGEnd_coe_apply]
+    simp only [mul_apply_eq_comp, LinearMap.neg_apply, realJ, complexToRealGEnd_coe_apply]
     change Complex.I • j0 v = -(j0 (Complex.I • v))
     rw [map_smulₛₗ, Complex.conj_I, neg_smul, neg_neg]
   have hsqrt : Real.sqrt (-lam) * Real.sqrt (-lam) = -lam := Real.mul_self_sqrt hnlam.le
@@ -555,7 +555,7 @@ theorem realGEnd_equivariant (x : realGEndAlgebra ρ) (g : G) (v : V) :
   rw [Subalgebra.mem_centralizer_iff] at hx2
   have hcomm := hx2 (LinearMap.restrictScalars ℝ (ρ g)) ⟨g, rfl⟩
   have hv := DFunLike.congr_fun hcomm v
-  simpa only [Module.End.mul_apply, LinearMap.restrictScalars_apply] using hv.symm
+  simpa only [mul_apply_eq_comp, LinearMap.restrictScalars_apply] using hv.symm
 
 /-- The `ℂ`-linear part `realPlus f` of any `f ∈ End_{ℝ[G]} V` is a complex scalar: it commutes with
 `J`, hence is `ℂ`-linear and `G`-equivariant, so a scalar by Schur. Holds for every irreducible
@@ -571,7 +571,7 @@ theorem realPlus_eq_complexScalar
       congrArg _ (realJ_mul_realPlus f)
     rw [Subalgebra.coe_mul, Subalgebra.coe_mul] at h0
     have hv := DFunLike.congr_fun h0 v
-    simpa only [Module.End.mul_apply, realJ, complexToRealGEnd_coe_apply] using hv.symm
+    simpa only [mul_apply_eq_comp, realJ, complexToRealGEnd_coe_apply] using hv.symm
   obtain ⟨c, hc⟩ := schur_scalar hirr (toCLinear _ hIp)
     (fun g v => realGEnd_equivariant (realPlus f) g v)
   exact ⟨c, by apply Subtype.ext; ext v; rw [complexToRealGEnd_coe_apply]; exact hc v⟩
@@ -668,7 +668,7 @@ theorem realGEndAlgebra_equiv_complex_of_isComplexType
     rw [Subalgebra.mem_centralizer_iff] at hx2
     have hcomm := hx2 (LinearMap.restrictScalars ℝ (ρ g)) ⟨g, rfl⟩
     have hv := DFunLike.congr_fun hcomm v
-    simpa only [Module.End.mul_apply, LinearMap.restrictScalars_apply] using hv.symm
+    simpa only [mul_apply_eq_comp, LinearMap.restrictScalars_apply] using hv.symm
   -- The `ℂ`-embedding `complexToRealGEnd` is surjective.
   have hsurj : Function.Surjective (complexToRealGEnd ρ) := by
     intro f
@@ -681,7 +681,7 @@ theorem realGEndAlgebra_equiv_complex_of_isComplexType
         congrArg _ (realJ_mul_realPlus f)
       rw [Subalgebra.coe_mul, Subalgebra.coe_mul] at h0
       have hv := DFunLike.congr_fun h0 v
-      simpa only [Module.End.mul_apply, realJ, complexToRealGEnd_coe_apply] using hv.symm
+      simpa only [mul_apply_eq_comp, realJ, complexToRealGEnd_coe_apply] using hv.symm
     -- `realMinus f` anticommutes with `i •`.
     have hIm : ∀ v, (↑(realMinus f) : Module.End ℝ V) (Complex.I • v)
         = -(Complex.I • (↑(realMinus f) : Module.End ℝ V) v) := by
@@ -691,7 +691,7 @@ theorem realGEndAlgebra_equiv_complex_of_isComplexType
         congrArg _ (realJ_mul_realMinus f)
       rw [Subalgebra.coe_mul, Subalgebra.coe_neg, Subalgebra.coe_mul] at h0
       have hv := DFunLike.congr_fun h0 v
-      simp only [Module.End.mul_apply, LinearMap.neg_apply, realJ,
+      simp only [mul_apply_eq_comp, LinearMap.neg_apply, realJ,
         complexToRealGEnd_coe_apply] at hv
       rw [hv, neg_neg]
     -- `realPlus f` as a `ℂ`-linear equivariant endomorphism, hence a scalar by Schur.
@@ -769,7 +769,7 @@ theorem realGEndAlgebra_equiv_matrix_of_isRealType
            = ((-(j' * realJ ρ) : realGEndAlgebra ρ) : Module.End ℝ V) := congrArg _ hanti
     rw [Subalgebra.coe_mul, Subalgebra.coe_neg, Subalgebra.coe_mul] at h0
     have hv := DFunLike.congr_fun h0 v
-    simp only [Module.End.mul_apply, LinearMap.neg_apply, realJ, complexToRealGEnd_coe_apply] at hv
+    simp only [mul_apply_eq_comp, LinearMap.neg_apply, realJ, complexToRealGEnd_coe_apply] at hv
     rw [hv, neg_neg]
   -- `Ψ` is injective: `Mat₂(ℝ)` is a simple ring and `realGEndAlgebra ρ` is nontrivial.
   have : Nontrivial (realGEndAlgebra ρ) := by
@@ -793,14 +793,14 @@ theorem realGEndAlgebra_equiv_matrix_of_isRealType
         congrArg _ (realJ_mul_realMinus f)
       rw [Subalgebra.coe_mul, Subalgebra.coe_neg, Subalgebra.coe_mul] at h0
       have hv := DFunLike.congr_fun h0 w
-      simp only [Module.End.mul_apply, LinearMap.neg_apply, realJ, complexToRealGEnd_coe_apply] at hv
+      simp only [mul_apply_eq_comp, LinearMap.neg_apply, realJ, complexToRealGEnd_coe_apply] at hv
       rw [hv, neg_neg]
     -- `realMinus f * j'` is `ℂ`-linear (composite of two antilinear maps).
     have hTlin : ∀ v, (↑(realMinus f * j') : Module.End ℝ V) (Complex.I • v)
         = Complex.I • (↑(realMinus f * j') : Module.End ℝ V) v := by
       intro v
       rw [Subalgebra.coe_mul]
-      simp only [Module.End.mul_apply]
+      simp only [mul_apply_eq_comp]
       rw [hjI v, map_neg, hIm, neg_neg]
     obtain ⟨w, hw⟩ := schur_scalar hirr (toCLinear _ hTlin)
       (fun g v => realGEnd_equivariant (realMinus f * j') g v)
@@ -856,7 +856,7 @@ theorem realGEndAlgebra_equiv_quaternion_of_isQuaternionicType
            = ((-(j' * realJ ρ) : realGEndAlgebra ρ) : Module.End ℝ V) := congrArg _ hanti
     rw [Subalgebra.coe_mul, Subalgebra.coe_neg, Subalgebra.coe_mul] at h0
     have hv := DFunLike.congr_fun h0 v
-    simp only [Module.End.mul_apply, LinearMap.neg_apply, realJ, complexToRealGEnd_coe_apply] at hv
+    simp only [mul_apply_eq_comp, LinearMap.neg_apply, realJ, complexToRealGEnd_coe_apply] at hv
     rw [hv, neg_neg]
   -- `realGEndAlgebra ρ` is nontrivial (it acts faithfully on the nonzero space `V`).
   have : Nontrivial (realGEndAlgebra ρ) := by
@@ -881,14 +881,14 @@ theorem realGEndAlgebra_equiv_quaternion_of_isQuaternionicType
         congrArg _ (realJ_mul_realMinus f)
       rw [Subalgebra.coe_mul, Subalgebra.coe_neg, Subalgebra.coe_mul] at h0
       have hv := DFunLike.congr_fun h0 w
-      simp only [Module.End.mul_apply, LinearMap.neg_apply, realJ, complexToRealGEnd_coe_apply] at hv
+      simp only [mul_apply_eq_comp, LinearMap.neg_apply, realJ, complexToRealGEnd_coe_apply] at hv
       rw [hv, neg_neg]
     -- `realMinus f * j'` is `ℂ`-linear (composite of two antilinear maps).
     have hTlin : ∀ v, (↑(realMinus f * j') : Module.End ℝ V) (Complex.I • v)
         = Complex.I • (↑(realMinus f * j') : Module.End ℝ V) v := by
       intro v
       rw [Subalgebra.coe_mul]
-      simp only [Module.End.mul_apply]
+      simp only [mul_apply_eq_comp]
       rw [hjI v, map_neg, hIm, neg_neg]
     obtain ⟨w, hw⟩ := schur_scalar hirr (toCLinear _ hTlin)
       (fun g v => realGEnd_equivariant (realMinus f * j') g v)
@@ -949,13 +949,13 @@ theorem exists_real_form_of_isRealType
           = ((1 : realGEndAlgebra ρ) : Module.End ℝ V) := by rw [hj'sq]
       rw [Subalgebra.coe_mul, Subalgebra.coe_one] at h1
       have := DFunLike.congr_fun h1 v
-      simpa only [Module.End.mul_apply, Module.End.one_apply] using this
+      simpa only [mul_apply_eq_comp, one_apply_eq_self] using this
     · intro v
       have h0 : ((realJ ρ * j' : realGEndAlgebra ρ) : Module.End ℝ V)
           = ((-(j' * realJ ρ) : realGEndAlgebra ρ) : Module.End ℝ V) := congrArg _ hj'anti
       rw [Subalgebra.coe_mul, Subalgebra.coe_neg, Subalgebra.coe_mul] at h0
       have hv := DFunLike.congr_fun h0 v
-      simp only [Module.End.mul_apply, LinearMap.neg_apply, realJ,
+      simp only [mul_apply_eq_comp, LinearMap.neg_apply, realJ,
         complexToRealGEnd_coe_apply] at hv
       rw [hv, neg_neg]
   -- The `+1` and `-1` eigenspaces of `T`.
@@ -1175,7 +1175,7 @@ theorem isRealType_of_exists_real_form
       rw [LinearMap.mem_ker] at hx ⊢
       ext w
       have hgg : (ρ g) ((ρ g⁻¹) w) = w := by
-        rw [← Module.End.mul_apply, ← map_mul, mul_inv_cancel, map_one, Module.End.one_apply]
+        rw [← mul_apply_eq_comp, ← map_mul, mul_inv_cancel, map_one, one_apply_eq_self]
       have hstep := hinv g x (ρ g⁻¹ w)
       rw [hgg] at hstep
       rw [LinearMap.zero_apply, hstep, hx, LinearMap.zero_apply]

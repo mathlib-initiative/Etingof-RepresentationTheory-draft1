@@ -124,7 +124,7 @@ private lemma finrank_eq_one_of_all_scalar
   -- By IsSimpleOrder, σ = ⊤
   have htop : σ = ⊤ := (eq_bot_or_eq_top σ).resolve_left hne_bot
   -- span{v} = ⊤ → finrank = 1
-  exact (finrank_eq_one_iff_of_nonzero v hv).mpr
+  exact (finrank_eq_one_iff_of_ne_zero v hv).mpr
     (congr_arg Subrepresentation.toSubmodule htop)
 
 omit [Fintype G] [DecidableEq G] in

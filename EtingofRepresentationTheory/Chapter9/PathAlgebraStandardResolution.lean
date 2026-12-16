@@ -290,7 +290,7 @@ theorem stdd_injective : Function.Injective (stdd M).hom := by
     refine finsupp_shift_eq_zero g (by rw [hg]; simp) _ (fun n => ?_)
     have key := inducedCoordMap_stdd_shift M ξ n
     rw [hξ] at key
-    simp only [map_zero, Finsupp.zero_apply] at key
+    simp only [map_zero, zero_apply] at key
     have hΦΨ : (stdΦ M).hom (inducedCoordMapGen (VtensObj M) ξ n)
         = (stdΨ M).hom (inducedCoordMapGen (VtensObj M) ξ (n + 1)) := by
       rw [← sub_eq_zero]; exact key.symm
@@ -357,7 +357,7 @@ theorem inducedCoordMap_zero_eq (ξ : inducedRestrictObj M) :
   | add x y hx hy =>
       have hsum : inducedCoordMap M (x + y) 0
           = inducedCoordMap M x 0 + inducedCoordMap M y 0 := by
-        rw [map_add, Finsupp.add_apply]
+        rw [map_add, add_apply]
       rw [hsum, map_add, TensorProduct.tmul_add, ← hx, ← hy]
 
 /-- **The length-`0` coordinate is length-homogeneous.** The coordinate map of the degree-`0`
@@ -370,12 +370,12 @@ theorem inducedCoordMap_coord_zero (ξ : inducedRestrictObj M) :
       rw [inducedCoordMap_tmul, inducedCoordMap_tmul, lengthProj_lengthProj, Finsupp.single_apply]
       by_cases h : n = 0
       · subst h; rw [ite_eq_left rfl, ite_eq_left rfl]
-      · rw [ite_eq_right h, ite_eq_right (fun he : (0 : ℕ) = n => h he.symm),
+      · rw [ite_eq_right h, ite_eq_right h,
           TensorProduct.zero_tmul]
   | add x y hx hy =>
       have hsum : inducedCoordMap M (x + y) 0
           = inducedCoordMap M x 0 + inducedCoordMap M y 0 := by
-        rw [map_add, Finsupp.add_apply]
+        rw [map_add, add_apply]
       rw [hsum, map_add, Finsupp.single_add, hx, hy]
 
 /-- **`ε` is injective on the length-`0` component.** If all higher length coordinates of `ξ`
@@ -390,7 +390,7 @@ theorem stdε_injective_of_higher_coord_zero (ξ : inducedRestrictObj M)
     ext n
     cases n with
     | zero => rw [Finsupp.single_apply, ite_eq_left rfl]
-    | succ m => rw [h m, Finsupp.single_apply, ite_eq_right (by omega : ¬ (0 = m + 1))]
+    | succ m => rw [h m, Finsupp.single_apply, ite_eq_right (by omega : ¬ (m + 1 = 0))]
   have key := inducedCoordMap_zero_eq M ξ
   rw [← hξ, hε, TensorProduct.tmul_zero] at key
   exact key
@@ -425,7 +425,7 @@ theorem standardComplex_exact_aux :
       have hcoord : ∀ n, N < n → inducedCoordMap M ξ' n = 0 := by
         intro n hn
         obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
-        rw [hξ', map_sub, Finsupp.sub_apply, inducedCoordMap_stdd_shift M η m]
+        rw [hξ', map_sub, sub_apply, inducedCoordMap_stdd_shift M η m]
         by_cases hmN : m = N
         · subst hmN
           rw [hηN, hηj (m + 1) (by omega), map_zero, sub_zero, hηΦ, sub_self]
@@ -451,7 +451,7 @@ theorem standardComplex_exact : (standardComplex M).Exact := by
   · have hF0 : F = 0 := by
       rw [← Finsupp.support_eq_empty, Finset.not_nonempty_iff_eq_empty.mp hne]
     have hhigh : ∀ n, 0 < n → inducedCoordMap M ξ n = 0 := by
-      intro n _; rw [← hF, hF0, Finsupp.zero_apply]
+      intro n _; rw [← hF, hF0, zero_apply]
     exact standardComplex_exact_aux M 0 ξ hhigh hξ
 
 /-! ## The short exact sequence -/

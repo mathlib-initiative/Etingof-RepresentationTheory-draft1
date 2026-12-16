@@ -405,7 +405,7 @@ theorem permModuleCharacter_eq_trace (n : ℕ) (la : Nat.Partition n)
     fun v => rfl
   simp only [hb, hr]
   rw [Nat.card_eq_fintype_card, Fintype.card_subtype]
-  simp [Finsupp.single_apply, Finset.sum_boole, MulAction.mem_fixedBy]
+  simp [Finsupp.single_apply, Finset.sum_boole, MulAction.mem_fixedBy, eq_comm (a := σ • _)]
 
 /-! ### Isotypic decomposition infrastructure for Young's Rule
 
@@ -640,7 +640,7 @@ private theorem iSupIndep_isotypicComponent (n : ℕ)
         obtain ⟨e₂⟩ := isIsotypicOfType_submodule_iff.mp
           (IsIsotypicOfType.isotypicComponent (SymGroupAlgebra n)
             (PermutationModule n mu) (SpechtModule n nu'))
-          S (heq ▸ hS_le)
+          S (hS_le.trans heq.ge)
         exact (spechtModule_noniso n nu nu' hne.symm).false
           (e₁.symm.trans e₂)
       exact le_sSup ⟨mem_of_ne_bot nu' hbot', hne_val⟩
@@ -899,7 +899,9 @@ private lemma multiplicity_eq_spechtMultiplicity (n : ℕ) (mu nu : Nat.Partitio
       isotypicComponent R U (SpechtModule n la) with hD_def
     -- C and D are complementary R-submodules
     have h_disj : Disjoint C D := by
-      exact h_indep.disjoint_biSup (show nu ∉ {la : Nat.Partition n | la ≠ nu} from fun h => h rfl)
+      have h := h_indep.disjoint_biSup (x := nu) (y := {la : Nat.Partition n | la ≠ nu})
+        (by rw [Set.mem_ofPred_eq]; exact fun h => h rfl)
+      simpa only [Set.mem_ofPred_eq] using h
     have h_codisj : Codisjoint C D := by
       rw [codisjoint_iff, eq_top_iff, ← iSup_isotypicComponent_eq_top n mu]
       apply iSup_le; intro la
@@ -2561,7 +2563,7 @@ private theorem alternatingKostka_norm_sq_eq_one {n : ℕ} (la : Nat.Partition n
   -- Combining: n! · ∑L² = ∑ θ·θ⁻¹ = ∑ θ² = n!, so ∑L² = 1
   have hEq : ∑ σ : Equiv.Perm (Fin n), θ σ * θ σ⁻¹ =
       ∑ σ : Equiv.Perm (Fin n), θ σ ^ 2 := by
-    congr 1; ext σ; rw [hI σ, sq]
+    refine Finset.sum_congr rfl fun σ _ => ?_; rw [hI σ, sq]
   suffices h : (Nat.factorial n : ℂ) * ∑ nu, L nu ^ 2 = Nat.factorial n by
     exact mul_left_cancel₀ hn (h.trans (mul_one _).symm)
   calc (Nat.factorial n : ℂ) * ∑ nu, L nu ^ 2

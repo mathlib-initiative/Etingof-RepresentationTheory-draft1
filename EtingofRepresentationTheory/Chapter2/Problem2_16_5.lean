@@ -708,7 +708,7 @@ lemma Kop_pow_apply (q : ℂˣ) (V : Type*) [AddCommGroup V] [Module ℂ V] [Mod
     (Kop q V ^ n) v = K q ^ n • v := by
   induction n generalizing v with
   | zero => simp
-  | succ n ih => rw [pow_succ, Module.End.mul_apply, Kop_apply, ih, ← mul_smul, ← pow_succ]
+  | succ n ih => rw [pow_succ, mul_apply_eq_comp, Kop_apply, ih, ← mul_smul, ← pow_succ]
 
 /-- **`K ^ orderOf q` acts as a nonzero scalar.** On a finite dimensional irreducible
 `U_q(sl₂)`-module over `ℂ`, the central element `K ^ orderOf q` acts as a single scalar `α ≠ 0`.
@@ -782,7 +782,7 @@ theorem Kop_isSemisimple_and_eigenvalues (q : ℂˣ) (hq : IsOfFinOrder q)
   have hℓ : 0 < orderOf q := hq.orderOf_pos
   -- `Kop` satisfies `Kop ^ orderOf q = α • 1`.
   have hpow : Kop q V ^ orderOf q = α • (1 : Module.End ℂ V) := by
-    ext v; rw [Kop_pow_apply, hα v, LinearMap.smul_apply, Module.End.one_apply]
+    ext v; rw [Kop_pow_apply, hα v, LinearMap.smul_apply, one_apply_eq_self]
   -- so it is a root of the separable (hence squarefree) polynomial `X ^ orderOf q - C α`.
   have hss : (Kop q V).IsSemisimple := by
     have hsqf : Squarefree (Polynomial.X ^ orderOf q - Polynomial.C α : Polynomial ℂ) :=
@@ -800,9 +800,9 @@ theorem Kop_isSemisimple_and_eigenvalues (q : ℂˣ) (hq : IsOfFinOrder q)
     intro n
     induction n with
     | zero => simp
-    | succ n ih => rw [pow_succ, Module.End.mul_apply, hve, map_smul, ih, smul_smul, ← pow_succ']
+    | succ n ih => rw [pow_succ, mul_apply_eq_comp, hve, map_smul, ih, smul_smul, ← pow_succ']
   have h1 : μ ^ orderOf q • v = α • v := by
-    rw [← hpm, hpow, LinearMap.smul_apply, Module.End.one_apply]
+    rw [← hpm, hpow, LinearMap.smul_apply, one_apply_eq_self]
   have h2 : (μ ^ orderOf q - α) • v = 0 := by rw [sub_smul, h1, sub_self]
   exact (smul_eq_zero.mp h2).resolve_right hv0 |> sub_eq_zero.mp
 

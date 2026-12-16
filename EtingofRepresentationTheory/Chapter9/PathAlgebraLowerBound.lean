@@ -117,12 +117,12 @@ theorem comp_eq_some_self_iff (p z : QuiverPathIndex Q) :
 
 /-- The coefficient of `a : A` at a basis path `x`, as a `k`-linear functional. -/
 noncomputable def coeffAt (x : QuiverPathIndex Q) : PathAlgebra k Q →ₗ[k] k :=
-  Finsupp.lapply x
+  FunLike.evalLinearMap k (QuiverPathIndex Q →₀ k) x
 
 open Classical in
 theorem coeffAt_single (x y : QuiverPathIndex Q) (c : k) :
     coeffAt x (Finsupp.single y c) = if y = x then c else 0 :=
-  Finsupp.single_apply
+  Finsupp.single_apply.trans (if_congr eq_comm rfl rfl)
 
 open Classical in
 theorem coeffAt_compSingle (x y z : QuiverPathIndex Q) :

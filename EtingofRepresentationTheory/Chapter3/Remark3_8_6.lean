@@ -85,12 +85,12 @@ theorem isNilpotent_or_isUnit_of_finiteLength_indecomposable
     refine ⟨?_, ?_⟩
     · intro x y hxy
       apply hinj_pow
-      rw [Module.End.pow_apply, Module.End.pow_apply, Function.iterate_succ_apply,
+      rw [pow_apply_eq_iterate, pow_apply_eq_iterate, Function.iterate_succ_apply,
         Function.iterate_succ_apply, hxy]
     · intro y
       obtain ⟨z, hz⟩ := hsurj_pow y
       refine ⟨(⇑f)^[m] z, ?_⟩
-      rw [Module.End.pow_apply, Function.iterate_succ_apply'] at hz
+      rw [pow_apply_eq_iterate, Function.iterate_succ_apply'] at hz
       exact hz
   · -- `range (fⁿ) = 0`: `fⁿ` is the zero map, so `f` is nilpotent.
     left
@@ -131,7 +131,7 @@ private lemma exists_indecomposable_decomposition_aux
   induction d with
   | zero =>
     intro S hd
-    have hlen0 : Module.length A ↥S = 0 := le_zero_iff.mp (by simpa using hd)
+    have hlen0 : Module.length A ↥S = 0 := nonpos_iff_eq_zero.mp (by simpa using hd)
     have hsub : Subsingleton ↥S := Module.length_eq_zero_iff.mp hlen0
     have hS : S = ⊥ := by
       by_contra hne
@@ -489,7 +489,7 @@ private lemma krull_schmidt_find_iso_summand_finiteLength
       exact iSup_le fun i => by
         rcases eq_or_ne i i₀ with rfl | h
         · exact le_sup_left
-        · exact le_sup_of_le_right (le_biSup _ h)
+        · exact le_sup_of_le_right (le_iSup₂_of_le _ h le_rfl)
   set αe := LinearEquiv.ofBijective α ⟨hα_inj, hα_surj⟩
   set g : V →ₗ[A] ↥(W' j₀) := αe.symm.toLinearMap.comp π₀
   have hg_proj : ∀ x : ↥(W' j₀), g ((W' j₀).subtype x) = x := by
@@ -554,7 +554,7 @@ private lemma krull_schmidt_uniqueness_aux_finiteLength
   induction d with
   | zero =>
     intro V _ _ _ _ hd n m W W' _ _ hW_ne hW'_ne hW_sup hW'_sup _ _
-    have hV : Module.length A V = 0 := le_zero_iff.mp (by simpa using hd)
+    have hV : Module.length A V = 0 := nonpos_iff_eq_zero.mp (by simpa using hd)
     have : Subsingleton V := Module.length_eq_zero_iff.mp hV
     have hn0 : n = 0 := by
       by_contra h
@@ -596,14 +596,14 @@ private lemma krull_schmidt_uniqueness_aux_finiteLength
           rw [← hW'_sup]; exact iSup_le fun j => by
             rcases eq_or_ne j j₀ with rfl | h
             · exact le_sup_left
-            · exact le_sup_of_le_right (le_biSup _ h)))⟩
+            · exact le_sup_of_le_right (le_iSup₂_of_le _ h le_rfl)))⟩
       obtain ⟨eCD⟩ := isCompl_equiv_of_isCompl hIsCompl_j₀_C hIsCompl_j₀_D
       set i₀ : Fin n := ⟨0, hn_pos⟩
       have hIsCompl_W0_C : IsCompl (W i₀) C :=
         ⟨hW_ind i₀, codisjoint_iff.mpr
           (top_le_iff.mp (hW_sup ▸ iSup_le fun i =>
             (eq_or_ne i i₀).elim (· ▸ le_sup_left)
-              (fun h => le_sup_of_le_right (le_biSup _ h))))⟩
+              (fun h => le_sup_of_le_right (le_iSup₂_of_le _ h le_rfl))))⟩
       have hC_len : Module.length A ↥C ≤ (d : ℕ∞) := by
         have hC_lt : C < ⊤ := lt_top_iff_ne_top.mpr fun h =>
           hW_ne i₀ (by
@@ -613,8 +613,8 @@ private lemma krull_schmidt_uniqueness_aux_finiteLength
         have hstep : Module.length A ↥C < (d : ℕ∞) + 1 :=
           lt_of_lt_of_le hlt (by rw [← Nat.cast_add_one]; exact hd)
         exact (ENat.lt_add_one_iff (ENat.natCast_ne_top d)).mp hstep
-      have hW_le_C : ∀ i, i ≠ i₀ → W i ≤ C := fun i hi => le_biSup _ hi
-      have hW'_le_D : ∀ j, j ≠ j₀ → W' j ≤ D := fun j hj => le_biSup _ hj
+      have hW_le_C : ∀ i, i ≠ i₀ → W i ≤ C := fun i hi => le_iSup₂_of_le _ hi le_rfl
+      have hW'_le_D : ∀ j, j ≠ j₀ → W' j ≤ D := fun j hj => le_iSup₂_of_le _ hj le_rfl
       let succMap : Fin (n - 1) → Fin n :=
         fun i => ⟨i.val + 1, by omega⟩
       have succMap_inj : Function.Injective succMap :=
@@ -688,7 +688,7 @@ private lemma krull_schmidt_uniqueness_aux_finiteLength
           · exact iSup₂_le fun i hi => by
               obtain ⟨j, hj⟩ := succMap_surj i hi
               exact hj ▸ le_iSup (fun i => W (succMap i)) j
-          · exact iSup_le fun i => le_biSup W (succMap_ne i)
+          · exact iSup_le fun i => le_iSup₂_of_le (f := fun i _ => W i) _ (succMap_ne i) le_rfl
         rw [eq_top_iff]; intro ⟨x, hxC⟩ _
         have key : (⨆ i, (WC i).map C.subtype).comap C.subtype = iSup WC :=
           Submodule.comap_iSup_map_of_injective Subtype.val_injective WC
@@ -704,7 +704,7 @@ private lemma krull_schmidt_uniqueness_aux_finiteLength
         suffices x = (0 : V) by exact Subtype.val_injective this
         have hx1 : x ∈ W (succMap i) := hxi
         have hx2 : x ∈ ⨆ j, ⨆ (_ : j ≠ i), W (succMap j) :=
-          (iSup₂_le fun j hj => Submodule.comap_mono (le_biSup (W ∘ succMap) hj) :
+          (iSup₂_le fun j hj => Submodule.comap_mono (le_iSup₂_of_le (f := fun i _ => (W ∘ succMap) i) _ hj le_rfl) :
             ⨆ j, ⨆ (_ : j ≠ i), WC j ≤
               (⨆ j, ⨆ (_ : j ≠ i), W (succMap j)).comap C.subtype) hxrest
         exact (Submodule.mem_bot A).mp
@@ -738,7 +738,7 @@ private lemma krull_schmidt_uniqueness_aux_finiteLength
           · exact iSup₂_le fun j hj => by
               obtain ⟨i, hi⟩ := skipJ₀_surj j hj
               exact hi ▸ le_iSup (fun i => W' (skipJ₀ i)) i
-          · exact iSup_le fun i => le_biSup W' (skipJ₀_ne i)
+          · exact iSup_le fun i => le_iSup₂_of_le (f := fun i _ => W' i) _ (skipJ₀_ne i) le_rfl
         rw [eq_top_iff]; intro ⟨x, hxD⟩ _
         have key : (⨆ i, (W'D i).map D.subtype).comap D.subtype = iSup W'D :=
           Submodule.comap_iSup_map_of_injective Subtype.val_injective W'D
@@ -754,7 +754,7 @@ private lemma krull_schmidt_uniqueness_aux_finiteLength
         suffices x = (0 : V) by exact Subtype.val_injective this
         have hx1 : x ∈ W' (skipJ₀ i) := hxi
         have hx2 : x ∈ ⨆ j, ⨆ (_ : j ≠ i), W' (skipJ₀ j) :=
-          (iSup₂_le fun j hj => Submodule.comap_mono (le_biSup (W' ∘ skipJ₀) hj) :
+          (iSup₂_le fun j hj => Submodule.comap_mono (le_iSup₂_of_le (f := fun i _ => (W' ∘ skipJ₀) i) _ hj le_rfl) :
             ⨆ j, ⨆ (_ : j ≠ i), W'D j ≤
               (⨆ j, ⨆ (_ : j ≠ i), W' (skipJ₀ j)).comap D.subtype) hxrest
         exact (Submodule.mem_bot A).mp

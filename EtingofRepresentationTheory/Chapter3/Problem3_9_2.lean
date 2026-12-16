@@ -236,11 +236,11 @@ private noncomputable def cocyclesEquivDer {n : ℕ} (a : Fin n → ℂ) :
   invFun D := ⟨derToCocycleMap a D, derToCocycle_isCocycle a D⟩
   map_add' f g := by
     apply Derivation.ext; intro p
-    rw [cocycleToDer_apply, Derivation.add_apply, cocycleToDer_apply, cocycleToDer_apply]
+    rw [cocycleToDer_apply, add_apply, cocycleToDer_apply, cocycleToDer_apply]
     rfl
   map_smul' c f := by
     apply Derivation.ext; intro p
-    rw [cocycleToDer_apply, Derivation.smul_apply, cocycleToDer_apply]
+    rw [cocycleToDer_apply, smul_apply, cocycleToDer_apply]
     rfl
   left_inv f := by
     apply Subtype.ext
@@ -408,7 +408,7 @@ noncomputable def oneDim_iso_Vrep {n : ℕ} {M : Type*} [AddCommGroup M] [Module
       rw [aeval_eq_zero_of_mem_maxIdeal c h, zero_smul]
   have hsurj : Function.Surjective φ := by
     intro m
-    obtain ⟨d, hd⟩ := (finrank_eq_one_iff_of_nonzero' m₀ hm₀).mp hdim m
+    obtain ⟨d, hd⟩ := (finrank_eq_one_iff_of_ne_zero' m₀ hm₀).mp hdim m
     refine ⟨C d, ?_⟩
     rw [hφ, ← hd, ← MvPolynomial.algebraMap_eq, algebraMap_smul]
   exact (LinearMap.quotKerEquivOfSurjective φ hsurj).symm.trans
@@ -422,7 +422,7 @@ private lemma oneDim_common_eigen {n : ℕ} {M : Type*} [AddCommGroup M] [Module
     ∃ (a : Fin n → ℂ) (m₀ : M), m₀ ≠ 0 ∧ ∀ i, (X i : polyAlg n) • m₀ = a i • m₀ := by
   have : Nontrivial M := Module.nontrivial_of_finrank_pos (by rw [hdim]; norm_num)
   obtain ⟨m₀, hm₀⟩ := exists_ne (0 : M)
-  have hspan := (finrank_eq_one_iff_of_nonzero' m₀ hm₀).mp hdim
+  have hspan := (finrank_eq_one_iff_of_ne_zero' m₀ hm₀).mp hdim
   have key : ∀ i, ∃ c : ℂ, (X i : polyAlg n) • m₀ = c • m₀ := by
     intro i
     obtain ⟨c, hc⟩ := hspan ((X i : polyAlg n) • m₀)
@@ -480,7 +480,7 @@ lemma exists_common_eigenvector {n : ℕ} (U : Type)
       rw [finrank_top, hdim] at h; exact h
     have hE1 : Module.finrank ℂ E = 1 := by omega
     have hv₀E' : (⟨v₀, hv₀E⟩ : E) ≠ 0 := by rw [Ne, Submodule.mk_eq_zero]; exact hv₀ne
-    have hspanE := (finrank_eq_one_iff_of_nonzero' (⟨v₀, hv₀E⟩ : E) hv₀E').mp hE1
+    have hspanE := (finrank_eq_one_iff_of_ne_zero' (⟨v₀, hv₀E⟩ : E) hv₀E').mp hE1
     have key : ∀ i, ∃ c : ℂ, (X i : polyAlg n) • v₀ = c • v₀ := by
       intro i
       have hi : (X i : polyAlg n) • v₀ ∈ E := by
@@ -510,7 +510,7 @@ theorem two_dim_is_extension {n : ℕ} (U : Type)
   -- `S.restrictScalars ℂ` is the ℂ-span of `v`, hence 1-dimensional.
   have hSspan : S.restrictScalars ℂ = Submodule.span ℂ {v} := by
     apply le_antisymm
-    · rw [IsConcreteLE.le_iff]
+    · rw [le_iff_mem_imp_mem]
       intro x hx
       rw [Submodule.restrictScalars_mem, hS, Submodule.mem_span_singleton] at hx
       obtain ⟨p, rfl⟩ := hx
@@ -583,7 +583,7 @@ noncomputable def nilOpR : Module.End ℂ (Fin 2 → ℂ) where
 
 lemma nilOpR_sq : nilOpR * nilOpR = (0 : Module.End ℂ (Fin 2 → ℂ)) := by
   ext m i
-  fin_cases i <;> simp [Module.End.mul_apply, nilOpR_apply, socleVecR]
+  fin_cases i <;> simp [mul_apply_eq_comp, nilOpR_apply, socleVecR]
 
 /-- The carrier of the `k`-th module: a type copy of `ℂ²` so each index carries its own action. -/
 def Cyc (n k : ℕ) : Type := Fin 2 → ℂ

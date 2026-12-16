@@ -78,7 +78,7 @@ theorem qMono_mul (p p' : ℤ × ℤ) :
   apply Finsupp.lhom_ext
   intro a c
   obtain ⟨m, n⟩ := a
-  rw [Module.End.mul_apply, qMono_single, qMono_single, LinearMap.smul_apply,
+  rw [mul_apply_eq_comp, qMono_single, qMono_single, LinearMap.smul_apply,
     qMono_single, Finsupp.smul_single]
   congr 1
   · ext <;> simp <;> ring
