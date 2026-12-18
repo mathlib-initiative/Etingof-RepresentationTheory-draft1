@@ -1,43 +1,43 @@
 {
   "Etingof.Example_6_4_9_E6": {
-    "lean_toolchain": "leanprover/lean4:v4.37.0",
-    "mathlib_revision": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+    "lean_toolchain": "leanprover/lean4:v4.38.0-rc1",
+    "mathlib_revision": "59eeb892afd065d2c2235b764388c2ea2f47e00b",
     "module": "EtingofRepresentationTheory.Chapter6.Example6_4_9_EType",
     "source_sha256": "563650774530a41ffbcf496313e83172e6f3be0db8125fb80192dc50099c3b58"
   },
   "Etingof.Example_6_4_9_E7": {
-    "lean_toolchain": "leanprover/lean4:v4.37.0",
-    "mathlib_revision": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+    "lean_toolchain": "leanprover/lean4:v4.38.0-rc1",
+    "mathlib_revision": "59eeb892afd065d2c2235b764388c2ea2f47e00b",
     "module": "EtingofRepresentationTheory.Chapter6.Example6_4_9_EType",
     "source_sha256": "563650774530a41ffbcf496313e83172e6f3be0db8125fb80192dc50099c3b58"
   },
   "Etingof.Example_6_4_9_E8": {
-    "lean_toolchain": "leanprover/lean4:v4.37.0",
-    "mathlib_revision": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+    "lean_toolchain": "leanprover/lean4:v4.38.0-rc1",
+    "mathlib_revision": "59eeb892afd065d2c2235b764388c2ea2f47e00b",
     "module": "EtingofRepresentationTheory.Chapter6.Example6_4_9_EType",
     "source_sha256": "563650774530a41ffbcf496313e83172e6f3be0db8125fb80192dc50099c3b58"
   },
   "Etingof.Proposition5_22_2": {
-    "lean_toolchain": "leanprover/lean4:v4.37.0",
-    "mathlib_revision": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+    "lean_toolchain": "leanprover/lean4:v4.38.0-rc1",
+    "mathlib_revision": "59eeb892afd065d2c2235b764388c2ea2f47e00b",
     "module": "EtingofRepresentationTheory.Chapter5.Proposition5_22_2",
     "source_sha256": "8fb8b09def62f5b6e0706ce15c06ce9d577fa9a74c025c468842513981ff731e"
   },
   "Etingof.Proposition5_22_2_detRep": {
-    "lean_toolchain": "leanprover/lean4:v4.37.0",
-    "mathlib_revision": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+    "lean_toolchain": "leanprover/lean4:v4.38.0-rc1",
+    "mathlib_revision": "59eeb892afd065d2c2235b764388c2ea2f47e00b",
     "module": "EtingofRepresentationTheory.Chapter5.Proposition5_22_2",
     "source_sha256": "8fb8b09def62f5b6e0706ce15c06ce9d577fa9a74c025c468842513981ff731e"
   },
   "Etingof.topExtPowerRep_eq_det_smul": {
-    "lean_toolchain": "leanprover/lean4:v4.37.0",
-    "mathlib_revision": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+    "lean_toolchain": "leanprover/lean4:v4.38.0-rc1",
+    "mathlib_revision": "59eeb892afd065d2c2235b764388c2ea2f47e00b",
     "module": "EtingofRepresentationTheory.Chapter5.Proposition5_22_2",
     "source_sha256": "8fb8b09def62f5b6e0706ce15c06ce9d577fa9a74c025c468842513981ff731e"
   },
   "Etingof.topExteriorPowerRep_iso_detRep": {
-    "lean_toolchain": "leanprover/lean4:v4.37.0",
-    "mathlib_revision": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+    "lean_toolchain": "leanprover/lean4:v4.38.0-rc1",
+    "mathlib_revision": "59eeb892afd065d2c2235b764388c2ea2f47e00b",
     "module": "EtingofRepresentationTheory.Chapter5.Proposition5_22_2",
     "source_sha256": "8fb8b09def62f5b6e0706ce15c06ce9d577fa9a74c025c468842513981ff731e"
   }
