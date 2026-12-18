@@ -419,7 +419,14 @@ theorem twoRep_zero_not_isIndecomposable [DecidableEq Q] (i j : Q) :
     intro W a b e x _
     rw [hmaps e, LinearMap.zero_apply]
     exact (W b).zero_mem
-  have hcompl : ∀ v, IsCompl (W₁ v) (W₂ v) := fun _ => LinearMap.isCompl_range_inl_inr
+  have hcompl : ∀ v, IsCompl (W₁ v) (W₂ v) := fun v =>
+    (LinearMap.range_inl k (Fin (if v = i then 1 else 0) → k) (Fin (if v = j then 1 else 0) → k) ▸
+      LinearMap.range_inr k (Fin (if v = i then 1 else 0) → k) (Fin (if v = j then 1 else 0) → k) ▸
+      Submodule.isCompl_fst_snd k _ _ :
+      IsCompl (LinearMap.range (LinearMap.inl k (Fin (if v = i then 1 else 0) → k)
+          (Fin (if v = j then 1 else 0) → k)))
+        (LinearMap.range (LinearMap.inr k (Fin (if v = i then 1 else 0) → k)
+          (Fin (if v = j then 1 else 0) → k))))
   -- Neither summand is everywhere zero: `W₁ i` and `W₂ j` are one-dimensional.
   rcases hdecomp W₁ W₂ (hstable W₁) (hstable W₂) hcompl with h1 | h2
   · have hne : (LinearMap.inl k (Fin (if i = i then 1 else 0) → k)

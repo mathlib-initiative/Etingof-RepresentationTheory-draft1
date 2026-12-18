@@ -1,10 +1,10 @@
 {
   "generated_on": "2026-08-01",
   "method": "kernel source-level proof inventory plus successful repository-wide Mathlib linter build",
-  "build_log_sha256": "69f6d91450022e99402eab5e8230e463db59e7db29f8ac01dbc9f063ed17957e",
+  "build_log_sha256": "25eb05ede1c3d1f5aff5b3205cd0ee6d74118e60bd20a41b9e1a0ca443a2d17e",
   "build_log_archive": "progress/reviews/2026-08-01-stage3-5-build.log.gz",
   "dependency_evidence": "progress/reviews/2026-08-01-stage3-4-proof-terms.json",
-  "dependency_evidence_sha256": "90004bd26301a5273a38ad3c6af09018f1554b1eb79f55f2425aaf66382a0f33",
+  "dependency_evidence_sha256": "676525024a085e42aab3d3cc25c4e4e53193bddfad3e79142b73df50c7cac60e",
   "provider_item_count": 405,
   "source_level_proof_declaration_count": 11492,
   "kernel_proof_declaration_count_including_generated_helpers": 27362,
@@ -13856,7 +13856,7 @@
     },
     "EtingofRepresentationTheory.Chapter2.Problem2_16_3_Layers": {
       "source": "EtingofRepresentationTheory/Chapter2/Problem2_16_3_Layers.lean",
-      "source_sha256": "e93b24e958719fad603fc208de71e3059b17627e4fc38a62d3a68dfe3b77258e",
+      "source_sha256": "dc1e6d788ff48a94f18c8f429fe7b1595e537e39f7cb4fde9af7fa16276329fa",
       "source_level_proof_declaration_count": 130,
       "source_level_proof_declaration_names_sha256": "574071d5b142142ab0bc60b94977d4191cc48f57efe3841a4ce39277c8866d37",
       "diagnostics": [],
@@ -14701,7 +14701,7 @@
     },
     "EtingofRepresentationTheory.Chapter3.Problem3_9_3_TwoDim": {
       "source": "EtingofRepresentationTheory/Chapter3/Problem3_9_3_TwoDim.lean",
-      "source_sha256": "841ae863e5c7cf293056dc2c1aaf85ecf798c1dc6a8fb5d90db6ea42d497e151",
+      "source_sha256": "74e9e80b2acec07b91652fad729765d1aa949f97b542cddc6be16defc234dd24",
       "source_level_proof_declaration_count": 42,
       "source_level_proof_declaration_names_sha256": "30a4878ed2bdc5b18af2fb0049d52c5a6e3c9f1a372b809fa857213882084946",
       "diagnostics": [],

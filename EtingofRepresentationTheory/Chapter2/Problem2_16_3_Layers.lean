@@ -141,7 +141,8 @@ theorem dY_succ (j : ℕ) (u : g k 4) : dY k (j + 1) u = ⁅yb k 4, dY k j u⁆ 
   Function.iterate_succ_apply' _ _ _
 
 /-- The adjoint-y iteration formula for `dY_succ'`. -/
-theorem dY_succ' (j : ℕ) (u : g k 4) : dY k (j + 1) u = dY k j ⁅yb k 4, u⁆ := rfl
+theorem dY_succ' (j : ℕ) (u : g k 4) : dY k (j + 1) u = dY k j ⁅yb k 4, u⁆ :=
+  Function.iterate_succ_apply _ _ _
 
 /-- `Dⁱ (Dʲ u) = Dⁱ⁺ʲ u`. -/
 theorem dY_add (i j : ℕ) (u : g k 4) : dY k (i + j) u = dY k i (dY k j u) :=
