@@ -2966,7 +2966,7 @@ private lemma Etingof.GL2.pair_eq_of_sum_eq
       -- Key: ∑ (χ·ψ⁻¹)(c) relates to ∑ μ(c) for μ = χ·ψ⁻¹
       have hval_eq : ∀ (χ ψ : (GaloisField p n)ˣ →* ℂˣ) (c : (GaloisField p n)ˣ),
           (χ c : ℂ) * (↑(ψ c)⁻¹ : ℂ) = ((χ * ψ⁻¹) c : ℂ) := by
-        intro χ ψ c; simp [MonoidHom.mul_apply, MonoidHom.inv_apply, Units.val_mul]
+        intro χ ψ c; simp [mul_apply, inv_apply, Units.val_mul]
       -- LHS = ∑ μ₁(c) + ∑ μ₂(c) = 0 + 0 = 0
       have hlhs : ∑ c : (GaloisField p n)ˣ,
           ((chi1 c : ℂ) + (chi2 c : ℂ)) * (↑(chi1' c)⁻¹ : ℂ) = 0 := by

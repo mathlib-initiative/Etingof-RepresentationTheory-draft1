@@ -68,7 +68,7 @@ theorem numEmbed_intertwines (r : ℕ) (g : Matrix.GeneralLinearGroup (Fin N) k)
     Matrix.GeneralLinearGroup.val_det_apply g
   rw [charTwistRep_apply, numEmbed_apply, localRightRep_normalForm, ← numEmbed_apply, smul_smul]
   have hscal : ((detChar k N ^ r) g : k) * ((g : Matrix (Fin N) (Fin N) k).det)⁻¹ ^ r = 1 := by
-    rw [MonoidHom.pow_apply, Units.val_pow_eq_pow_val, hdet, ← mul_pow,
+    rw [pow_apply, Units.val_pow_eq_pow_val, hdet, ← mul_pow,
       mul_inv_cancel₀ (by rw [← hdet]; exact (detChar k N g).ne_zero), one_pow]
   rw [hscal, one_smul]
 
@@ -305,7 +305,7 @@ theorem rightHull_isSemisimple (k : Type) [Field k] [IsAlgClosed k] [CharZero k]
       = (rightHullSubrep φ).toRepresentation := by
     ext g v
     rw [charTwistRep_apply, charTwistRep_apply, smul_smul, ← Units.val_mul,
-      ← MonoidHom.mul_apply, inv_mul_cancel, MonoidHom.one_apply, Units.val_one, one_smul]
+      ← mul_apply, inv_mul_cancel, one_apply, Units.val_one, one_smul]
   have hfin := isSemisimpleModule_charTwistRep (detChar k N ^ r)⁻¹
     (charTwistRep (detChar k N ^ r) (rightHullSubrep φ).toRepresentation)
   rwa [huntwist] at hfin

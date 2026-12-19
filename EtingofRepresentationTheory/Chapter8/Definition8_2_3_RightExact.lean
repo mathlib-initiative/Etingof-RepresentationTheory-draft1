@@ -69,7 +69,7 @@ def homEquivToFun {B : Type u} [AddCommGroup B] (φ : tensorOver A N M →+ B) :
   map_add' m m' := by
     ext n
     simp only [AddMonoidHom.coe_comp, Function.comp_apply, LinearMap.toAddMonoidHom_coe,
-      TensorProduct.mk_apply, AddMonoidHom.add_apply]
+      TensorProduct.mk_apply, add_apply]
     rw [add_tmul, map_add, map_add]
   map_smul' x m := by
     ext n
@@ -204,7 +204,7 @@ noncomputable def tensorOverEquivTensor {A : Type u} [CommRing A] {N : Type u} [
       map_add' := fun m m' => by
         ext n
         simp only [map_add, LinearMap.add_apply, LinearMap.toAddMonoidHom_coe,
-          TensorProduct.mk_apply, AddMonoidHom.add_apply]
+          TensorProduct.mk_apply, add_apply]
       map_smul' := fun x m => by
         ext n
         simp only [LinearMap.toAddMonoidHom_coe, TensorProduct.mk_apply, RingHom.id_apply,
@@ -218,7 +218,7 @@ noncomputable def tensorOverEquivTensor {A : Type u} [CommRing A] {N : Type u} [
       map_add' := fun m m' => by
         ext n
         simp only [AddMonoidHom.coe_comp, Function.comp_apply, LinearMap.add_apply,
-          LinearMap.toAddMonoidHom_coe, TensorProduct.mk_apply, map_add, AddMonoidHom.add_apply] }
+          LinearMap.toAddMonoidHom_coe, TensorProduct.mk_apply, map_add, add_apply] }
   have hbal : ∀ (a : A) (m : M) (n : N), raw (a • m) n = raw m (a • n) := by
     intro a m n
     change (((a • m) ⊗ₜ[ℤ] n : TensorProduct ℤ M N) : tensorOver A N M)

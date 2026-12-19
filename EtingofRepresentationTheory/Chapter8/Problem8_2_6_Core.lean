@@ -105,7 +105,7 @@ instance (A : Type u) [Ring A] (M : ModuleCat.{u} Aᵐᵒᵖ) :
     induction y with
     | tmul m n =>
       simp only [tensorLeftFunctor, AddCommGrpCat.hom_ofHom, AddCommGrpCat.hom_add,
-        AddMonoidHom.add_apply, tensorSndMap_mk, ModuleCat.hom_add, LinearMap.add_apply,
+        tensorSndMap_mk, ModuleCat.hom_add, LinearMap.add_apply,
         tmul_add]
       exact map_add (QuotientAddGroup.mk' (Etingof.balancedSubgroup A N' M)) _ _
     | add a b ha hb =>

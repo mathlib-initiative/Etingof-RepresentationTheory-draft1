@@ -131,7 +131,7 @@ a single `det`-power twist. -/
 theorem charTwistRep_charTwistRep (c₁ c₂ : G →* kˣ) (ρ : Representation k G V) :
     charTwistRep c₁ (charTwistRep c₂ ρ) = charTwistRep (c₁ * c₂) ρ := by
   ext g v
-  simp only [charTwistRep_apply, MonoidHom.mul_apply, Units.val_mul, smul_smul]
+  simp only [charTwistRep_apply, mul_apply, Units.val_mul, smul_smul]
 
 /-! ### The determinant character and the twisted quotient `(A/det) ⊗ χ⁻ʳ` -/
 
@@ -281,7 +281,7 @@ theorem glWeightSpaceℤ_quotDetTwist (k : Type*) [Field k] (N : ℕ) (r : ℕ)
   have hcne : c ≠ 0 := Units.ne_zero _
   have htwist : quotDetTwistRep k N r g = c • quotDetRep k N g := by
     change ((detChar k N ^ (-(r : ℤ))) g : k) • quotDetRep k N g = _
-    rw [MonoidHom.zpow_apply, hdet]
+    rw [pow_apply, hdet]
   -- The two diagonal-action eigenscalars are related by `c`: `c · t^{μ i + r} = t^{μ i}`.
   have hscal : c * ((t ^ (μ i + (r : ℤ)) : kˣ) : k) = ((t ^ μ i : kˣ) : k) := by
     have hexp : (-(r : ℤ)) + (μ i + (r : ℤ)) = μ i := by ring

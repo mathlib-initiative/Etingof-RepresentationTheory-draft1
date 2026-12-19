@@ -757,7 +757,7 @@ theorem indZ2_trivPlus_decomp :
     rw [ind_finrank_eq_scalar, sum_cyclic gen2_orderOf gen2_zpowers, Fin.sum_univ_two]
     congr 1
     simp only [Fin.val_zero, Fin.val_one, pow_zero, pow_one, gen2_val,
-      charRep_character, MonoidHom.one_apply, Units.val_one, mul_one, inv_one, OneMemClass.coe_one]
+      charRep_character, one_apply, Units.val_one, mul_one, inv_one, OneMemClass.coe_one]
   rcases S3_simple_iso S with h | h | h
   · -- S ≅ trivRep : multiplicity 1 = 0 + 1
     obtain ⟨e⟩ := h
@@ -862,7 +862,7 @@ theorem indZ3_trivPlus_decomp :
     have hL : (finrank ℂ (S ⟶ FDRep.of (Etingof.Definition5_8_1 Z3
         (charRep (1 : ↥Z3 →* ℂˣ)))) : ℂ) = 1 := by
       rw [indZ3_finrank_eq]
-      simp only [hc, trivRep_character, MonoidHom.one_apply, inv_one, Units.val_one]
+      simp only [hc, trivRep_character, one_apply, inv_one, Units.val_one]
       rw [invOf_smul_eq_iff, Z3_card, smul_eq_mul]; norm_num
     have hR : finrank ℂ (S ⟶ trivRep ⊞ signRep) = 1 := by
       rw [finrank_hom_biprod, FDRep.finrank_hom_simple_simple S trivRep,
@@ -876,7 +876,7 @@ theorem indZ3_trivPlus_decomp :
         (charRep (1 : ↥Z3 →* ℂˣ)))) : ℂ) = 1 := by
       rw [indZ3_finrank_eq]
       simp only [hc, signRep_char_one, signRep_char_cycle, signRep_char_cycle_sq,
-        MonoidHom.one_apply, inv_one, Units.val_one]
+        one_apply, inv_one, Units.val_one]
       rw [invOf_smul_eq_iff, Z3_card, smul_eq_mul]; norm_num
     have hR : finrank ℂ (S ⟶ trivRep ⊞ signRep) = 1 := by
       rw [finrank_hom_biprod, FDRep.finrank_hom_simple_simple S trivRep,
@@ -891,7 +891,7 @@ theorem indZ3_trivPlus_decomp :
         (charRep (1 : ↥Z3 →* ℂˣ)))) : ℂ) = 0 := by
       rw [indZ3_finrank_eq]
       simp only [hc, stdRep_char_one, stdRep_char_cycle, stdRep_char_cycle_sq,
-        MonoidHom.one_apply, inv_one, Units.val_one]
+        one_apply, inv_one, Units.val_one]
       rw [invOf_smul_eq_iff, Z3_card, smul_eq_mul]; norm_num
     have hR : finrank ℂ (S ⟶ trivRep ⊞ signRep) = 0 := by
       rw [finrank_hom_biprod, FDRep.finrank_hom_simple_simple S trivRep,

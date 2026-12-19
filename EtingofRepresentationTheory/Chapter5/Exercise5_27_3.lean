@@ -72,7 +72,7 @@ private lemma sum_monoidHom_units_cast_eq {A : Type} [CommGroup A] [Fintype A]
   split
   · rename_i h
     subst h
-    simp only [MonoidHom.one_apply, Units.val_one, Finset.sum_const, Finset.card_univ,
+    simp only [one_apply, Units.val_one, Finset.sum_const, Finset.card_univ,
       nsmul_eq_mul, mul_one]
   · rename_i h
     have hne : (Units.coeHom ℂ).comp ψ ≠ 1 := by
@@ -80,7 +80,7 @@ private lemma sum_monoidHom_units_cast_eq {A : Type} [CommGroup A] [Fintype A]
       apply h
       ext a
       have h1 : (↑(ψ a) : ℂ) = 1 := DFunLike.congr_fun habs a
-      rw [MonoidHom.one_apply, Units.val_one]
+      rw [one_apply, Units.val_one]
       exact h1
     have := sum_hom_units_eq_zero ((Units.coeHom ℂ).comp ψ) hne
     rw [← this]

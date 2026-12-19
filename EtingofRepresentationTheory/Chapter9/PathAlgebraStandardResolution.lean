@@ -182,7 +182,7 @@ theorem Rbilin_balanced (s : Q → k) (a : PathAlgebra k Q) (m : restrictObj M) 
   induction a using Finsupp.induction_linear with
   | zero => simp
   | add f g hf hg =>
-      rw [smul_add, map_add, AddMonoidHom.add_apply, hf, hg, map_add, AddMonoidHom.add_apply]
+      rw [smul_add, map_add, add_apply, hf, hg, map_add, add_apply]
   | single x c =>
       rw [vertex_smul_def, single_mul_vertexEmbedding, Finsupp.smul_single, smul_eq_mul,
         Rbilin_single, Rbilin_single, consContrib_balanced]
@@ -208,12 +208,12 @@ theorem Rbilin_mul_arrowInclusion (a : PathAlgebra k Q) (v : ArrowTgt k Q) (m : 
   induction a using Finsupp.induction_linear with
   | zero => simp
   | add f g hf hg =>
-      rw [add_mul, map_add, AddMonoidHom.add_apply, hf, hg, TensorProduct.add_tmul]
+      rw [add_mul, map_add, add_apply, hf, hg, TensorProduct.add_tmul]
   | single x c =>
       induction v using Finsupp.induction_linear with
       | zero => simp
       | add v w hv hw =>
-          rw [map_add, mul_add, map_add, AddMonoidHom.add_apply, hv, hw,
+          rw [map_add, mul_add, map_add, add_apply, hv, hw,
             TensorProduct.add_tmul, TensorProduct.tmul_add]
       | single y d =>
           rw [arrowInclusion_single]
@@ -250,7 +250,7 @@ theorem Rbilin_mul_arrowInclusion (a : PathAlgebra k Q) (v : ArrowTgt k Q) (m : 
               simp only [ArrowIndex.src_mk, Pi.single_eq_of_ne (Ne.symm hbc), zero_mul,
                 Finsupp.single_zero]
             rw [arrowElt, ArrowIndex.toPathIndex, ofPath_mul_ofPath, compSingle_eq_zero _ _ hbc,
-              smul_zero, map_zero, AddMonoidHom.zero_apply]
+              smul_zero, map_zero, zero_apply]
             symm
             rw [show (c • ofPath (⟨a₀, b₀, p⟩ : QuiverPathIndex Q) : PathAlgebra k Q)
                   = (Pi.single b₀ 1 : Q → k) • (c • ofPath (⟨a₀, b₀, p⟩ : QuiverPathIndex Q))

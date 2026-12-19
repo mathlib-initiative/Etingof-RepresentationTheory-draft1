@@ -99,7 +99,7 @@ theorem intertwines_of_fdRepIso [FiniteDimensional k V₁] [FiniteDimensional k 
 theorem charTwistRep_one (ρ : Representation k G V₁) :
     charTwistRep (1 : G →* kˣ) ρ = ρ := by
   ext g v
-  simp only [charTwistRep_apply, MonoidHom.one_apply, Units.val_one, one_smul]
+  simp only [charTwistRep_apply, one_apply, Units.val_one, one_smul]
 
 end Helpers
 

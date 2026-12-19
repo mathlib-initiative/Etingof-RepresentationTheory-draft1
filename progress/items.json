@@ -33508,12 +33508,11 @@
         "EtingofRepresentationTheory.Chapter5.Lemma5_15_3"
       ],
       "source_level_proof_declarations_reviewed": 1,
-      "diagnostic_count": 18,
+      "diagnostic_count": 17,
       "diagnostic_categories": [
         "flexible_tactic",
         "heartbeat_comment",
-        "long_line",
-        "prime_tactic"
+        "long_line"
       ],
       "result": "proof_review_screened_with_dispositions",
       "proof_polish_issue": 8353,

@@ -74,7 +74,7 @@ lemma trivRep_not_iso_signRep : ¬ Nonempty (trivRep ≅ signRep) := by
   rw [show trivRep = FDRep.of (charRep (1 : S4 →* ℂˣ)) from rfl,
       show signRep = FDRep.of (charRep signHom) from rfl,
       charRep_character, charRep_character] at h
-  simp only [MonoidHom.one_apply, Units.val_one, signHom_coe] at h
+  simp only [one_apply, Units.val_one, signHom_coe] at h
   rw [show Equiv.Perm.sign (Equiv.swap (0 : Fin 4) 1) = -1 from by decide] at h
   norm_num at h
 

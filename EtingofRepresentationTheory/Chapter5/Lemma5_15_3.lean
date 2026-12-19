@@ -34,7 +34,8 @@ theorem Etingof.Lemma5_15_3
   have h_cauchy : Matrix.det (Matrix.of (fun i j => 1 / ((z i) - (y j)))) = (∏ i, ∏ j ∈ Finset.Ioi i, ((z j) - (z i))) * (∏ i, ∏ j ∈ Finset.Ioi i, ((y i) - (y j))) / (∏ i, ∏ j, ((z i) - (y j))) := by
     have h_cauchy_det : ∀ (N : ℕ) (z y : Fin N → ℂ), (∀ i j, z i ≠ y j) → Matrix.det (Matrix.of (fun i j => 1 / ((z i) - (y j)))) = (∏ i, ∏ j ∈ Finset.Ioi i, ((z j) - (z i))) * (∏ i, ∏ j ∈ Finset.Ioi i, ((y i) - (y j))) / (∏ i, ∏ j, ((z i) - (y j))) := by
       intro N z y hzy;
-      induction' N with N ih <;> simp +decide [ Fin.prod_univ_succ, Finset.prod_mul_distrib ] at *;
+      induction N <;> simp +decide [ Fin.prod_univ_succ, Finset.prod_mul_distrib ] at *;
+      rename_i N ih
       have h_factor : Matrix.det (Matrix.of (fun i j => (z i - y j)⁻¹)) = (z 0 - y 0)⁻¹ * Matrix.det (Matrix.of (fun i j => (z (Fin.succ i) - y (Fin.succ j))⁻¹ - (z (Fin.succ i) - y 0)⁻¹ * (z 0 - y (Fin.succ j))⁻¹ * (z 0 - y 0))) := by
         have h_factor : Matrix.det (Matrix.of (fun i j => (z i - y j)⁻¹)) = Matrix.det (Matrix.of (fun i j => if i = 0 then (z 0 - y j)⁻¹ else if j = 0 then 0 else (z i - y j)⁻¹ - (z i - y 0)⁻¹ * (z 0 - y j)⁻¹ * (z 0 - y 0))) := by
           have h_row_ops : ∃ P : Matrix (Fin (N + 1)) (Fin (N + 1)) ℂ, P.det = 1 ∧ P * Matrix.of (fun i j => (z i - y j)⁻¹) = Matrix.of (fun i j => if i = 0 then (z 0 - y j)⁻¹ else if j = 0 then 0 else (z i - y j)⁻¹ - (z i - y 0)⁻¹ * (z 0 - y j)⁻¹ * (z 0 - y 0)) := by

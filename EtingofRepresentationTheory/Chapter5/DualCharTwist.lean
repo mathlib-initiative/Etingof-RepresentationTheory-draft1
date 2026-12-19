@@ -36,6 +36,6 @@ theorem dual_charTwistRep (c : G →* kˣ) (ρ : Representation k G V) :
   simp only [Representation.dual_apply, Module.Dual.transpose_apply, LinearMap.comp_apply,
     charTwistRep_apply, LinearMap.smul_apply, map_smul, smul_eq_mul]
   congr 1
-  rw [map_inv, MonoidHom.inv_apply]
+  rw [map_inv, inv_apply]
 
 end Etingof

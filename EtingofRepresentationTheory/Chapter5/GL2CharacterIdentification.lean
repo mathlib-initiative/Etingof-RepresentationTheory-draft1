@@ -536,7 +536,7 @@ theorem character_complementW [Fintype (GaloisField p n)] [DecidableEq (GaloisFi
   rw [Etingof.GL2.character_complementW_eq, hchar,
     Etingof.GL2.sum_rootIndicator_swap p n (M 1 0) (M 0 0 - M 1 1) (M 0 1),
     Etingof.GL2.character_detChar, Fintype.sum_option, hW]
-  simp only [Etingof.GL2.rootIndicator, Finset.sum_boole, MonoidHom.one_apply, Units.val_one]
+  simp only [Etingof.GL2.rootIndicator, Finset.sum_boole, one_apply, Units.val_one]
 
 /-- **Deliverable 3.** Evaluating `Etingof.GL2.character_complementW` at `g = 1` gives the
 dimension of `W₁` with no hypothesis on `n`: `dim W₁ = q`. (`Theorem5_25_2_part2` records the

@@ -255,7 +255,7 @@ theorem exists_detTwist_polyEmbedding_of_simple_subrep
     rw [LinearMap.smul_apply, charTwistRep_apply, charTwistRep_apply, smul_smul]
     congr 1
     have hd : (Matrix.GeneralLinearGroup.det g : k) = (detChar k n g : k) := rfl
-    rw [hd, MonoidHom.pow_apply, MonoidHom.pow_apply, Units.val_pow_eq_pow_val,
+    rw [hd, pow_apply, pow_apply, Units.val_pow_eq_pow_val,
       Units.val_pow_eq_pow_val, pow_add]
     ring
   have hPoly : IsPolynomialRepresentation n
@@ -414,7 +414,7 @@ theorem exists_detTwistNeg_schurModule_realization_of_simple
     rw [hMrep]
     ext g' x
     rw [charTwistRep_apply, charTwistRep_apply, smul_smul, ← Units.val_mul,
-      ← MonoidHom.mul_apply, inv_mul_cancel, MonoidHom.one_apply, Units.val_one, one_smul]
+      ← mul_apply, inv_mul_cancel, one_apply, Units.val_one, one_smul]
   rw [huntwist, hchar_inv] at htw
   exact htw g v
 

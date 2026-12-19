@@ -209,7 +209,7 @@ theorem tensor_character_char_char (χ χ' : Heisenberg p →* ℂˣ) (g : Heise
     LinearMap.trace ℂ ℂ (Etingof.Example4_3_S3.charRep χ g) *
         LinearMap.trace ℂ ℂ (Etingof.Example4_3_S3.charRep χ' g) =
       LinearMap.trace ℂ ℂ (Etingof.Example4_3_S3.charRep (χ * χ') g) := by
-  rw [character_charRep, character_charRep, character_charRep, MonoidHom.mul_apply, Units.val_mul]
+  rw [character_charRep, character_charRep, character_charRep, mul_apply, Units.val_mul]
 
 /-- **Tensor product of a character with `R_z`.** For a one-dimensional character `χ` and a
 `p`-dimensional `R_z` (`z ≠ 1`), the character of `χ ⊗ R_z` equals that of `R_z`, i.e.
@@ -379,7 +379,7 @@ def tensorIsoCharChar (χ χ' : Heisenberg p →* ℂˣ) :
       = (Etingof.Example4_3_S3.charRep (χ * χ')) g ((TensorProduct.lid ℂ ℂ) (a ⊗ₜ[ℂ] b))
     simp only [TensorProduct.map_tmul, TensorProduct.lid_tmul, Etingof.Example4_3_S3.charRep,
       MonoidHom.coe_mk, OneHom.coe_mk, LinearMap.smul_apply, LinearMap.id_coe, id_eq,
-      MonoidHom.mul_apply, Units.val_mul, smul_eq_mul]
+      mul_apply, Units.val_mul, smul_eq_mul]
     ring
 
 omit [Fact p.Prime] in

@@ -735,7 +735,7 @@ private def trivialFDRep (G : Type) [Group G] [Fintype G] : FDRep ℂ G :=
 private theorem trivialFDRep_character (G : Type) [Group G] [Fintype G] (g : G) :
     (trivialFDRep G).character g = 1 := by
   change LinearMap.trace ℂ _ ((trivialRep G) g) = 1
-  simp [trivialRep, MonoidHom.one_apply, LinearMap.trace_one, Module.finrank_self]
+  simp [trivialRep, LinearMap.trace_one, Module.finrank_self]
 
 open CategoryTheory in
 /-- A full faithful functor preserving monomorphisms reflects Simple objects. -/

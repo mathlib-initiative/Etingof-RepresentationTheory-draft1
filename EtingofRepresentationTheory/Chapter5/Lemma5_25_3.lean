@@ -88,7 +88,7 @@ private lemma Etingof.qm1_char_nontrivial
   apply hk
   have := congr_fun (congr_arg DFunLike.coe h) k
   simp only [qm1_char, MonoidHom.coe_comp, Function.comp_apply, powMonoidHom_apply,
-    MonoidHom.one_apply] at this
+    one_apply] at this
   -- this : ν(k)^{q-1} = 1, need to show ν(k)^q = ν(k)
   have hq_pos : 0 < Fintype.card (GaloisField p n) := Fintype.card_pos
   rw [show Fintype.card (GaloisField p n) = Fintype.card (GaloisField p n) - 1 + 1

@@ -1004,7 +1004,7 @@ theorem rhsRep_character [NeZero N] (g : DihedralGroup N) :
     (FDRep.of (rhsRep N)).character g = 1 + chiSign N g + chiRot2 N g := by
   rw [rhsRep, char_prod, char_prod, charRep_character, charRep_character,
     chiRot2_eq_Vrep2_character, signHom_val_eq_chiSign]
-  simp only [MonoidHom.one_apply, Units.val_one]
+  simp only [one_apply, Units.val_one]
   ring
 
 /-- **Part (b), isomorphism-level decomposition.** As representations of `DihedralGroup N`,

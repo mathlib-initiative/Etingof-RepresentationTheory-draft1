@@ -106,7 +106,7 @@ end TwistShift
 `diagUnit i t` (whose determinant is `t`). -/
 theorem detChar_zpow_diagUnit (k : Type*) [Field k] (N : ℕ) (z : ℤ) (i : Fin N) (t : kˣ) :
     (detChar k N ^ z) (diagUnit k N i t) = t ^ z := by
-  rw [MonoidHom.zpow_apply]
+  rw [pow_apply]
   congr 1
   -- `detChar (diagUnit i t) = t`: the determinant of the diagonal torus unit is `t`.
   apply Units.ext
