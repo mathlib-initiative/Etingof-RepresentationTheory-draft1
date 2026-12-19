@@ -103,7 +103,7 @@ theorem isAlgebraic_charTwist_detChar_natPow {Y : Type} [AddCommGroup Y] [Module
       ext v
       simp only [charTwistRep_apply, LinearMap.smul_apply]
       rw [show (((m + 1 : ℕ)) : ℤ) = ((m : ℕ) : ℤ) + 1 by push_cast; ring,
-        zpow_add_one, MonoidHom.mul_apply, Units.val_mul, mul_comm, mul_smul]
+        zpow_add_one, mul_apply, Units.val_mul, mul_comm, mul_smul]
     rw [hfun]
     exact ih.detTwist
 

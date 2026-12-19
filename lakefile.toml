@@ -23,7 +23,7 @@ weak.linter.longDeclaration = false
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
-rev = "v4.38.0-rc1"
+rev = "v4.38.0-rc2"
 
 [[lean_lib]]
 name = "EtingofRepresentationTheory"

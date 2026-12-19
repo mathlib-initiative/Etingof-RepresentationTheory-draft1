@@ -207,7 +207,7 @@ noncomputable def stdδΦBilin :
   map_add' v w := by
     ext m
     simp only [map_add, AddMonoidHom.coe_mk, ZeroHom.coe_mk, TensorProduct.add_tmul,
-      AddMonoidHom.add_apply]
+      add_apply]
 
 theorem stdδΦBilin_apply (v : ArrowTgt k Q) (m : restrictObj M) :
     stdδΦBilin M v m = arrowInclusion v ⊗ₜ[Q → k] m := rfl
@@ -264,7 +264,7 @@ noncomputable def stdδΨBilin :
   map_add' v w := by
     ext m
     simp only [map_add, AddMonoidHom.coe_mk, ZeroHom.coe_mk, add_smul, TensorProduct.tmul_add,
-      AddMonoidHom.add_apply]
+      add_apply]
 
 theorem stdδΨBilin_apply (v : ArrowTgt k Q) (m : restrictObj M) :
     stdδΨBilin M v m

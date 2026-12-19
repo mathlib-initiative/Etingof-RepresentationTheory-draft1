@@ -2,12 +2,12 @@
   "generated_on": "2026-08-01",
   "method": "Lean imported kernel terms with allowOpaque := true; maximal acyclic item projection",
   "source_proof_inventory_policy": "Conservative source-facing theorem/opaque inventory: private declarations are retained; only anchored compiler-helper name forms are excluded. The inventory may retain other generated declarations, so it is a coverage superset rather than an exact syntax count.",
-  "lean_toolchain": "leanprover/lean4:v4.38.0-rc1",
+  "lean_toolchain": "leanprover/lean4:v4.38.0-rc2",
   "extractor_sha256": "ad77beb2df52eb1baf40d38935bccb2beec8ad214e8b7443094c314117555b9d",
-  "build_log_sha256": "25eb05ede1c3d1f5aff5b3205cd0ee6d74118e60bd20a41b9e1a0ca443a2d17e",
+  "build_log_sha256": "a5c75881079509a672804810fb5c1756cde690c6ee5645b8a7d0c258974b2765",
   "import_dag_baseline": "dependencies/import-dag-stage3-4-baseline.json",
   "import_dag_baseline_sha256": "7cda493a0c96b55bffe0ef6f7c200bd9f1e410196192d1b16f906a34d17396e3",
-  "raw_extraction_sha256": "e86285be700cd1c88bf99c789b177ae2c3325512e293ec4101f02051d7095922",
+  "raw_extraction_sha256": "90228f7e76126116b994250eba12cae0ab2d71f9f5835a3930a29d6098cb0e0c",
   "raw_extraction_archive": "progress/reviews/2026-08-01-stage3-4-proof-terms.tsv.gz",
   "module_count": 840,
   "declaration_count": 33463,
@@ -906,6 +906,15 @@
       "distance": 0,
       "other_explicit_claimants": []
     },
+    "EtingofRepresentationTheory.Chapter2.Proposition2_7_1_ii": {
+      "owner": "Chapter2/Discussion_2.7_intro",
+      "basis": "explicit_provider_tiebreak",
+      "seed_module": "EtingofRepresentationTheory.Chapter2.Proposition2_7_1_ii",
+      "distance": 0,
+      "other_explicit_claimants": [
+        "Chapter2/Proposition2.7.1"
+      ]
+    },
     "EtingofRepresentationTheory.Chapter2.Proposition2_7_1": {
       "owner": "Chapter2/Proposition2.7.1",
       "basis": "exact_item_stem",
@@ -914,15 +923,6 @@
       "other_explicit_claimants": [
         "Chapter2/Discussion_2.7_intro",
         "Chapter2/Discussion_faithful_example"
-      ]
-    },
-    "EtingofRepresentationTheory.Chapter2.Proposition2_7_1_ii": {
-      "owner": "Chapter2/Discussion_2.7_intro",
-      "basis": "explicit_provider_tiebreak",
-      "seed_module": "EtingofRepresentationTheory.Chapter2.Proposition2_7_1_ii",
-      "distance": 0,
-      "other_explicit_claimants": [
-        "Chapter2/Proposition2.7.1"
       ]
     },
     "EtingofRepresentationTheory.Chapter2.FaithfulWeylModule": {
@@ -962,31 +962,10 @@
       "distance": 0,
       "other_explicit_claimants": []
     },
-    "EtingofRepresentationTheory.Chapter2.Problem2_7_5_Exhaustive": {
-      "owner": "Chapter2/Problem2.7.5",
-      "basis": "explicit_provider_tiebreak",
-      "seed_module": "EtingofRepresentationTheory.Chapter2.Problem2_7_5_Exhaustive",
-      "distance": 0,
-      "other_explicit_claimants": []
-    },
     "EtingofRepresentationTheory.Chapter2.Problem2_7_5_Converse": {
       "owner": "Chapter2/Problem2.7.5",
       "basis": "explicit_provider_tiebreak",
       "seed_module": "EtingofRepresentationTheory.Chapter2.Problem2_7_5_Converse",
-      "distance": 0,
-      "other_explicit_claimants": []
-    },
-    "EtingofRepresentationTheory.Chapter2.Problem2_7_5": {
-      "owner": "Chapter2/Problem2.7.5",
-      "basis": "exact_item_stem",
-      "seed_module": "EtingofRepresentationTheory.Chapter2.Problem2_7_5",
-      "distance": 0,
-      "other_explicit_claimants": []
-    },
-    "EtingofRepresentationTheory.Chapter2.Problem2_7_5_Family": {
-      "owner": "Chapter2/Problem2.7.5",
-      "basis": "explicit_provider_tiebreak",
-      "seed_module": "EtingofRepresentationTheory.Chapter2.Problem2_7_5_Family",
       "distance": 0,
       "other_explicit_claimants": []
     },
@@ -997,10 +976,31 @@
       "distance": 0,
       "other_explicit_claimants": []
     },
+    "EtingofRepresentationTheory.Chapter2.Problem2_7_5_Exhaustive": {
+      "owner": "Chapter2/Problem2.7.5",
+      "basis": "explicit_provider_tiebreak",
+      "seed_module": "EtingofRepresentationTheory.Chapter2.Problem2_7_5_Exhaustive",
+      "distance": 0,
+      "other_explicit_claimants": []
+    },
     "EtingofRepresentationTheory.Chapter2.Problem2_7_5_Iso": {
       "owner": "Chapter2/Problem2.7.5",
       "basis": "explicit_provider_tiebreak",
       "seed_module": "EtingofRepresentationTheory.Chapter2.Problem2_7_5_Iso",
+      "distance": 0,
+      "other_explicit_claimants": []
+    },
+    "EtingofRepresentationTheory.Chapter2.Problem2_7_5_Family": {
+      "owner": "Chapter2/Problem2.7.5",
+      "basis": "explicit_provider_tiebreak",
+      "seed_module": "EtingofRepresentationTheory.Chapter2.Problem2_7_5_Family",
+      "distance": 0,
+      "other_explicit_claimants": []
+    },
+    "EtingofRepresentationTheory.Chapter2.Problem2_7_5": {
+      "owner": "Chapter2/Problem2.7.5",
+      "basis": "exact_item_stem",
+      "seed_module": "EtingofRepresentationTheory.Chapter2.Problem2_7_5",
       "distance": 0,
       "other_explicit_claimants": []
     },
@@ -1228,10 +1228,10 @@
       "distance": 0,
       "other_explicit_claimants": []
     },
-    "EtingofRepresentationTheory.Chapter2.Problem2_11_3_SymPowBasis": {
+    "EtingofRepresentationTheory.Chapter2.Problem2_11_3_SymExtSubspace": {
       "owner": "Chapter2/Problem2.11.3",
       "basis": "explicit_provider_tiebreak",
-      "seed_module": "EtingofRepresentationTheory.Chapter2.Problem2_11_3_SymPowBasis",
+      "seed_module": "EtingofRepresentationTheory.Chapter2.Problem2_11_3_SymExtSubspace",
       "distance": 0,
       "other_explicit_claimants": []
     },
@@ -1249,10 +1249,10 @@
       "distance": 0,
       "other_explicit_claimants": []
     },
-    "EtingofRepresentationTheory.Chapter2.Problem2_11_3_SymExtSubspace": {
+    "EtingofRepresentationTheory.Chapter2.Problem2_11_3_SymPowBasis": {
       "owner": "Chapter2/Problem2.11.3",
       "basis": "explicit_provider_tiebreak",
-      "seed_module": "EtingofRepresentationTheory.Chapter2.Problem2_11_3_SymExtSubspace",
+      "seed_module": "EtingofRepresentationTheory.Chapter2.Problem2_11_3_SymPowBasis",
       "distance": 0,
       "other_explicit_claimants": []
     },
@@ -1335,6 +1335,13 @@
       "distance": 0,
       "other_explicit_claimants": []
     },
+    "EtingofRepresentationTheory.Chapter2.Problem2_15_1_complete_reducibility": {
+      "owner": "Chapter2/Problem2.15.1",
+      "basis": "explicit_provider_tiebreak",
+      "seed_module": "EtingofRepresentationTheory.Chapter2.Problem2_15_1_complete_reducibility",
+      "distance": 0,
+      "other_explicit_claimants": []
+    },
     "EtingofRepresentationTheory.Chapter2.Problem2_15_1_a_e": {
       "owner": "Chapter2/Problem2.15.1",
       "basis": "explicit_provider_tiebreak",
@@ -1349,6 +1356,13 @@
       "distance": 0,
       "other_explicit_claimants": []
     },
+    "EtingofRepresentationTheory.Chapter2.Problem2_15_1_m_Module": {
+      "owner": "Chapter2/Problem2.15.1",
+      "basis": "explicit_provider_tiebreak",
+      "seed_module": "EtingofRepresentationTheory.Chapter2.Problem2_15_1_m_Module",
+      "distance": 0,
+      "other_explicit_claimants": []
+    },
     "EtingofRepresentationTheory.Chapter2.Problem2_15_1_n": {
       "owner": "Chapter2/Problem2.15.1",
       "basis": "explicit_provider_tiebreak",
@@ -1360,20 +1374,6 @@
       "owner": "Chapter2/Problem2.15.1",
       "basis": "explicit_provider_tiebreak",
       "seed_module": "EtingofRepresentationTheory.Chapter2.Problem2_15_1_l_uniqueness",
-      "distance": 0,
-      "other_explicit_claimants": []
-    },
-    "EtingofRepresentationTheory.Chapter2.Problem2_15_1_complete_reducibility": {
-      "owner": "Chapter2/Problem2.15.1",
-      "basis": "explicit_provider_tiebreak",
-      "seed_module": "EtingofRepresentationTheory.Chapter2.Problem2_15_1_complete_reducibility",
-      "distance": 0,
-      "other_explicit_claimants": []
-    },
-    "EtingofRepresentationTheory.Chapter2.Problem2_15_1_m_Module": {
-      "owner": "Chapter2/Problem2.15.1",
-      "basis": "explicit_provider_tiebreak",
-      "seed_module": "EtingofRepresentationTheory.Chapter2.Problem2_15_1_m_Module",
       "distance": 0,
       "other_explicit_claimants": []
     },
@@ -1398,59 +1398,10 @@
       "distance": 0,
       "other_explicit_claimants": []
     },
-    "EtingofRepresentationTheory.Chapter2.Problem2_16_3_Bidegree": {
-      "owner": "Chapter2/Problem2.16.3",
-      "basis": "explicit_provider_tiebreak",
-      "seed_module": "EtingofRepresentationTheory.Chapter2.Problem2_16_3_Bidegree",
-      "distance": 0,
-      "other_explicit_claimants": []
-    },
-    "EtingofRepresentationTheory.Chapter2.Problem2_16_3_Cocycle": {
-      "owner": "Chapter2/Problem2.16.3",
-      "basis": "explicit_provider_tiebreak",
-      "seed_module": "EtingofRepresentationTheory.Chapter2.Problem2_16_3_Cocycle",
-      "distance": 0,
-      "other_explicit_claimants": []
-    },
-    "EtingofRepresentationTheory.Chapter2.Problem2_16_3_CocycleRecurrence": {
-      "owner": "Chapter2/Problem2.16.3",
-      "basis": "explicit_provider_tiebreak",
-      "seed_module": "EtingofRepresentationTheory.Chapter2.Problem2_16_3_CocycleRecurrence",
-      "distance": 0,
-      "other_explicit_claimants": []
-    },
-    "EtingofRepresentationTheory.Chapter2.Problem2_16_3_CocycleVanishing": {
-      "owner": "Chapter2/Problem2.16.3",
-      "basis": "explicit_provider_tiebreak",
-      "seed_module": "EtingofRepresentationTheory.Chapter2.Problem2_16_3_CocycleVanishing",
-      "distance": 0,
-      "other_explicit_claimants": []
-    },
-    "EtingofRepresentationTheory.Chapter2.Problem2_16_3_Commutation": {
-      "owner": "Chapter2/Problem2.16.3",
-      "basis": "explicit_provider_tiebreak",
-      "seed_module": "EtingofRepresentationTheory.Chapter2.Problem2_16_3_Commutation",
-      "distance": 0,
-      "other_explicit_claimants": []
-    },
-    "EtingofRepresentationTheory.Chapter2.Problem2_16_3_CocycleCombinatorics": {
-      "owner": "Chapter2/Problem2.16.3",
-      "basis": "explicit_provider_tiebreak",
-      "seed_module": "EtingofRepresentationTheory.Chapter2.Problem2_16_3_CocycleCombinatorics",
-      "distance": 0,
-      "other_explicit_claimants": []
-    },
     "EtingofRepresentationTheory.Chapter2.Problem2_16_3_Kernel": {
       "owner": "Chapter2/Problem2.16.3",
       "basis": "explicit_provider_tiebreak",
       "seed_module": "EtingofRepresentationTheory.Chapter2.Problem2_16_3_Kernel",
-      "distance": 0,
-      "other_explicit_claimants": []
-    },
-    "EtingofRepresentationTheory.Chapter2.Problem2_16_3_Layers": {
-      "owner": "Chapter2/Problem2.16.3",
-      "basis": "explicit_provider_tiebreak",
-      "seed_module": "EtingofRepresentationTheory.Chapter2.Problem2_16_3_Layers",
       "distance": 0,
       "other_explicit_claimants": []
     },
@@ -1461,17 +1412,17 @@
       "distance": 0,
       "other_explicit_claimants": []
     },
-    "EtingofRepresentationTheory.Chapter2.Problem2_16_3_Tower": {
+    "EtingofRepresentationTheory.Chapter2.Problem2_16_3_Layers": {
       "owner": "Chapter2/Problem2.16.3",
       "basis": "explicit_provider_tiebreak",
-      "seed_module": "EtingofRepresentationTheory.Chapter2.Problem2_16_3_Tower",
+      "seed_module": "EtingofRepresentationTheory.Chapter2.Problem2_16_3_Layers",
       "distance": 0,
       "other_explicit_claimants": []
     },
-    "EtingofRepresentationTheory.Chapter2.Problem2_16_3": {
+    "EtingofRepresentationTheory.Chapter2.Problem2_16_3_CocycleVanishing": {
       "owner": "Chapter2/Problem2.16.3",
-      "basis": "exact_item_stem",
-      "seed_module": "EtingofRepresentationTheory.Chapter2.Problem2_16_3",
+      "basis": "explicit_provider_tiebreak",
+      "seed_module": "EtingofRepresentationTheory.Chapter2.Problem2_16_3_CocycleVanishing",
       "distance": 0,
       "other_explicit_claimants": []
     },
@@ -1479,6 +1430,55 @@
       "owner": "Chapter2/Problem2.16.3",
       "basis": "explicit_provider_tiebreak",
       "seed_module": "EtingofRepresentationTheory.Chapter2.Problem2_16_3_Grading",
+      "distance": 0,
+      "other_explicit_claimants": []
+    },
+    "EtingofRepresentationTheory.Chapter2.Problem2_16_3_CocycleRecurrence": {
+      "owner": "Chapter2/Problem2.16.3",
+      "basis": "explicit_provider_tiebreak",
+      "seed_module": "EtingofRepresentationTheory.Chapter2.Problem2_16_3_CocycleRecurrence",
+      "distance": 0,
+      "other_explicit_claimants": []
+    },
+    "EtingofRepresentationTheory.Chapter2.Problem2_16_3_Commutation": {
+      "owner": "Chapter2/Problem2.16.3",
+      "basis": "explicit_provider_tiebreak",
+      "seed_module": "EtingofRepresentationTheory.Chapter2.Problem2_16_3_Commutation",
+      "distance": 0,
+      "other_explicit_claimants": []
+    },
+    "EtingofRepresentationTheory.Chapter2.Problem2_16_3_Cocycle": {
+      "owner": "Chapter2/Problem2.16.3",
+      "basis": "explicit_provider_tiebreak",
+      "seed_module": "EtingofRepresentationTheory.Chapter2.Problem2_16_3_Cocycle",
+      "distance": 0,
+      "other_explicit_claimants": []
+    },
+    "EtingofRepresentationTheory.Chapter2.Problem2_16_3_Tower": {
+      "owner": "Chapter2/Problem2.16.3",
+      "basis": "explicit_provider_tiebreak",
+      "seed_module": "EtingofRepresentationTheory.Chapter2.Problem2_16_3_Tower",
+      "distance": 0,
+      "other_explicit_claimants": []
+    },
+    "EtingofRepresentationTheory.Chapter2.Problem2_16_3_CocycleCombinatorics": {
+      "owner": "Chapter2/Problem2.16.3",
+      "basis": "explicit_provider_tiebreak",
+      "seed_module": "EtingofRepresentationTheory.Chapter2.Problem2_16_3_CocycleCombinatorics",
+      "distance": 0,
+      "other_explicit_claimants": []
+    },
+    "EtingofRepresentationTheory.Chapter2.Problem2_16_3_Bidegree": {
+      "owner": "Chapter2/Problem2.16.3",
+      "basis": "explicit_provider_tiebreak",
+      "seed_module": "EtingofRepresentationTheory.Chapter2.Problem2_16_3_Bidegree",
+      "distance": 0,
+      "other_explicit_claimants": []
+    },
+    "EtingofRepresentationTheory.Chapter2.Problem2_16_3": {
+      "owner": "Chapter2/Problem2.16.3",
+      "basis": "exact_item_stem",
+      "seed_module": "EtingofRepresentationTheory.Chapter2.Problem2_16_3",
       "distance": 0,
       "other_explicit_claimants": []
     },
@@ -1759,17 +1759,17 @@
       "distance": 0,
       "other_explicit_claimants": []
     },
-    "EtingofRepresentationTheory.Chapter3.Problem3_9_2_Classification": {
-      "owner": "Chapter3/Problem3.9.2",
-      "basis": "explicit_provider_tiebreak",
-      "seed_module": "EtingofRepresentationTheory.Chapter3.Problem3_9_2_Classification",
-      "distance": 0,
-      "other_explicit_claimants": []
-    },
     "EtingofRepresentationTheory.Chapter3.Problem3_9_2": {
       "owner": "Chapter3/Problem3.9.2",
       "basis": "exact_item_stem",
       "seed_module": "EtingofRepresentationTheory.Chapter3.Problem3_9_2",
+      "distance": 0,
+      "other_explicit_claimants": []
+    },
+    "EtingofRepresentationTheory.Chapter3.Problem3_9_2_Classification": {
+      "owner": "Chapter3/Problem3.9.2",
+      "basis": "explicit_provider_tiebreak",
+      "seed_module": "EtingofRepresentationTheory.Chapter3.Problem3_9_2_Classification",
       "distance": 0,
       "other_explicit_claimants": []
     },
@@ -1794,13 +1794,6 @@
       "distance": 0,
       "other_explicit_claimants": []
     },
-    "EtingofRepresentationTheory.Chapter3.Problem3_9_5": {
-      "owner": "Chapter3/Problem3.9.5",
-      "basis": "exact_item_stem",
-      "seed_module": "EtingofRepresentationTheory.Chapter3.Problem3_9_5",
-      "distance": 0,
-      "other_explicit_claimants": []
-    },
     "EtingofRepresentationTheory.Chapter3.Problem3_9_5_Spinor": {
       "owner": "Chapter3/Problem3.9.5",
       "basis": "explicit_provider_tiebreak",
@@ -1808,10 +1801,10 @@
       "distance": 0,
       "other_explicit_claimants": []
     },
-    "EtingofRepresentationTheory.Chapter3.Problem3_9_5_Spinor_Odd": {
+    "EtingofRepresentationTheory.Chapter3.Problem3_9_5": {
       "owner": "Chapter3/Problem3.9.5",
-      "basis": "explicit_provider_tiebreak",
-      "seed_module": "EtingofRepresentationTheory.Chapter3.Problem3_9_5_Spinor_Odd",
+      "basis": "exact_item_stem",
+      "seed_module": "EtingofRepresentationTheory.Chapter3.Problem3_9_5",
       "distance": 0,
       "other_explicit_claimants": []
     },
@@ -1819,6 +1812,13 @@
       "owner": "Chapter3/Problem3.9.5",
       "basis": "explicit_provider_tiebreak",
       "seed_module": "EtingofRepresentationTheory.Chapter3.Problem3_9_5_Spinor_Transport",
+      "distance": 0,
+      "other_explicit_claimants": []
+    },
+    "EtingofRepresentationTheory.Chapter3.Problem3_9_5_Spinor_Odd": {
+      "owner": "Chapter3/Problem3.9.5",
+      "basis": "explicit_provider_tiebreak",
+      "seed_module": "EtingofRepresentationTheory.Chapter3.Problem3_9_5_Spinor_Odd",
       "distance": 0,
       "other_explicit_claimants": []
     },
@@ -1899,17 +1899,17 @@
       "distance": 0,
       "other_explicit_claimants": []
     },
-    "EtingofRepresentationTheory.Chapter4.Exercise4_2_3": {
-      "owner": "Chapter4/Exercise4.2.3",
-      "basis": "exact_item_stem",
-      "seed_module": "EtingofRepresentationTheory.Chapter4.Exercise4_2_3",
-      "distance": 0,
-      "other_explicit_claimants": []
-    },
     "EtingofRepresentationTheory.Chapter4.Exercise4_2_3_Assembly": {
       "owner": "Chapter4/Exercise4.2.3",
       "basis": "explicit_provider_tiebreak",
       "seed_module": "EtingofRepresentationTheory.Chapter4.Exercise4_2_3_Assembly",
+      "distance": 0,
+      "other_explicit_claimants": []
+    },
+    "EtingofRepresentationTheory.Chapter4.Exercise4_2_3": {
+      "owner": "Chapter4/Exercise4.2.3",
+      "basis": "exact_item_stem",
+      "seed_module": "EtingofRepresentationTheory.Chapter4.Exercise4_2_3",
       "distance": 0,
       "other_explicit_claimants": []
     },
@@ -2130,17 +2130,17 @@
       "distance": 0,
       "other_explicit_claimants": []
     },
-    "EtingofRepresentationTheory.Chapter4.Problem4_12_5_CosetModels": {
-      "owner": "Chapter4/Problem4.12.5",
-      "basis": "explicit_provider_tiebreak",
-      "seed_module": "EtingofRepresentationTheory.Chapter4.Problem4_12_5_CosetModels",
-      "distance": 0,
-      "other_explicit_claimants": []
-    },
     "EtingofRepresentationTheory.Chapter4.Problem4_12_5": {
       "owner": "Chapter4/Problem4.12.5",
       "basis": "exact_item_stem",
       "seed_module": "EtingofRepresentationTheory.Chapter4.Problem4_12_5",
+      "distance": 0,
+      "other_explicit_claimants": []
+    },
+    "EtingofRepresentationTheory.Chapter4.Problem4_12_5_CosetModels": {
+      "owner": "Chapter4/Problem4.12.5",
+      "basis": "explicit_provider_tiebreak",
+      "seed_module": "EtingofRepresentationTheory.Chapter4.Problem4_12_5_CosetModels",
       "distance": 0,
       "other_explicit_claimants": []
     },
@@ -2179,17 +2179,17 @@
       "distance": 0,
       "other_explicit_claimants": []
     },
-    "EtingofRepresentationTheory.Chapter4.Problem4_12_10": {
-      "owner": "Chapter4/Problem4.12.10",
-      "basis": "exact_item_stem",
-      "seed_module": "EtingofRepresentationTheory.Chapter4.Problem4_12_10",
-      "distance": 0,
-      "other_explicit_claimants": []
-    },
     "EtingofRepresentationTheory.Chapter4.Problem4_12_10_Symmetric": {
       "owner": "Chapter4/Problem4.12.10",
       "basis": "explicit_provider_tiebreak",
       "seed_module": "EtingofRepresentationTheory.Chapter4.Problem4_12_10_Symmetric",
+      "distance": 0,
+      "other_explicit_claimants": []
+    },
+    "EtingofRepresentationTheory.Chapter4.Problem4_12_10": {
+      "owner": "Chapter4/Problem4.12.10",
+      "basis": "exact_item_stem",
+      "seed_module": "EtingofRepresentationTheory.Chapter4.Problem4_12_10",
       "distance": 0,
       "other_explicit_claimants": []
     },
@@ -2633,17 +2633,17 @@
       "distance": 0,
       "other_explicit_claimants": []
     },
-    "EtingofRepresentationTheory.Chapter5.Problem5_16_1_Iso": {
-      "owner": "Chapter5/Problem5.16.1",
-      "basis": "explicit_provider_tiebreak",
-      "seed_module": "EtingofRepresentationTheory.Chapter5.Problem5_16_1_Iso",
-      "distance": 0,
-      "other_explicit_claimants": []
-    },
     "EtingofRepresentationTheory.Chapter5.Problem5_16_1": {
       "owner": "Chapter5/Problem5.16.1",
       "basis": "exact_item_stem",
       "seed_module": "EtingofRepresentationTheory.Chapter5.Problem5_16_1",
+      "distance": 0,
+      "other_explicit_claimants": []
+    },
+    "EtingofRepresentationTheory.Chapter5.Problem5_16_1_Iso": {
+      "owner": "Chapter5/Problem5.16.1",
+      "basis": "explicit_provider_tiebreak",
+      "seed_module": "EtingofRepresentationTheory.Chapter5.Problem5_16_1_Iso",
       "distance": 0,
       "other_explicit_claimants": []
     },
@@ -2794,17 +2794,17 @@
       "distance": 0,
       "other_explicit_claimants": []
     },
-    "EtingofRepresentationTheory.Chapter5.GL2ConjugacyClasses": {
-      "owner": "Chapter5/Discussion_5.25.1",
-      "basis": "explicit_provider_tiebreak",
-      "seed_module": "EtingofRepresentationTheory.Chapter5.GL2ConjugacyClasses",
-      "distance": 0,
-      "other_explicit_claimants": []
-    },
     "EtingofRepresentationTheory.Chapter5.GL2ConjugacyClassCount": {
       "owner": "Chapter5/Discussion_5.25.1",
       "basis": "explicit_provider_tiebreak",
       "seed_module": "EtingofRepresentationTheory.Chapter5.GL2ConjugacyClassCount",
+      "distance": 0,
+      "other_explicit_claimants": []
+    },
+    "EtingofRepresentationTheory.Chapter5.GL2ConjugacyClasses": {
+      "owner": "Chapter5/Discussion_5.25.1",
+      "basis": "explicit_provider_tiebreak",
+      "seed_module": "EtingofRepresentationTheory.Chapter5.GL2ConjugacyClasses",
       "distance": 0,
       "other_explicit_claimants": []
     },
@@ -2829,13 +2829,6 @@
       "distance": 0,
       "other_explicit_claimants": []
     },
-    "EtingofRepresentationTheory.Chapter5.Theorem5_25_2": {
-      "owner": "Chapter5/Theorem5.25.2",
-      "basis": "exact_item_stem",
-      "seed_module": "EtingofRepresentationTheory.Chapter5.Theorem5_25_2",
-      "distance": 0,
-      "other_explicit_claimants": []
-    },
     "EtingofRepresentationTheory.Chapter5.GL2PrincipalFamily": {
       "owner": "Chapter5/Theorem5.25.2",
       "basis": "explicit_provider_tiebreak",
@@ -2843,10 +2836,10 @@
       "distance": 0,
       "other_explicit_claimants": []
     },
-    "EtingofRepresentationTheory.Chapter5.Discussion5_25_4": {
-      "owner": "Chapter5/Discussion_5.25.4",
+    "EtingofRepresentationTheory.Chapter5.Theorem5_25_2": {
+      "owner": "Chapter5/Theorem5.25.2",
       "basis": "exact_item_stem",
-      "seed_module": "EtingofRepresentationTheory.Chapter5.Discussion5_25_4",
+      "seed_module": "EtingofRepresentationTheory.Chapter5.Theorem5_25_2",
       "distance": 0,
       "other_explicit_claimants": []
     },
@@ -2861,6 +2854,13 @@
       "owner": "Chapter5/Discussion_5.25.4",
       "basis": "explicit_provider_tiebreak",
       "seed_module": "EtingofRepresentationTheory.Chapter5.GL2ComplementarySeries",
+      "distance": 0,
+      "other_explicit_claimants": []
+    },
+    "EtingofRepresentationTheory.Chapter5.Discussion5_25_4": {
+      "owner": "Chapter5/Discussion_5.25.4",
+      "basis": "exact_item_stem",
+      "seed_module": "EtingofRepresentationTheory.Chapter5.Discussion5_25_4",
       "distance": 0,
       "other_explicit_claimants": []
     },
@@ -2908,10 +2908,10 @@
         "Chapter5/Discussion_semidirect_products"
       ]
     },
-    "EtingofRepresentationTheory.Chapter5.Exercise5_27_2_Affine": {
+    "EtingofRepresentationTheory.Chapter5.Exercise5_27_2_Heisenberg": {
       "owner": "Chapter5/Exercise5.27.2",
       "basis": "explicit_provider_tiebreak",
-      "seed_module": "EtingofRepresentationTheory.Chapter5.Exercise5_27_2_Affine",
+      "seed_module": "EtingofRepresentationTheory.Chapter5.Exercise5_27_2_Heisenberg",
       "distance": 0,
       "other_explicit_claimants": []
     },
@@ -2922,10 +2922,10 @@
       "distance": 0,
       "other_explicit_claimants": []
     },
-    "EtingofRepresentationTheory.Chapter5.Exercise5_27_2_Heisenberg": {
+    "EtingofRepresentationTheory.Chapter5.Exercise5_27_2_Affine": {
       "owner": "Chapter5/Exercise5.27.2",
       "basis": "explicit_provider_tiebreak",
-      "seed_module": "EtingofRepresentationTheory.Chapter5.Exercise5_27_2_Heisenberg",
+      "seed_module": "EtingofRepresentationTheory.Chapter5.Exercise5_27_2_Affine",
       "distance": 0,
       "other_explicit_claimants": []
     },
@@ -2990,13 +2990,6 @@
       "distance": 0,
       "other_explicit_claimants": []
     },
-    "EtingofRepresentationTheory.Chapter6.FiniteTypeDefs": {
-      "owner": "Chapter6/Problem6.1.5",
-      "basis": "explicit_provider_tiebreak",
-      "seed_module": "EtingofRepresentationTheory.Chapter6.FiniteTypeDefs",
-      "distance": 0,
-      "other_explicit_claimants": []
-    },
     "EtingofRepresentationTheory.Chapter6.Problem6_1_5_theorem": {
       "owner": "Chapter6/Problem6.1.5_theorem",
       "basis": "exact_item_stem",
@@ -3007,10 +3000,10 @@
         "Chapter6/Problem6.1.5_parts"
       ]
     },
-    "EtingofRepresentationTheory.Chapter6.Problem6_1_5_DenseOrbit": {
-      "owner": "Chapter6/Problem6.1.5_parts",
+    "EtingofRepresentationTheory.Chapter6.FiniteTypeDefs": {
+      "owner": "Chapter6/Problem6.1.5",
       "basis": "explicit_provider_tiebreak",
-      "seed_module": "EtingofRepresentationTheory.Chapter6.Problem6_1_5_DenseOrbit",
+      "seed_module": "EtingofRepresentationTheory.Chapter6.FiniteTypeDefs",
       "distance": 0,
       "other_explicit_claimants": []
     },
@@ -3018,13 +3011,6 @@
       "owner": "Chapter6/Problem6.1.5_parts",
       "basis": "explicit_provider_tiebreak",
       "seed_module": "EtingofRepresentationTheory.Chapter6.Problem6_1_5_PosDef",
-      "distance": 0,
-      "other_explicit_claimants": []
-    },
-    "EtingofRepresentationTheory.Chapter6.Problem6_1_5_DimBound": {
-      "owner": "Chapter6/Problem6.1.5_parts",
-      "basis": "explicit_provider_tiebreak",
-      "seed_module": "EtingofRepresentationTheory.Chapter6.Problem6_1_5_DimBound",
       "distance": 0,
       "other_explicit_claimants": []
     },
@@ -3039,6 +3025,20 @@
       "owner": "Chapter6/Problem6.1.5_parts",
       "basis": "explicit_provider_tiebreak",
       "seed_module": "EtingofRepresentationTheory.Chapter6.Problem6_1_5_TitsBridge",
+      "distance": 0,
+      "other_explicit_claimants": []
+    },
+    "EtingofRepresentationTheory.Chapter6.Problem6_1_5_DimBound": {
+      "owner": "Chapter6/Problem6.1.5_parts",
+      "basis": "explicit_provider_tiebreak",
+      "seed_module": "EtingofRepresentationTheory.Chapter6.Problem6_1_5_DimBound",
+      "distance": 0,
+      "other_explicit_claimants": []
+    },
+    "EtingofRepresentationTheory.Chapter6.Problem6_1_5_DenseOrbit": {
+      "owner": "Chapter6/Problem6.1.5_parts",
+      "basis": "explicit_provider_tiebreak",
+      "seed_module": "EtingofRepresentationTheory.Chapter6.Problem6_1_5_DenseOrbit",
       "distance": 0,
       "other_explicit_claimants": []
     },
@@ -3084,17 +3084,17 @@
       "distance": 0,
       "other_explicit_claimants": []
     },
-    "EtingofRepresentationTheory.Chapter6.Example6_3_1_Classification": {
-      "owner": "Chapter6/Example6.3.1",
-      "basis": "explicit_provider_tiebreak",
-      "seed_module": "EtingofRepresentationTheory.Chapter6.Example6_3_1_Classification",
-      "distance": 0,
-      "other_explicit_claimants": []
-    },
     "EtingofRepresentationTheory.Chapter6.Example6_3_1": {
       "owner": "Chapter6/Example6.3.1",
       "basis": "exact_item_stem",
       "seed_module": "EtingofRepresentationTheory.Chapter6.Example6_3_1",
+      "distance": 0,
+      "other_explicit_claimants": []
+    },
+    "EtingofRepresentationTheory.Chapter6.Example6_3_1_Classification": {
+      "owner": "Chapter6/Example6.3.1",
+      "basis": "explicit_provider_tiebreak",
+      "seed_module": "EtingofRepresentationTheory.Chapter6.Example6_3_1_Classification",
       "distance": 0,
       "other_explicit_claimants": []
     },
@@ -3315,17 +3315,17 @@
       "distance": 0,
       "other_explicit_claimants": []
     },
-    "EtingofRepresentationTheory.Chapter6.Problem6_9_3": {
-      "owner": "Chapter6/Problem6.9.3",
-      "basis": "exact_item_stem",
-      "seed_module": "EtingofRepresentationTheory.Chapter6.Problem6_9_3",
-      "distance": 0,
-      "other_explicit_claimants": []
-    },
     "EtingofRepresentationTheory.Chapter6.Problem6_9_3_JordanHolder": {
       "owner": "Chapter6/Problem6.9.3",
       "basis": "explicit_provider_tiebreak",
       "seed_module": "EtingofRepresentationTheory.Chapter6.Problem6_9_3_JordanHolder",
+      "distance": 0,
+      "other_explicit_claimants": []
+    },
+    "EtingofRepresentationTheory.Chapter6.Problem6_9_3": {
+      "owner": "Chapter6/Problem6.9.3",
+      "basis": "exact_item_stem",
+      "seed_module": "EtingofRepresentationTheory.Chapter6.Problem6_9_3",
       "distance": 0,
       "other_explicit_claimants": []
     },
@@ -3525,17 +3525,17 @@
       "distance": 0,
       "other_explicit_claimants": []
     },
-    "EtingofRepresentationTheory.Chapter7.Problem7_8_7": {
-      "owner": "Chapter7/Problem7.8.7",
-      "basis": "exact_item_stem",
-      "seed_module": "EtingofRepresentationTheory.Chapter7.Problem7_8_7",
-      "distance": 0,
-      "other_explicit_claimants": []
-    },
     "EtingofRepresentationTheory.Chapter7.KunnethIso": {
       "owner": "Chapter7/Problem7.8.7",
       "basis": "explicit_provider_tiebreak",
       "seed_module": "EtingofRepresentationTheory.Chapter7.KunnethIso",
+      "distance": 0,
+      "other_explicit_claimants": []
+    },
+    "EtingofRepresentationTheory.Chapter7.Problem7_8_7": {
+      "owner": "Chapter7/Problem7.8.7",
+      "basis": "exact_item_stem",
+      "seed_module": "EtingofRepresentationTheory.Chapter7.Problem7_8_7",
       "distance": 0,
       "other_explicit_claimants": []
     },
@@ -3595,17 +3595,17 @@
       "distance": 0,
       "other_explicit_claimants": []
     },
-    "EtingofRepresentationTheory.Chapter7.Exercise7_9_8_Adjunction": {
-      "owner": "Chapter7/Exercise7.9.8",
-      "basis": "explicit_provider_tiebreak",
-      "seed_module": "EtingofRepresentationTheory.Chapter7.Exercise7_9_8_Adjunction",
-      "distance": 0,
-      "other_explicit_claimants": []
-    },
     "EtingofRepresentationTheory.Chapter7.Exercise7_9_8": {
       "owner": "Chapter7/Exercise7.9.8",
       "basis": "exact_item_stem",
       "seed_module": "EtingofRepresentationTheory.Chapter7.Exercise7_9_8",
+      "distance": 0,
+      "other_explicit_claimants": []
+    },
+    "EtingofRepresentationTheory.Chapter7.Exercise7_9_8_Adjunction": {
+      "owner": "Chapter7/Exercise7.9.8",
+      "basis": "explicit_provider_tiebreak",
+      "seed_module": "EtingofRepresentationTheory.Chapter7.Exercise7_9_8_Adjunction",
       "distance": 0,
       "other_explicit_claimants": []
     },
@@ -3700,10 +3700,10 @@
       "distance": 0,
       "other_explicit_claimants": []
     },
-    "EtingofRepresentationTheory.Chapter8.Problem8_2_6_LongExact": {
+    "EtingofRepresentationTheory.Chapter8.Horseshoe": {
       "owner": "Chapter8/Problem8.2.6",
       "basis": "explicit_provider_tiebreak",
-      "seed_module": "EtingofRepresentationTheory.Chapter8.Problem8_2_6_LongExact",
+      "seed_module": "EtingofRepresentationTheory.Chapter8.Horseshoe",
       "distance": 0,
       "other_explicit_claimants": []
     },
@@ -3714,13 +3714,6 @@
       "distance": 0,
       "other_explicit_claimants": []
     },
-    "EtingofRepresentationTheory.Chapter8.Problem8_2_6": {
-      "owner": "Chapter8/Problem8.2.6",
-      "basis": "exact_item_stem",
-      "seed_module": "EtingofRepresentationTheory.Chapter8.Problem8_2_6",
-      "distance": 0,
-      "other_explicit_claimants": []
-    },
     "EtingofRepresentationTheory.Chapter8.Problem8_2_6_ii_Crux": {
       "owner": "Chapter8/Problem8.2.6",
       "basis": "explicit_provider_tiebreak",
@@ -3728,38 +3721,17 @@
       "distance": 0,
       "other_explicit_claimants": []
     },
-    "EtingofRepresentationTheory.Chapter8.Horseshoe": {
+    "EtingofRepresentationTheory.Chapter8.Problem8_2_6": {
+      "owner": "Chapter8/Problem8.2.6",
+      "basis": "exact_item_stem",
+      "seed_module": "EtingofRepresentationTheory.Chapter8.Problem8_2_6",
+      "distance": 0,
+      "other_explicit_claimants": []
+    },
+    "EtingofRepresentationTheory.Chapter8.Problem8_2_6_LongExact": {
       "owner": "Chapter8/Problem8.2.6",
       "basis": "explicit_provider_tiebreak",
-      "seed_module": "EtingofRepresentationTheory.Chapter8.Horseshoe",
-      "distance": 0,
-      "other_explicit_claimants": []
-    },
-    "EtingofRepresentationTheory.Chapter8.Problem8_2_7_ExtInt": {
-      "owner": "Chapter8/Problem8.2.7",
-      "basis": "explicit_provider_tiebreak",
-      "seed_module": "EtingofRepresentationTheory.Chapter8.Problem8_2_7_ExtInt",
-      "distance": 0,
-      "other_explicit_claimants": []
-    },
-    "EtingofRepresentationTheory.Chapter8.Problem8_2_7_ExtPoly": {
-      "owner": "Chapter8/Problem8.2.7",
-      "basis": "explicit_provider_tiebreak",
-      "seed_module": "EtingofRepresentationTheory.Chapter8.Problem8_2_7_ExtPoly",
-      "distance": 0,
-      "other_explicit_claimants": []
-    },
-    "EtingofRepresentationTheory.Chapter8.Problem8_2_7_ExtFG": {
-      "owner": "Chapter8/Problem8.2.7",
-      "basis": "explicit_provider_tiebreak",
-      "seed_module": "EtingofRepresentationTheory.Chapter8.Problem8_2_7_ExtFG",
-      "distance": 0,
-      "other_explicit_claimants": []
-    },
-    "EtingofRepresentationTheory.Chapter8.PIDDecomposition": {
-      "owner": "Chapter8/Problem8.2.7",
-      "basis": "explicit_provider_tiebreak",
-      "seed_module": "EtingofRepresentationTheory.Chapter8.PIDDecomposition",
+      "seed_module": "EtingofRepresentationTheory.Chapter8.Problem8_2_6_LongExact",
       "distance": 0,
       "other_explicit_claimants": []
     },
@@ -3784,10 +3756,38 @@
       "distance": 0,
       "other_explicit_claimants": []
     },
+    "EtingofRepresentationTheory.Chapter8.Problem8_2_7_ExtInt": {
+      "owner": "Chapter8/Problem8.2.7",
+      "basis": "explicit_provider_tiebreak",
+      "seed_module": "EtingofRepresentationTheory.Chapter8.Problem8_2_7_ExtInt",
+      "distance": 0,
+      "other_explicit_claimants": []
+    },
+    "EtingofRepresentationTheory.Chapter8.Problem8_2_7_ExtFG": {
+      "owner": "Chapter8/Problem8.2.7",
+      "basis": "explicit_provider_tiebreak",
+      "seed_module": "EtingofRepresentationTheory.Chapter8.Problem8_2_7_ExtFG",
+      "distance": 0,
+      "other_explicit_claimants": []
+    },
     "EtingofRepresentationTheory.Chapter8.Problem8_2_7_TorPoly": {
       "owner": "Chapter8/Problem8.2.7",
       "basis": "explicit_provider_tiebreak",
       "seed_module": "EtingofRepresentationTheory.Chapter8.Problem8_2_7_TorPoly",
+      "distance": 0,
+      "other_explicit_claimants": []
+    },
+    "EtingofRepresentationTheory.Chapter8.PIDDecomposition": {
+      "owner": "Chapter8/Problem8.2.7",
+      "basis": "explicit_provider_tiebreak",
+      "seed_module": "EtingofRepresentationTheory.Chapter8.PIDDecomposition",
+      "distance": 0,
+      "other_explicit_claimants": []
+    },
+    "EtingofRepresentationTheory.Chapter8.Problem8_2_7_ExtPoly": {
+      "owner": "Chapter8/Problem8.2.7",
+      "basis": "explicit_provider_tiebreak",
+      "seed_module": "EtingofRepresentationTheory.Chapter8.Problem8_2_7_ExtPoly",
       "distance": 0,
       "other_explicit_claimants": []
     },
@@ -3819,13 +3819,6 @@
       "distance": 0,
       "other_explicit_claimants": []
     },
-    "EtingofRepresentationTheory.Chapter8.Problem8_2_10_HilbertSyzygyResolution": {
-      "owner": "Chapter8/Problem8.2.10",
-      "basis": "explicit_provider_tiebreak",
-      "seed_module": "EtingofRepresentationTheory.Chapter8.Problem8_2_10_HilbertSyzygyResolution",
-      "distance": 0,
-      "other_explicit_claimants": []
-    },
     "EtingofRepresentationTheory.Chapter8.Problem8_2_10": {
       "owner": "Chapter8/Problem8.2.10",
       "basis": "exact_item_stem",
@@ -3837,6 +3830,13 @@
       "owner": "Chapter8/Problem8.2.10",
       "basis": "explicit_provider_tiebreak",
       "seed_module": "EtingofRepresentationTheory.Chapter8.KoszulBimoduleShear",
+      "distance": 0,
+      "other_explicit_claimants": []
+    },
+    "EtingofRepresentationTheory.Chapter8.Problem8_2_10_HilbertSyzygyResolution": {
+      "owner": "Chapter8/Problem8.2.10",
+      "basis": "explicit_provider_tiebreak",
+      "seed_module": "EtingofRepresentationTheory.Chapter8.Problem8_2_10_HilbertSyzygyResolution",
       "distance": 0,
       "other_explicit_claimants": []
     },
@@ -3966,27 +3966,6 @@
       "distance": 0,
       "other_explicit_claimants": []
     },
-    "EtingofRepresentationTheory.Chapter9.Problem9_5_3_BlockIdempotent": {
-      "owner": "Chapter9/Problem9.5.3",
-      "basis": "explicit_provider_tiebreak",
-      "seed_module": "EtingofRepresentationTheory.Chapter9.Problem9_5_3_BlockIdempotent",
-      "distance": 0,
-      "other_explicit_claimants": []
-    },
-    "EtingofRepresentationTheory.Chapter9.Problem9_5_3_PrimitiveIdempotents": {
-      "owner": "Chapter9/Problem9.5.3",
-      "basis": "explicit_provider_tiebreak",
-      "seed_module": "EtingofRepresentationTheory.Chapter9.Problem9_5_3_PrimitiveIdempotents",
-      "distance": 0,
-      "other_explicit_claimants": []
-    },
-    "EtingofRepresentationTheory.Chapter9.Problem9_5_3": {
-      "owner": "Chapter9/Problem9.5.3",
-      "basis": "exact_item_stem",
-      "seed_module": "EtingofRepresentationTheory.Chapter9.Problem9_5_3",
-      "distance": 0,
-      "other_explicit_claimants": []
-    },
     "EtingofRepresentationTheory.Chapter9.Problem9_5_3_Devissage": {
       "owner": "Chapter9/Problem9.5.3",
       "basis": "explicit_provider_tiebreak",
@@ -3994,17 +3973,10 @@
       "distance": 0,
       "other_explicit_claimants": []
     },
-    "EtingofRepresentationTheory.Chapter9.Problem9_5_3_CompositionFactor": {
+    "EtingofRepresentationTheory.Chapter9.Problem9_5_3_BlockIdempotent": {
       "owner": "Chapter9/Problem9.5.3",
       "basis": "explicit_provider_tiebreak",
-      "seed_module": "EtingofRepresentationTheory.Chapter9.Problem9_5_3_CompositionFactor",
-      "distance": 0,
-      "other_explicit_claimants": []
-    },
-    "EtingofRepresentationTheory.Chapter9.Problem9_5_3_Connectivity": {
-      "owner": "Chapter9/Problem9.5.3",
-      "basis": "explicit_provider_tiebreak",
-      "seed_module": "EtingofRepresentationTheory.Chapter9.Problem9_5_3_Connectivity",
+      "seed_module": "EtingofRepresentationTheory.Chapter9.Problem9_5_3_BlockIdempotent",
       "distance": 0,
       "other_explicit_claimants": []
     },
@@ -4015,6 +3987,13 @@
       "distance": 0,
       "other_explicit_claimants": []
     },
+    "EtingofRepresentationTheory.Chapter9.Problem9_5_3_CompositionFactor": {
+      "owner": "Chapter9/Problem9.5.3",
+      "basis": "explicit_provider_tiebreak",
+      "seed_module": "EtingofRepresentationTheory.Chapter9.Problem9_5_3_CompositionFactor",
+      "distance": 0,
+      "other_explicit_claimants": []
+    },
     "EtingofRepresentationTheory.Chapter9.Problem9_5_3_BlockCategory": {
       "owner": "Chapter9/Problem9.5.3",
       "basis": "explicit_provider_tiebreak",
@@ -4022,10 +4001,31 @@
       "distance": 0,
       "other_explicit_claimants": []
     },
+    "EtingofRepresentationTheory.Chapter9.Problem9_5_3_Connectivity": {
+      "owner": "Chapter9/Problem9.5.3",
+      "basis": "explicit_provider_tiebreak",
+      "seed_module": "EtingofRepresentationTheory.Chapter9.Problem9_5_3_Connectivity",
+      "distance": 0,
+      "other_explicit_claimants": []
+    },
+    "EtingofRepresentationTheory.Chapter9.Problem9_5_3": {
+      "owner": "Chapter9/Problem9.5.3",
+      "basis": "exact_item_stem",
+      "seed_module": "EtingofRepresentationTheory.Chapter9.Problem9_5_3",
+      "distance": 0,
+      "other_explicit_claimants": []
+    },
     "EtingofRepresentationTheory.Chapter9.Problem9_5_3_S3Char2": {
       "owner": "Chapter9/Problem9.5.3",
       "basis": "explicit_provider_tiebreak",
       "seed_module": "EtingofRepresentationTheory.Chapter9.Problem9_5_3_S3Char2",
+      "distance": 0,
+      "other_explicit_claimants": []
+    },
+    "EtingofRepresentationTheory.Chapter9.Problem9_5_3_PrimitiveIdempotents": {
+      "owner": "Chapter9/Problem9.5.3",
+      "basis": "explicit_provider_tiebreak",
+      "seed_module": "EtingofRepresentationTheory.Chapter9.Problem9_5_3_PrimitiveIdempotents",
       "distance": 0,
       "other_explicit_claimants": []
     },
@@ -4666,17 +4666,17 @@
       "distance": 1,
       "other_equal_distance_claimants": []
     },
-    "EtingofRepresentationTheory.Chapter6.Example6_8_5_Geometry": {
-      "owner": "Chapter6/Example6.3.1",
-      "basis": "closest_transitive_import_of_provider",
-      "seed_module": "EtingofRepresentationTheory.Chapter6.Example6_3_1_Classification",
-      "distance": 1,
-      "other_equal_distance_claimants": []
-    },
     "EtingofRepresentationTheory.Chapter6.Example6_3_1_Helpers": {
       "owner": "Chapter6/Example6.3.1",
       "basis": "closest_transitive_import_of_provider",
       "seed_module": "EtingofRepresentationTheory.Chapter6.Example6_3_1",
+      "distance": 1,
+      "other_equal_distance_claimants": []
+    },
+    "EtingofRepresentationTheory.Chapter6.Example6_8_5_Geometry": {
+      "owner": "Chapter6/Example6.3.1",
+      "basis": "closest_transitive_import_of_provider",
+      "seed_module": "EtingofRepresentationTheory.Chapter6.Example6_3_1_Classification",
       "distance": 1,
       "other_equal_distance_claimants": []
     },
@@ -4764,13 +4764,6 @@
       "distance": 2,
       "other_equal_distance_claimants": []
     },
-    "EtingofRepresentationTheory.Chapter7.TensorComplexBiprod": {
-      "owner": "Chapter7/Problem7.8.7",
-      "basis": "closest_transitive_import_of_provider",
-      "seed_module": "EtingofRepresentationTheory.Chapter7.Problem7_8_7",
-      "distance": 1,
-      "other_equal_distance_claimants": []
-    },
     "EtingofRepresentationTheory.Chapter7.KunnethNatural": {
       "owner": "Chapter7/Problem7.8.7",
       "basis": "closest_transitive_import_of_provider",
@@ -4778,10 +4771,24 @@
       "distance": 1,
       "other_equal_distance_claimants": []
     },
+    "EtingofRepresentationTheory.Chapter7.TensorComplexBiprod": {
+      "owner": "Chapter7/Problem7.8.7",
+      "basis": "closest_transitive_import_of_provider",
+      "seed_module": "EtingofRepresentationTheory.Chapter7.Problem7_8_7",
+      "distance": 1,
+      "other_equal_distance_claimants": []
+    },
     "EtingofRepresentationTheory.Chapter8.Definition8_2_3_RightExact": {
       "owner": "Chapter8/Problem8.2.6",
       "basis": "closest_transitive_import_of_provider",
       "seed_module": "EtingofRepresentationTheory.Chapter8.Problem8_2_6",
+      "distance": 1,
+      "other_equal_distance_claimants": []
+    },
+    "EtingofRepresentationTheory.Chapter8.IsoPrecompHomEquiv": {
+      "owner": "Chapter8/Problem8.2.6",
+      "basis": "closest_transitive_import_of_provider",
+      "seed_module": "EtingofRepresentationTheory.Chapter8.Problem8_2_6_ii_Crux",
       "distance": 1,
       "other_equal_distance_claimants": []
     },
@@ -4796,13 +4803,6 @@
       "owner": "Chapter8/Problem8.2.6",
       "basis": "closest_transitive_import_of_provider",
       "seed_module": "EtingofRepresentationTheory.Chapter8.Problem8_2_6",
-      "distance": 1,
-      "other_equal_distance_claimants": []
-    },
-    "EtingofRepresentationTheory.Chapter8.IsoPrecompHomEquiv": {
-      "owner": "Chapter8/Problem8.2.6",
-      "basis": "closest_transitive_import_of_provider",
-      "seed_module": "EtingofRepresentationTheory.Chapter8.Problem8_2_6_ii_Crux",
       "distance": 1,
       "other_equal_distance_claimants": []
     },
@@ -4904,27 +4904,6 @@
       "distance": 4,
       "other_equal_distance_claimants": []
     },
-    "EtingofRepresentationTheory.Chapter8.KoszulResolution": {
-      "owner": "Chapter8/Problem8.2.10",
-      "basis": "closest_transitive_import_of_provider",
-      "seed_module": "EtingofRepresentationTheory.Chapter8.KoszulBimoduleShear",
-      "distance": 1,
-      "other_equal_distance_claimants": []
-    },
-    "EtingofRepresentationTheory.Chapter9.HomologicalDimensionRingEquiv": {
-      "owner": "Chapter9/Problem9.4.6",
-      "basis": "closest_transitive_import_of_provider",
-      "seed_module": "EtingofRepresentationTheory.Chapter9.Problem9_4_6",
-      "distance": 1,
-      "other_equal_distance_claimants": []
-    },
-    "EtingofRepresentationTheory.Chapter8.KoszulHomotopy": {
-      "owner": "Chapter8/Problem8.2.10",
-      "basis": "closest_transitive_import_of_provider",
-      "seed_module": "EtingofRepresentationTheory.Chapter8.KoszulBimoduleShear",
-      "distance": 2,
-      "other_equal_distance_claimants": []
-    },
     "EtingofRepresentationTheory.Chapter8.KoszulContraction": {
       "owner": "Chapter8/Problem8.2.10",
       "basis": "closest_transitive_import_of_provider",
@@ -4953,6 +4932,13 @@
       "distance": 1,
       "other_equal_distance_claimants": []
     },
+    "EtingofRepresentationTheory.Chapter8.KoszulResolution": {
+      "owner": "Chapter8/Problem8.2.10",
+      "basis": "closest_transitive_import_of_provider",
+      "seed_module": "EtingofRepresentationTheory.Chapter8.KoszulBimoduleShear",
+      "distance": 1,
+      "other_equal_distance_claimants": []
+    },
     "EtingofRepresentationTheory.Chapter8.KoszulDirectSumResolution": {
       "owner": "Chapter8/Problem8.2.10",
       "basis": "closest_transitive_import_of_provider",
@@ -4964,6 +4950,27 @@
       "owner": "Chapter8/Problem8.2.10",
       "basis": "closest_transitive_import_of_provider",
       "seed_module": "EtingofRepresentationTheory.Chapter8.Problem8_2_10",
+      "distance": 1,
+      "other_equal_distance_claimants": []
+    },
+    "EtingofRepresentationTheory.Chapter8.KoszulHomotopy": {
+      "owner": "Chapter8/Problem8.2.10",
+      "basis": "closest_transitive_import_of_provider",
+      "seed_module": "EtingofRepresentationTheory.Chapter8.KoszulBimoduleShear",
+      "distance": 2,
+      "other_equal_distance_claimants": []
+    },
+    "EtingofRepresentationTheory.Chapter8.SymmetricAlgebraDirectSum": {
+      "owner": "Chapter8/Problem8.2.10",
+      "basis": "closest_transitive_import_of_provider",
+      "seed_module": "EtingofRepresentationTheory.Chapter8.Problem8_2_10",
+      "distance": 2,
+      "other_equal_distance_claimants": []
+    },
+    "EtingofRepresentationTheory.Chapter9.HomologicalDimensionRingEquiv": {
+      "owner": "Chapter9/Problem9.4.6",
+      "basis": "closest_transitive_import_of_provider",
+      "seed_module": "EtingofRepresentationTheory.Chapter9.Problem9_4_6",
       "distance": 1,
       "other_equal_distance_claimants": []
     },
@@ -4986,13 +4993,6 @@
       "basis": "closest_transitive_import_of_provider",
       "seed_module": "EtingofRepresentationTheory.Chapter9.Problem9_4_2",
       "distance": 1,
-      "other_equal_distance_claimants": []
-    },
-    "EtingofRepresentationTheory.Chapter8.SymmetricAlgebraDirectSum": {
-      "owner": "Chapter8/Problem8.2.10",
-      "basis": "closest_transitive_import_of_provider",
-      "seed_module": "EtingofRepresentationTheory.Chapter8.Problem8_2_10",
-      "distance": 2,
       "other_equal_distance_claimants": []
     },
     "EtingofRepresentationTheory.Chapter9.TruncatedPolynomial": {
@@ -83072,7 +83072,7 @@
     },
     "EtingofRepresentationTheory.Chapter4.Problem4_12_1": {
       "source": "EtingofRepresentationTheory/Chapter4/Problem4_12_1.lean",
-      "source_sha256": "f5b2f64551ff56e80027d7ac696f642a0c3f81f642e3c2184d2439ce97bcae6c",
+      "source_sha256": "78ca79ac6b05aa83746d3f2d3ee959524123b5c6ad674c2939e228f3b9476f06",
       "declaration_count": 138,
       "kernel_proof_declaration_count": 123,
       "proof_declaration_count": 54,
@@ -87124,7 +87124,7 @@
     },
     "EtingofRepresentationTheory.Chapter4.Problem4_12_6": {
       "source": "EtingofRepresentationTheory/Chapter4/Problem4_12_6.lean",
-      "source_sha256": "723acc723c4e09bddc7258b959a3a6b9daa73b11db6220f2b9b8793aaf04b8b1",
+      "source_sha256": "3d5a6b9e5be0a0ff8db0a3c99cfe31ed94161b79f82c3a20d8926d6a1ea56e43",
       "declaration_count": 260,
       "kernel_proof_declaration_count": 219,
       "proof_declaration_count": 83,
@@ -88819,7 +88819,7 @@
     },
     "EtingofRepresentationTheory.Chapter4.Problem4_12_9": {
       "source": "EtingofRepresentationTheory/Chapter4/Problem4_12_9.lean",
-      "source_sha256": "21b4e39902ac648350a58f450ed82355300003e0821a434eb229f0f538c35a74",
+      "source_sha256": "33dff01590d89165d6625a7bc08c07fc9594418e8824a5c4f311c3f6ec4f2245",
       "declaration_count": 29,
       "kernel_proof_declaration_count": 26,
       "proof_declaration_count": 19,
@@ -104531,7 +104531,7 @@
     },
     "EtingofRepresentationTheory.Chapter5.Discussion5_11_S4S3": {
       "source": "EtingofRepresentationTheory/Chapter5/Discussion5_11_S4S3.lean",
-      "source_sha256": "35b498b349514fcf72abc70928146992b04e4daab3f0f15571e6b06f5abc7771",
+      "source_sha256": "05b2a651d5be13c2c6a3cf88e21fd7643327eafd694dc5cda992b743c6d90b60",
       "declaration_count": 66,
       "kernel_proof_declaration_count": 57,
       "proof_declaration_count": 42,
@@ -106175,7 +106175,7 @@
     },
     "EtingofRepresentationTheory.Chapter5.Discussion5_11_examples": {
       "source": "EtingofRepresentationTheory/Chapter5/Discussion5_11_examples.lean",
-      "source_sha256": "a5bad765cbbc9a89751ae2dd9f6dc3ed5f9bc8b4a3740f07dad59772d38254dd",
+      "source_sha256": "bf186ac3b78f7a5462a8f1e66278deeef805df7da594fcd4cc191a248447157d",
       "declaration_count": 133,
       "kernel_proof_declaration_count": 110,
       "proof_declaration_count": 75,
@@ -107479,7 +107479,7 @@
     },
     "EtingofRepresentationTheory.Chapter5.DualCharTwist": {
       "source": "EtingofRepresentationTheory/Chapter5/DualCharTwist.lean",
-      "source_sha256": "2e90c466710eef92562d9a5bfe9d7430e1899f54d9a9e369342fc674c0feb1a1",
+      "source_sha256": "926e62a6958da6677caa4f38a9183dbb4baa1027e32a952a5fcb775ad97cf20f",
       "declaration_count": 1,
       "kernel_proof_declaration_count": 1,
       "proof_declaration_count": 1,
@@ -110769,7 +110769,7 @@
     },
     "EtingofRepresentationTheory.Chapter5.Exercise5_27_2_Affine": {
       "source": "EtingofRepresentationTheory/Chapter5/Exercise5_27_2_Affine.lean",
-      "source_sha256": "ba1a4c0a149f89423bc978d5420292db1b437098a1b8873e442013031cffba7c",
+      "source_sha256": "25e9efa24f93272b2ac6f142b8b84434d17c4fa7f1ce213ec2069945754afcd6",
       "declaration_count": 36,
       "kernel_proof_declaration_count": 31,
       "proof_declaration_count": 17,
@@ -111202,7 +111202,7 @@
     },
     "EtingofRepresentationTheory.Chapter5.Exercise5_27_2_Dihedral": {
       "source": "EtingofRepresentationTheory/Chapter5/Exercise5_27_2_Dihedral.lean",
-      "source_sha256": "5c366eb8c61acf0569f3a2a0c04d94d4fce8be434f0d111ccdfb89e91aeada02",
+      "source_sha256": "44a2205708e827ab5a10d45bb8fdce91e09a56f8434481c3e53dfefd25cfbfd3",
       "declaration_count": 22,
       "kernel_proof_declaration_count": 16,
       "proof_declaration_count": 7,
@@ -111323,7 +111323,7 @@
     },
     "EtingofRepresentationTheory.Chapter5.Exercise5_27_2_Heisenberg": {
       "source": "EtingofRepresentationTheory/Chapter5/Exercise5_27_2_Heisenberg.lean",
-      "source_sha256": "0d6678d26bde682502bf94e9f064d6056b5836c2a74b2c2fa6d4a5219f7fbb72",
+      "source_sha256": "eb85dd26972310444cf3202d81d1bdb3294aeca7b91f5149af07af96a9ea8ddd",
       "declaration_count": 54,
       "kernel_proof_declaration_count": 45,
       "proof_declaration_count": 23,
@@ -111777,7 +111777,7 @@
     },
     "EtingofRepresentationTheory.Chapter5.Exercise5_27_3": {
       "source": "EtingofRepresentationTheory/Chapter5/Exercise5_27_3.lean",
-      "source_sha256": "f7f023826e48655acde8d27bd73f97f50b96640bf2afd2bd4294466422b15161",
+      "source_sha256": "40a570f176cd20d749a2a2e030059f8c79dd791d7cea2103872aadf3f51132bd",
       "declaration_count": 18,
       "kernel_proof_declaration_count": 18,
       "proof_declaration_count": 3,
@@ -115486,7 +115486,7 @@
     },
     "EtingofRepresentationTheory.Chapter5.GL2CharacterIdentification": {
       "source": "EtingofRepresentationTheory/Chapter5/GL2CharacterIdentification.lean",
-      "source_sha256": "e44bba32dde6d5bd21e317affa72b0d9565b96132f6a0beac96e1432f5fa64ef",
+      "source_sha256": "fe82cc40b952c922ef9a48aafa433c79084f24dd4bd4c375772593dd7b9abc62",
       "declaration_count": 71,
       "kernel_proof_declaration_count": 58,
       "proof_declaration_count": 20,
@@ -115760,7 +115760,19 @@
               "module": "EtingofRepresentationTheory.Chapter5.Theorem5_25_2"
             },
             {
+              "name": "Etingof.GL2.BorelSubgroup._proof_1",
+              "module": "EtingofRepresentationTheory.Chapter5.Theorem5_25_2"
+            },
+            {
               "name": "Etingof.GL2.borelCharValue",
+              "module": "EtingofRepresentationTheory.Chapter5.Theorem5_25_2"
+            },
+            {
+              "name": "Etingof.GL2.borel_diag00_ne_zero",
+              "module": "EtingofRepresentationTheory.Chapter5.Theorem5_25_2"
+            },
+            {
+              "name": "Etingof.GL2.borel_diag11_ne_zero",
               "module": "EtingofRepresentationTheory.Chapter5.Theorem5_25_2"
             },
             {
@@ -122851,7 +122863,7 @@
     },
     "EtingofRepresentationTheory.Chapter5.KernelLemmaKPrime": {
       "source": "EtingofRepresentationTheory/Chapter5/KernelLemmaKPrime.lean",
-      "source_sha256": "d06513c1c3e620a69fd26800274c0c8bc749fd3ced7e7137d07dda1973986814",
+      "source_sha256": "0e3c2feac73e157e3ddd357b5d03094923e787dcb998cbe185e5a205b789e6ca",
       "declaration_count": 24,
       "kernel_proof_declaration_count": 18,
       "proof_declaration_count": 6,
@@ -124726,7 +124738,7 @@
     },
     "EtingofRepresentationTheory.Chapter5.Lemma5_15_3": {
       "source": "EtingofRepresentationTheory/Chapter5/Lemma5_15_3.lean",
-      "source_sha256": "305d9ab9cfd35c728e285d47e00615ca4cf50a74c79b1201d950af132d9a8d5e",
+      "source_sha256": "988b8740bd904362ab75f7da1d3abe4bb6d29a13d4c34979fa29fe2f45000096",
       "declaration_count": 11,
       "kernel_proof_declaration_count": 11,
       "proof_declaration_count": 1,
@@ -124846,7 +124858,7 @@
     },
     "EtingofRepresentationTheory.Chapter5.Lemma5_25_3": {
       "source": "EtingofRepresentationTheory/Chapter5/Lemma5_25_3.lean",
-      "source_sha256": "4f87fc208c95ff9ca395c4b6540851872997886a14e00fe73b1e16c90b22d201",
+      "source_sha256": "5a3064459aa9f7d28d38fe2c9a76a897de2e55456d6b0f065570f5df2b7dd13f",
       "declaration_count": 79,
       "kernel_proof_declaration_count": 73,
       "proof_declaration_count": 16,
@@ -126003,7 +126015,7 @@
     },
     "EtingofRepresentationTheory.Chapter5.LinearDualContragredientHalf": {
       "source": "EtingofRepresentationTheory/Chapter5/LinearDualContragredientHalf.lean",
-      "source_sha256": "ef1eb730b826c32b735b8c5167d2c39063cea9a9596eadd0c8beaa03bf64ce15",
+      "source_sha256": "28a6c0754110102c1e956fb0237e488b5444309aadd011379e0fc375f06e7a6a",
       "declaration_count": 10,
       "kernel_proof_declaration_count": 10,
       "proof_declaration_count": 3,
@@ -126344,7 +126356,7 @@
     },
     "EtingofRepresentationTheory.Chapter5.LinearDualDetTwistCharacter": {
       "source": "EtingofRepresentationTheory/Chapter5/LinearDualDetTwistCharacter.lean",
-      "source_sha256": "1a70217bda3ae8b254e5b4b3233b51b9bf81980697893314d7f2610f5694b45a",
+      "source_sha256": "4f2d31fa0dbc13e9fb5cd5cb460a85d44a43a5cb87b3fa21f4d6816bb66f51aa",
       "declaration_count": 43,
       "kernel_proof_declaration_count": 41,
       "proof_declaration_count": 22,
@@ -148074,7 +148086,7 @@
     },
     "EtingofRepresentationTheory.Chapter5.RealizationCoreAnalytic": {
       "source": "EtingofRepresentationTheory/Chapter5/RealizationCoreAnalytic.lean",
-      "source_sha256": "945a94b820662f9fa318115fed2bcd31bbce2b3a8377edf05380aa7d96fcfcea",
+      "source_sha256": "41a682d2b364ee034510ac739520cf7583302b6e0d16722ff5583a7ec1a27597",
       "declaration_count": 5,
       "kernel_proof_declaration_count": 5,
       "proof_declaration_count": 5,
@@ -149524,7 +149536,7 @@
     },
     "EtingofRepresentationTheory.Chapter5.Remark5_23_3": {
       "source": "EtingofRepresentationTheory/Chapter5/Remark5_23_3.lean",
-      "source_sha256": "2e7d37cf7f53be19dacb47a1639a14e5f65104875a1143d65c06e8fbb59d4fc9",
+      "source_sha256": "bc0d3bf26c38f7e4e9656e7ad4de476057d3810e34234eeb60be4fbc2dcbd260",
       "declaration_count": 82,
       "kernel_proof_declaration_count": 67,
       "proof_declaration_count": 41,
@@ -151821,7 +151833,7 @@
     },
     "EtingofRepresentationTheory.Chapter5.RightTranslationHullDecomp": {
       "source": "EtingofRepresentationTheory/Chapter5/RightTranslationHullDecomp.lean",
-      "source_sha256": "2fd2a69446b75b2891e9570578a70aeda11d9f3786c55af8cadd402c1a13b493",
+      "source_sha256": "84e48f35da4a6f55edb93e9cdbb9a83e96f25e9c465b2de599f789a9b8951f01",
       "declaration_count": 16,
       "kernel_proof_declaration_count": 15,
       "proof_declaration_count": 6,
@@ -152947,7 +152959,7 @@
     },
     "EtingofRepresentationTheory.Chapter5.SchurModuleContragredientHalf": {
       "source": "EtingofRepresentationTheory/Chapter5/SchurModuleContragredientHalf.lean",
-      "source_sha256": "848824059369bb6016ca9c88694d1ee60a691f717c1ed085d0846b2458cbb21d",
+      "source_sha256": "66b3a6443be709a359fb4a0e89697c224508543e1f928a715c66fc1bf35f0bfd",
       "declaration_count": 9,
       "kernel_proof_declaration_count": 8,
       "proof_declaration_count": 7,
@@ -174416,7 +174428,7 @@
     },
     "EtingofRepresentationTheory.Chapter5.Theorem5_23_2": {
       "source": "EtingofRepresentationTheory/Chapter5/Theorem5_23_2.lean",
-      "source_sha256": "bfbe717962e9954034aff4faeea9ddd68d5f8412dc358c7f2564a0407763ada8",
+      "source_sha256": "8e17fc5f8949516eefd9467688e04f1aa9c772be9442f8db0928d3361da39d0b",
       "declaration_count": 27,
       "kernel_proof_declaration_count": 21,
       "proof_declaration_count": 9,
@@ -177560,7 +177572,7 @@
     },
     "EtingofRepresentationTheory.Chapter5.Theorem5_25_2": {
       "source": "EtingofRepresentationTheory/Chapter5/Theorem5_25_2.lean",
-      "source_sha256": "0879ed559d0390c86826d24b171e7359d2560737124191b0d6424df13feda78b",
+      "source_sha256": "52584befb450aa57be7bd60fc1d2b31945f72cfb356703874d9cb7bfdde2e593",
       "declaration_count": 240,
       "kernel_proof_declaration_count": 191,
       "proof_declaration_count": 71,
@@ -178009,7 +178021,7 @@
     },
     "EtingofRepresentationTheory.Chapter5.Theorem5_26_1": {
       "source": "EtingofRepresentationTheory/Chapter5/Theorem5_26_1.lean",
-      "source_sha256": "a897fcc0e411abadd95a0a8279d012f78b61315a945e61d1a6c7b9792c5791c6",
+      "source_sha256": "39015210f0a6c1bf43907deedee8bce6a53ec63b6954cb27292d20d3ef1b253c",
       "declaration_count": 69,
       "kernel_proof_declaration_count": 61,
       "proof_declaration_count": 11,
@@ -243917,7 +243929,7 @@
     },
     "EtingofRepresentationTheory.Chapter8.Definition8_2_3_LeftExact": {
       "source": "EtingofRepresentationTheory/Chapter8/Definition8_2_3_LeftExact.lean",
-      "source_sha256": "26d9873fecdd2b08cde3f54c08bf893bfecf6448d9534ec2fea3521bbbe9cd51",
+      "source_sha256": "549405c54edc247c4a34c8d1b6d8873e6de9593e0e895d4a5d878bc4affb80e1",
       "declaration_count": 38,
       "kernel_proof_declaration_count": 32,
       "proof_declaration_count": 4,
@@ -244075,7 +244087,7 @@
     },
     "EtingofRepresentationTheory.Chapter8.Definition8_2_3_RightExact": {
       "source": "EtingofRepresentationTheory/Chapter8/Definition8_2_3_RightExact.lean",
-      "source_sha256": "470dd31a525e1e715d4dff3255dd66e0d7977f899efd5a443076b8a50d06b726",
+      "source_sha256": "3af1314ffc232d4fcf2c29048ad974ea6b848cca9fcd8c791467d1953e1c936e",
       "declaration_count": 54,
       "kernel_proof_declaration_count": 47,
       "proof_declaration_count": 9,
@@ -259076,7 +259088,7 @@
     },
     "EtingofRepresentationTheory.Chapter8.Problem8_2_6_Core": {
       "source": "EtingofRepresentationTheory/Chapter8/Problem8_2_6_Core.lean",
-      "source_sha256": "f9618d060431a82b593d2094da3b56e5bfb9ab66f826914dabeddd45144e4d8e",
+      "source_sha256": "6b00a83f1c54c207e1999578ad8307cdb3c59849b58b6e8137a70e933a44b691",
       "declaration_count": 14,
       "kernel_proof_declaration_count": 10,
       "proof_declaration_count": 2,
@@ -260740,7 +260752,7 @@
     },
     "EtingofRepresentationTheory.Chapter8.Problem8_2_7": {
       "source": "EtingofRepresentationTheory/Chapter8/Problem8_2_7.lean",
-      "source_sha256": "50a5797de6e3c22f167989f648a013da20f9e96bd093e34beb547b0adfa2095c",
+      "source_sha256": "5bee2792122f8fdf8ac02c947bbbe3c2d999371646c520806b334c40db9c0fe8",
       "declaration_count": 250,
       "kernel_proof_declaration_count": 222,
       "proof_declaration_count": 48,
@@ -277180,7 +277192,7 @@
     },
     "EtingofRepresentationTheory.Chapter9.PathAlgebraConsSplittingIso": {
       "source": "EtingofRepresentationTheory/Chapter9/PathAlgebraConsSplittingIso.lean",
-      "source_sha256": "55ff777b7ef6b722deed7c1d4706fb5dc1295a775ba0d671a10d5f2b128a372b",
+      "source_sha256": "a7d997b1d3c6209434c16bdfa1b712cb878612656c5d5313dad2119cf58533bb",
       "declaration_count": 66,
       "kernel_proof_declaration_count": 57,
       "proof_declaration_count": 28,
@@ -283178,7 +283190,7 @@
     },
     "EtingofRepresentationTheory.Chapter9.PathAlgebraInduction": {
       "source": "EtingofRepresentationTheory/Chapter9/PathAlgebraInduction.lean",
-      "source_sha256": "f3f5b3a87f3c6949ab69e5c6b052884d28f7707164db3b4d3e01f6a338741196",
+      "source_sha256": "4860b939342d38fc80e368b6947e45a596786675a7e0f01b6264e196294817bb",
       "declaration_count": 38,
       "kernel_proof_declaration_count": 29,
       "proof_declaration_count": 10,
@@ -285921,7 +285933,7 @@
     },
     "EtingofRepresentationTheory.Chapter9.PathAlgebraStandardComplex": {
       "source": "EtingofRepresentationTheory/Chapter9/PathAlgebraStandardComplex.lean",
-      "source_sha256": "3198b171722d75f500a7aae827150bea5564ce7402438532c78bd5c0d60f621b",
+      "source_sha256": "945eb3ac2448d5e0574f3069c90721abdb7988c8ccad3a054e955abd99a4aff6",
       "declaration_count": 109,
       "kernel_proof_declaration_count": 77,
       "proof_declaration_count": 28,
@@ -287941,7 +287953,7 @@
     },
     "EtingofRepresentationTheory.Chapter9.PathAlgebraStandardResolution": {
       "source": "EtingofRepresentationTheory/Chapter9/PathAlgebraStandardResolution.lean",
-      "source_sha256": "793aab322f54b858621b563e4e0e6decfcaefdff89e921649934fc95e35a68ef",
+      "source_sha256": "7058c1be7d8ef80fde778058a76ce1ed8b2be0f8f834291d748fb913ab3edf44",
       "declaration_count": 36,
       "kernel_proof_declaration_count": 31,
       "proof_declaration_count": 22,

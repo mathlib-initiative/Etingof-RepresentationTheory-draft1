@@ -253,7 +253,7 @@ noncomputable def stdδBilin :
   map_add' v w := by
     ext m
     simp only [map_add, AddMonoidHom.coe_mk, ZeroHom.coe_mk, add_smul, TensorProduct.add_tmul,
-      TensorProduct.tmul_add, AddMonoidHom.add_apply]
+      TensorProduct.tmul_add, add_apply]
     abel
 
 theorem stdδBilin_apply (v : ArrowTgt k Q) (m : restrictObj M) :

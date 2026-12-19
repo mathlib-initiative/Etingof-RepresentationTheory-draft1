@@ -572,7 +572,7 @@ theorem tor_one_zmod_kerSMul (a : ℕ) (ha : a ≠ 0) (N : Type) [AddCommGroup N
       have := congrArg
         (fun (m : (F.leftDerived 1).obj S.X₃ ⟶ (F.leftDerived 0).obj S.X₂) => m.hom x) hcompl
       simpa only [AddCommGrpCat.hom_comp, AddMonoidHom.comp_apply, AddCommGrpCat.hom_zero,
-        AddMonoidHom.zero_apply] using this
+        zero_apply] using this
     rw [this, map_zero]
   let κ : ((F.leftDerived 1).obj S.X₃) →+ LinearMap.ker (ZModGcd.mulBy a N) :=
     { toFun := fun x => ⟨τ₁ (δ.hom x), mem x⟩
@@ -1260,7 +1260,7 @@ theorem tor_one_polyQuot_kerSMul {k : Type u} [Field k] (f : k[X]) (hf : f ≠ 0
       have := congrArg
         (fun (m : (F.leftDerived 1).obj S.X₃ ⟶ (F.leftDerived 0).obj S.X₂) => m.hom x) hcompl
       simpa only [AddCommGrpCat.hom_comp, AddMonoidHom.comp_apply, AddCommGrpCat.hom_zero,
-        AddMonoidHom.zero_apply] using this
+        zero_apply] using this
     rw [this, map_zero]
   let κ : ((F.leftDerived 1).obj S.X₃) →+ LinearMap.ker (PolyGcd.mulByOn f N) :=
     { toFun := fun x => ⟨τ₁ (δ.hom x), mem x⟩

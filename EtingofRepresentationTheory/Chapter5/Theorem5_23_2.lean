@@ -109,7 +109,7 @@ theorem Theorem5_23_2_i
       = fun g => ((Matrix.GeneralLinearGroup.det g : k) ^ s) • ρ g := by
     funext g
     change ((detChar k n ^ s) g : k) • ρ g = _
-    rw [MonoidHom.pow_apply, Units.val_pow_eq_pow_val]
+    rw [pow_apply, Units.val_pow_eq_pow_val]
     rfl
   have hpoly_tw : IsPolynomialRepresentation n ⇑(charTwistRep (detChar k n ^ s) ρ) := by
     rw [hcoe]; exact hpoly
@@ -126,7 +126,7 @@ theorem Theorem5_23_2_i
       (charTwistRep (detChar k n ^ s) ρ) = ρ := by
     ext g v
     rw [charTwistRep_apply, charTwistRep_apply, smul_smul, ← Units.val_mul,
-      ← MonoidHom.mul_apply, inv_mul_cancel, MonoidHom.one_apply, Units.val_one, one_smul]
+      ← mul_apply, inv_mul_cancel, one_apply, Units.val_one, one_smul]
   have hfin := isSemisimpleModule_charTwistRep (detChar k n ^ s)⁻¹
     (charTwistRep (detChar k n ^ s) ρ) (hss := hss_tw)
   rwa [huntwist] at hfin

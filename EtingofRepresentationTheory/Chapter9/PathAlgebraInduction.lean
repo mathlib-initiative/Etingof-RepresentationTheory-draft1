@@ -157,7 +157,7 @@ noncomputable def symmBilin (h : M ⟶ (restrictScalars (vertexEmbedding k Q)).o
       map_add' := fun m m' => by rw [map_add, smul_add] }
   map_zero' := by ext m; simp
   map_add' a a' := by
-    ext m; simp only [AddMonoidHom.coe_mk, ZeroHom.coe_mk, add_smul, AddMonoidHom.add_apply]
+    ext m; simp only [AddMonoidHom.coe_mk, ZeroHom.coe_mk, add_smul, add_apply]
 
 theorem symmBilin_apply (h : M ⟶ (restrictScalars (vertexEmbedding k Q)).obj N)
     (a : PathAlgebra k Q) (m : M) : symmBilin h a m = a • (h.hom m : N) := rfl

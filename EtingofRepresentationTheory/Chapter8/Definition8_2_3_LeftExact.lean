@@ -49,7 +49,7 @@ instance homLModule : Module A (M →+ B) where
   smul_zero a := by ext m; simp
   smul_add a f g := by ext m; simp
   add_smul a b f := by ext m; simp only [homLSMul_apply, MulOpposite.op_add, add_smul, map_add,
-    AddMonoidHom.add_apply]
+    add_apply]
   zero_smul f := by ext m; simp
 
 end HomModule
@@ -65,7 +65,7 @@ def homEquivToFunL {B : Type u} [AddCommGroup B] (φ : tensorOver A N M →+ B) 
   map_add' n n' := by
     ext m
     simp only [AddMonoidHom.coe_comp, Function.comp_apply, LinearMap.toAddMonoidHom_coe,
-      LinearMap.flip_apply, TensorProduct.mk_apply, AddMonoidHom.add_apply]
+      LinearMap.flip_apply, TensorProduct.mk_apply, add_apply]
     rw [tmul_add, map_add, map_add]
   map_smul' a n := by
     ext m

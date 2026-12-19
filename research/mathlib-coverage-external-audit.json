@@ -1,7 +1,7 @@
 {
-  "audited_on": "2026-12-18",
-  "mathlib_input_revision": "v4.38.0-rc1",
-  "mathlib_revision": "59eeb892afd065d2c2235b764388c2ea2f47e00b",
+  "audited_on": "2026-12-19",
+  "mathlib_input_revision": "v4.38.0-rc2",
+  "mathlib_revision": "3b556f815b813d7d43e156c4ffc2c07abb413ce0",
   "entries_reviewed": 58,
   "previously_partial_and_missing_entries_reviewed": 24,
   "nonexact_entries_after_audit": 17,

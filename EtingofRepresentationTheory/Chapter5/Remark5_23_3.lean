@@ -277,7 +277,7 @@ lemma slRestrict_charTwistRep_detChar_zpow (c : ℤ)
     (ρ : Representation k (Matrix.GeneralLinearGroup (Fin n) k) V) :
     slRestrict (charTwistRep (detChar k n ^ c) ρ) = slRestrict ρ := by
   ext g v
-  simp [MonoidHom.zpow_apply]
+  simp
 
 end SLRestriction
 
@@ -602,7 +602,7 @@ lemma algIrrepGLRepρ_scalarGL (lam : DominantWeight n) (s : kˣ) (v : AlgIrrepG
   -- the `+N·shift` that `toNatWeight` put into the Schur module's degree.
   have key : ((detChar k n ^ (-(lam.shift : ℤ))) (scalarGL k n s))
       * (s ^ (∑ i, lam.toNatWeight i) : kˣ) = s ^ lam.total := by
-    rw [MonoidHom.zpow_apply, detChar_scalarGL, ← zpow_natCast s (∑ i, lam.toNatWeight i),
+    rw [pow_apply, detChar_scalarGL, ← zpow_natCast s (∑ i, lam.toNatWeight i),
       ← zpow_natCast s n, ← zpow_mul, ← zpow_add]
     congr 1
     rw [sum_toNatWeight lam]

@@ -928,7 +928,7 @@ theorem charRep_tprod_charRep_character (χ χ' : Affine K →* ℂˣ) (g : Affi
     (Representation.tprod (charRep χ) (charRep χ')).character g
       = (charRep (χ * χ')).character g := by
   rw [Representation.char_tensor, Pi.mul_apply, charRep_repCharacter, charRep_repCharacter,
-    charRep_repCharacter, MonoidHom.mul_apply, Units.val_mul]
+    charRep_repCharacter, mul_apply, Units.val_mul]
 
 /-- **`χ ⊗ V`.** The tensor product of a one-dimensional character `χ` with `V` has character
 `g ↦ χ(g)·χ_V(g)`. Since it is irreducible of dimension `q-1`, it is isomorphic to `V`. -/
@@ -1038,7 +1038,7 @@ theorem sum_char_affine [Fintype K] [DecidableEq K] [Fintype (Affine K →* ℂ�
     refine eq_zero_of_mul_eq_self_left hne1 ?_
     rw [Finset.mul_sum]
     have hstep : ∀ χ : Affine K →* ℂˣ, (χ₀ g : ℂ) * (χ g : ℂ) = ((χ₀ * χ) g : ℂ) := by
-      intro χ; rw [MonoidHom.mul_apply, Units.val_mul]
+      intro χ; rw [mul_apply, Units.val_mul]
     simp_rw [hstep]
     exact Fintype.sum_bijective (fun χ => χ₀ * χ) (Group.mulLeft_bijective χ₀) _ _ (fun χ => rfl)
 
@@ -1213,7 +1213,7 @@ character representation: `smulChar χ (charRep χ') = charRep (χ * χ')`, sinc
 lemma smulChar_charRep (χ χ' : Affine K →* ℂˣ) :
     smulChar χ (charRep χ') = charRep (χ * χ') := by
   ext g
-  simp only [smulChar_apply, charRep_apply, MonoidHom.mul_apply, Units.val_mul, smul_smul]
+  simp only [smulChar_apply, charRep_apply, mul_apply, Units.val_mul, smul_smul]
 
 /-- **`χ ⊗ χ' ≅ χ·χ'` as representations.** The tensor product of the two one-dimensional
 characters `charRep χ` and `charRep χ'` is isomorphic to the one-dimensional character
@@ -1773,7 +1773,7 @@ theorem q2_charRep_tprod_self_equiv_trivial [Fintype K] [DecidableEq K] (hq2 : F
     ext g
     have hgg : g * g = 1 := Affine.sq_eq_one_of_card_two hq2 g
     have hval : (χ g) * (χ g) = 1 := by rw [← map_mul, hgg, map_one]
-    simpa only [MonoidHom.mul_apply, MonoidHom.one_apply, Units.val_mul, Units.val_one]
+    simpa only [mul_apply, one_apply, Units.val_mul, Units.val_one]
       using congrArg Units.val hval
   exact ⟨hsq ▸ tprodCharRepEquivCharRepMul χ χ⟩
 

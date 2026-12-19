@@ -185,7 +185,7 @@ theorem semidirect_classification :
       dualSmul (Multiplicative.ofAdd 1) χ = χ⁻¹ := by
     intro χ
     refine MonoidHom.ext (fun a => ?_)
-    rw [hdual, hgen_inv, dihedralφ_ofAdd_one_apply, map_inv, MonoidHom.inv_apply]
+    rw [hdual, hgen_inv, dihedralφ_ofAdd_one_apply, map_inv, inv_apply]
   -- The identity fixes every character.
   have hdual_one : ∀ χ : Multiplicative (ZMod N) →* ℂˣ,
       dualSmul (1 : Multiplicative (ZMod 2)) χ = χ := by

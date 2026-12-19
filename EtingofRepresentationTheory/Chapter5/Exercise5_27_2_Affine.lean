@@ -290,7 +290,7 @@ theorem affine_classification (hq : 2 < Fintype.card K) :
       rw [dite_eq_left (hmemall h),
         show (⟨h * g * h⁻¹, hmemall h⟩ : ↥(stab (1 : Multiplicative K →* ℂˣ))) = ⟨g, hmemg⟩ from
           Subtype.ext (hconj h g),
-        Etingof.AbelianFDRep.charFDRep_character, MonoidHom.one_apply, Units.val_one, one_mul]
+        Etingof.AbelianFDRep.charFDRep_character, one_apply, Units.val_one, one_mul]
       rfl
     rw [hiv 1 _ hSimpleU a g, Finset.sum_congr rfl (fun h _ => hterm h),
       Finset.sum_const, Finset.card_univ, nsmul_eq_mul, hcard,
@@ -539,7 +539,7 @@ theorem affine_classification_two (hq : Fintype.card K = 2) :
       rw [dite_eq_left (hmemall h),
         show (⟨h * g * h⁻¹, hmemall h⟩ : ↥(stab (1 : Multiplicative K →* ℂˣ))) = ⟨g, hmemg⟩ from
           Subtype.ext (hconj h g),
-        Etingof.AbelianFDRep.charFDRep_character, MonoidHom.one_apply, Units.val_one, one_mul]
+        Etingof.AbelianFDRep.charFDRep_character, one_apply, Units.val_one, one_mul]
       rfl
     rw [hiv 1 _ hSimpleU a g, Finset.sum_congr rfl (fun h _ => hterm h),
       Finset.sum_const, Finset.card_univ, nsmul_eq_mul, hcard,
@@ -569,7 +569,7 @@ theorem affine_classification_two (hq : Fintype.card K = 2) :
       rw [dite_eq_left (by rw [hh1 h]; exact one_mem _),
         show (⟨h * 1 * h⁻¹, by rw [hh1 h]; exact one_mem _⟩ : ↥(stab χ₀)) = 1 from
           Subtype.ext (by simp ),
-        Etingof.AbelianFDRep.charFDRep_character, MonoidHom.one_apply, Units.val_one, mul_one,
+        Etingof.AbelianFDRep.charFDRep_character, one_apply, Units.val_one, mul_one,
         Subsingleton.elim h 1, map_one]
       rfl
     rw [hiv χ₀ _ hSimpleU a 1, Finset.sum_congr rfl (fun h _ => hterm h),
@@ -597,7 +597,7 @@ theorem affine_classification_two (hq : Fintype.card K = 2) :
   have hFinj : ∀ a b, Nonempty (F a ≅ F b) → a = b := by
     -- A nontrivial translation `a₀` on which `χ₀` is nontrivial: the fixed/free separator.
     obtain ⟨a₀, ha₀⟩ := DFunLike.ne_iff.mp hχ₀
-    rw [MonoidHom.one_apply] at ha₀
+    rw [one_apply] at ha₀
     have ha₀' : (χ₀ a₀ : ℂ) ≠ 1 := fun h => ha₀ (Units.ext h)
     rintro (ρ₁ | _) (ρ₂ | _) ⟨α⟩
     · -- fixed vs fixed: characters recover `ρ`

@@ -457,7 +457,7 @@ theorem heisenberg_classification :
         intro h
         have hmem : h * 1 * h⁻¹ ∈ stab (heisenbergChar p β γ) := by
           rw [hconj, hstab_r β γ hγ]; exact Subgroup.one_mem _
-        rw [dite_eq_left hmem, Etingof.AbelianFDRep.charFDRep_character, MonoidHom.one_apply,
+        rw [dite_eq_left hmem, Etingof.AbelianFDRep.charFDRep_character, one_apply,
           Units.val_one, mul_one, heisenbergφ_apply_ofAdd]
       rw [Finset.sum_congr rfl (fun h _ => hterm h), heisenberg_shear_sum]
       by_cases hb : b = 0
